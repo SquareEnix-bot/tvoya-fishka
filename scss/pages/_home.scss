@@ -150,7 +150,7 @@
 
 .button {
   &--primary {
-    border-color: var(--color-red);
+    border-color: var(--color-ink);
     color: var(--color-white);
     background: var(--color-red);
     // Red accent → ink shadow (no red-on-red)
@@ -158,8 +158,8 @@
 
     &:hover,
     &:focus-visible {
-      // Lift only — do not darken fill
-      border-color: var(--color-red);
+      // Lift only — do not darken fill; keep ink border
+      border-color: var(--color-ink);
       color: var(--color-white);
       background: var(--color-red);
       box-shadow: 0.28rem 0.28rem 0 0 var(--color-ink);
