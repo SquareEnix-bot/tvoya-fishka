@@ -540,6 +540,15 @@ final class Fishka_Events_Club_Admin
                 __('Saturday', 'fishka'),
                 __('Sunday', 'fishka'),
             ],
+            'weekdaysShort' => [
+                __('Mon', 'fishka'),
+                __('Tue', 'fishka'),
+                __('Wed', 'fishka'),
+                __('Thu', 'fishka'),
+                __('Fri', 'fishka'),
+                __('Sat', 'fishka'),
+                __('Sun', 'fishka'),
+            ],
         ];
         ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>

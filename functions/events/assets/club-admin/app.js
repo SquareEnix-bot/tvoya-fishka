@@ -701,10 +701,15 @@
 		var nodes = [];
 
 		for (var w = 0; w < 7; w++) {
+			var weekday = (cfg.weekdays && cfg.weekdays[w]) || '';
+			var weekdayShort =
+				(cfg.weekdaysShort && cfg.weekdaysShort[w]) ||
+				(weekday ? weekday.slice(0, 2) : '');
 			nodes.push(
 				el('div', {
 					className: 'fishka-calendar__month-head',
-					text: (cfg.weekdays && cfg.weekdays[w]) || '',
+					title: weekday,
+					text: weekdayShort || weekday,
 				})
 			);
 		}
