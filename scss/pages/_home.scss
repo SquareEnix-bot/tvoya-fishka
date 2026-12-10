@@ -508,9 +508,14 @@
     position: absolute;
     inset: 0;
     z-index: 2;
-    display: grid;
+    display: none;
     place-items: center;
     pointer-events: none;
+
+    // Author `display` would otherwise beat the UA `[hidden]` rule.
+    &[hidden] {
+      display: none !important;
+    }
   }
 
   &__dice {
@@ -586,6 +591,10 @@
     .home-schedule__empty {
       opacity: 0.28;
       pointer-events: none;
+    }
+
+    .home-schedule__loader:not([hidden]) {
+      display: grid;
     }
   }
 }
