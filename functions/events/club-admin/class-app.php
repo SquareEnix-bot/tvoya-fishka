@@ -1,7 +1,7 @@
 <?php
 /**
  * Independent club-admin front shell (not wp-admin).
- * URL: /club-admin/
+ * URL: /events-management/
  */
 
 if (!defined('ABSPATH')) {
@@ -12,9 +12,13 @@ final class Fishka_Events_Club_Admin
 {
     public const QUERY_VAR = 'fishka_club_admin';
 
-    public const SLUG = 'club-admin';
+    public const LEGACY_QUERY_VAR = 'fishka_club_admin_legacy';
 
-    public const REWRITE_VERSION = 1;
+    public const SLUG = 'events-management';
+
+    public const LEGACY_SLUG = 'club-admin';
+
+    public const REWRITE_VERSION = 2;
 
     public const REWRITE_OPTION = 'fishka_club_admin_rewrite_v';
 
@@ -39,6 +43,11 @@ final class Fishka_Events_Club_Admin
             'index.php?' . self::QUERY_VAR . '=1',
             'top'
         );
+        add_rewrite_rule(
+            '^' . self::LEGACY_SLUG . '/?$',
+            'index.php?' . self::LEGACY_QUERY_VAR . '=1',
+            'top'
+        );
 
         $version = (int) get_option(self::REWRITE_OPTION, 0);
         if ($version < self::REWRITE_VERSION) {
@@ -54,6 +63,7 @@ final class Fishka_Events_Club_Admin
     public static function query_vars(array $vars): array
     {
         $vars[] = self::QUERY_VAR;
+        $vars[] = self::LEGACY_QUERY_VAR;
         return $vars;
     }
 
@@ -131,6 +141,11 @@ final class Fishka_Events_Club_Admin
 
     public static function maybe_render(): void
     {
+        if ((int) get_query_var(self::LEGACY_QUERY_VAR) === 1) {
+            wp_safe_redirect(self::url(), 301);
+            exit;
+        }
+
         if ((int) get_query_var(self::QUERY_VAR) !== 1) {
             return;
         }
@@ -231,11 +246,10 @@ final class Fishka_Events_Club_Admin
     private static function i18n(): array
     {
         return [
-            'week' => __('Week', 'fishka'),
-            'month' => __('Month', 'fishka'),
             'today' => __('Today', 'fishka'),
             'prev' => __('Previous', 'fishka'),
             'next' => __('Next', 'fishka'),
+            'backToMonth' => __('Back to month', 'fishka'),
             'newEvent' => __('New event', 'fishka'),
             'editEvent' => __('Edit event', 'fishka'),
             'title' => __('Title', 'fishka'),
@@ -260,7 +274,9 @@ final class Fishka_Events_Club_Admin
             'error' => __('Something went wrong.', 'fishka'),
             'confirmDelete' => __('Delete this event?', 'fishka'),
             'noTag' => __('No tag', 'fishka'),
-            'clickSlot' => __('Click an empty slot to create an event.', 'fishka'),
+            'clickDay' => __('Click a day to manage its schedule.', 'fishka'),
+            'clickSlot' => __('Click an empty hour to create an event.', 'fishka'),
+            'pickEvent' => __('Select an event or an empty hour.', 'fishka'),
             'template' => __('Template', 'fishka'),
             'noTemplate' => __('No template', 'fishka'),
             'applyTemplate' => __('Apply template', 'fishka'),
@@ -400,7 +416,7 @@ final class Fishka_Events_Club_Admin
 		</div>
 	</header>
 	<main class="fishka-club-shell__main">
-		<p class="fishka-club-shell__hint"><?= esc_html__('Click an empty slot to create an event.', 'fishka'); ?></p>
+		<p class="fishka-club-shell__hint"><?= esc_html__('Click a day to manage its schedule.', 'fishka'); ?></p>
 		<div id="fishka-club-admin-app" class="fishka-calendar" aria-live="polite"></div>
 	</main>
 	<script src="<?= esc_url($js); ?>?v=<?= esc_attr($js_ver); ?>" defer></script>
