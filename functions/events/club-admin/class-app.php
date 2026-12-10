@@ -150,6 +150,9 @@ final class Fishka_Events_Club_Admin
             return;
         }
 
+        // Admin chrome stays English regardless of public front locale.
+        switch_to_locale('en_US');
+
         nocache_headers();
         show_admin_bar(false);
         self::handle_login_post();
@@ -303,6 +306,162 @@ final class Fishka_Events_Club_Admin
         return file_exists($path) ? (string) filemtime($path) : FISHKA_EVENTS_VERSION;
     }
 
+    private static function favicon_url(): string
+    {
+        $url = get_site_icon_url(512);
+        if (is_string($url) && $url !== '') {
+            return $url;
+        }
+
+        return content_url('uploads/2026/10/favicon_meeple.png');
+    }
+
+    private static function render_head(string $title_suffix = ''): void
+    {
+        $css = self::asset_url('app.css');
+        $css_ver = self::asset_ver('app.css');
+        $fonts = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap';
+        $favicon = self::favicon_url();
+        $title = __('Club Admin', 'fishka');
+        if ($title_suffix !== '') {
+            $title .= ' — ' . $title_suffix;
+        } else {
+            $title .= ' — ' . get_bloginfo('name');
+        }
+        ?>
+	<meta charset="<?php bloginfo('charset'); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title><?= esc_html($title); ?></title>
+	<script>
+		(function () {
+			try {
+				var stored = localStorage.getItem('fishka-theme');
+				document.documentElement.setAttribute('data-theme', stored === 'dark' ? 'dark' : 'light');
+			} catch (e) {
+				document.documentElement.setAttribute('data-theme', 'light');
+			}
+		})();
+	</script>
+	<link rel="icon" href="<?= esc_url($favicon); ?>" sizes="32x32">
+	<link rel="icon" href="<?= esc_url($favicon); ?>" sizes="192x192">
+	<link rel="apple-touch-icon" href="<?= esc_url($favicon); ?>">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="<?= esc_url($fonts); ?>">
+	<link rel="stylesheet" href="<?= esc_url($css); ?>?v=<?= esc_attr($css_ver); ?>">
+		<?php
+    }
+
+    private static function render_theme_switch(): void
+    {
+        ?>
+		<button
+			class="theme-switch"
+			type="button"
+			data-theme-toggle
+			role="switch"
+			aria-checked="false"
+			aria-label="<?= esc_attr__('Enable dark theme', 'fishka'); ?>"
+		>
+			<span class="theme-switch__track" aria-hidden="true">
+				<span class="theme-switch__thumb">
+					<svg class="theme-switch__icon theme-switch__icon--sun" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="8" cy="8" r="2.25" stroke="currentColor" stroke-width="1.4"/>
+						<path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+					</svg>
+					<svg class="theme-switch__icon theme-switch__icon--moon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M12.6 9.2A4.75 4.75 0 0 1 6.8 3.4 4.9 4.9 0 1 0 12.6 9.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+					</svg>
+				</span>
+			</span>
+		</button>
+		<?php
+    }
+
+    private static function render_site_header(?string $logout_url = null, string $user_label = ''): void
+    {
+        $logo_light = get_template_directory_uri() . '/img/logo/logo-for-light.png';
+        $logo_dark = get_template_directory_uri() . '/img/logo/logo-for-dark.png';
+        $home = home_url('/');
+        ?>
+	<header class="site-header fishka-club-header">
+		<div class="container">
+			<div class="site-header__panel site-header__inner">
+				<a class="site-header__logo" href="<?= esc_url($home); ?>" aria-label="<?= esc_attr(get_bloginfo('name') ?: 'Твоя фішка'); ?>">
+					<img
+						class="site-header__logo-img site-header__logo-img--for-light"
+						src="<?= esc_url($logo_light); ?>"
+						alt=""
+						width="220"
+						height="90"
+						decoding="async"
+					>
+					<img
+						class="site-header__logo-img site-header__logo-img--for-dark"
+						src="<?= esc_url($logo_dark); ?>"
+						alt=""
+						width="220"
+						height="90"
+						decoding="async"
+					>
+				</a>
+				<div class="site-header__center">
+					<span class="fishka-club-header__product"><?= esc_html__('Club Admin', 'fishka'); ?></span>
+				</div>
+				<div class="site-header__actions">
+					<?php self::render_theme_switch(); ?>
+					<?php if ($user_label !== '') : ?>
+						<span class="fishka-club-header__user"><?= esc_html($user_label); ?></span>
+					<?php endif; ?>
+					<?php if (is_string($logout_url) && $logout_url !== '') : ?>
+						<a class="button button--ghost fishka-club-header__logout" href="<?= esc_url($logout_url); ?>"><?= esc_html__('Log out', 'fishka'); ?></a>
+					<?php endif; ?>
+				</div>
+			</div>
+		</div>
+	</header>
+		<?php
+    }
+
+    private static function render_theme_script(): void
+    {
+        $enable_dark = wp_json_encode(__('Enable dark theme', 'fishka'));
+        $enable_light = wp_json_encode(__('Enable light theme', 'fishka'));
+        ?>
+	<script>
+		(function () {
+			var storageKey = 'fishka-theme';
+			var root = document.documentElement;
+			var toggle = document.querySelector('[data-theme-toggle]');
+			function store(theme) {
+				try { localStorage.setItem(storageKey, theme); } catch (e) {}
+			}
+			function preferred() {
+				try { return localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light'; }
+				catch (e) { return 'light'; }
+			}
+			function update(theme) {
+				if (!toggle) return;
+				var isDark = theme === 'dark';
+				toggle.setAttribute('aria-checked', String(isDark));
+				toggle.setAttribute('aria-label', isDark ? <?= $enable_light; ?> : <?= $enable_dark; ?>);
+			}
+			function apply(theme, persist) {
+				root.setAttribute('data-theme', theme);
+				update(theme);
+				if (persist) store(theme);
+			}
+			apply(preferred(), false);
+			if (toggle) {
+				toggle.addEventListener('click', function () {
+					apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+				});
+			}
+		})();
+	</script>
+		<?php
+    }
+
     private static function render_login(bool $wrong_role): void
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -313,25 +472,15 @@ final class Fishka_Events_Club_Admin
         } elseif ($flag === 'forbidden' || $wrong_role) {
             $error = __('This account cannot access Club Admin.', 'fishka');
         }
-
-        $css = self::asset_url('app.css');
-        $css_ver = self::asset_ver('app.css');
-        $fonts = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap';
         ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo('charset'); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?= esc_html__('Club Admin', 'fishka'); ?> — <?= esc_html(get_bloginfo('name')); ?></title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="<?= esc_url($fonts); ?>">
-	<link rel="stylesheet" href="<?= esc_url($css); ?>?v=<?= esc_attr($css_ver); ?>">
+<?php self::render_head(); ?>
 </head>
 <body class="fishka-club-admin fishka-club-admin--login">
+	<?php self::render_site_header(); ?>
 	<main class="fishka-club-login">
 		<div class="fishka-club-login__card">
-			<p class="fishka-club-login__brand"><?= esc_html__('Твоя фішка', 'fishka'); ?></p>
 			<h1 class="fishka-club-login__title"><?= esc_html__('Club Admin', 'fishka'); ?></h1>
 			<p class="fishka-club-login__hint"><?= esc_html__('Sign in to manage the club schedule.', 'fishka'); ?></p>
 			<?php if ($error !== '') : ?>
@@ -356,6 +505,7 @@ final class Fishka_Events_Club_Admin
 			</form>
 		</div>
 	</main>
+	<?php self::render_theme_script(); ?>
 </body>
 </html>
 		<?php
@@ -365,11 +515,8 @@ final class Fishka_Events_Club_Admin
     {
         $user = wp_get_current_user();
         $logout = wp_nonce_url(add_query_arg('fishka_logout', '1', self::url()), 'fishka_club_admin_logout');
-        $css = self::asset_url('app.css');
         $js = self::asset_url('app.js');
-        $css_ver = self::asset_ver('app.css');
         $js_ver = self::asset_ver('app.js');
-        $fonts = 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap';
 
         $config = [
             'restUrl' => esc_url_raw(rest_url('fishka/v1/calendar')),
@@ -393,33 +540,19 @@ final class Fishka_Events_Club_Admin
         ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo('charset'); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?= esc_html__('Club Admin', 'fishka'); ?> — <?= esc_html(get_bloginfo('name')); ?></title>
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="<?= esc_url($fonts); ?>">
-	<link rel="stylesheet" href="<?= esc_url($css); ?>?v=<?= esc_attr($css_ver); ?>">
+<?php self::render_head(); ?>
 	<script>
 		window.fishkaClubAdmin = <?= wp_json_encode($config); ?>;
 	</script>
 </head>
 <body class="fishka-club-admin">
-	<header class="fishka-club-shell__header">
-		<div class="fishka-club-shell__brand">
-			<span class="fishka-club-shell__mark"><?= esc_html__('Твоя фішка', 'fishka'); ?></span>
-			<span class="fishka-club-shell__product"><?= esc_html__('Club Admin', 'fishka'); ?></span>
-		</div>
-		<div class="fishka-club-shell__meta">
-			<span class="fishka-club-shell__user"><?= esc_html($user->display_name ?: $user->user_login); ?></span>
-			<a class="fishka-club-btn fishka-club-btn--ghost" href="<?= esc_url($logout); ?>"><?= esc_html__('Log out', 'fishka'); ?></a>
-		</div>
-	</header>
+	<?php self::render_site_header($logout, $user->display_name ?: $user->user_login); ?>
 	<main class="fishka-club-shell__main">
 		<p class="fishka-club-shell__hint"><?= esc_html__('Click a day to manage its schedule.', 'fishka'); ?></p>
 		<div id="fishka-club-admin-app" class="fishka-calendar" aria-live="polite"></div>
 	</main>
 	<script src="<?= esc_url($js); ?>?v=<?= esc_attr($js_ver); ?>" defer></script>
+	<?php self::render_theme_script(); ?>
 </body>
 </html>
 		<?php

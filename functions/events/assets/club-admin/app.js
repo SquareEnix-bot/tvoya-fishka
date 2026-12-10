@@ -569,7 +569,27 @@
 				var day = addDays(gridStart, idx);
 				var key = ymd(day);
 				var outside = day.getMonth() !== state.anchor.getMonth();
-				var dayEvents = eventsForDay(day).slice(0, 3);
+				var allDayEvents = eventsForDay(day);
+				var dayEvents = allDayEvents.slice(0, 3);
+				var extra = allDayEvents.length - dayEvents.length;
+				var children = [
+					el('div', { className: 'fishka-calendar__month-num', text: String(day.getDate()) }),
+				].concat(
+					dayEvents.map(function (ev) {
+						return el('span', {
+							className: 'fishka-calendar__month-chip',
+							text: ev.title || '',
+						});
+					})
+				);
+				if (extra > 0) {
+					children.push(
+						el('span', {
+							className: 'fishka-calendar__month-more',
+							text: '+' + extra + ' more',
+						})
+					);
+				}
 				nodes.push(
 					el(
 						'button',
@@ -578,21 +598,13 @@
 							className:
 								'fishka-calendar__month-day' +
 								(outside ? ' is-outside' : '') +
-								(key === todayKey ? ' is-today' : ''),
+								(key === todayKey ? ' is-today' : '') +
+								(allDayEvents.length ? ' has-events' : ''),
 							onClick: function () {
 								openDay(day);
 							},
 						},
-						[
-							el('div', { className: 'fishka-calendar__month-num', text: String(day.getDate()) }),
-						].concat(
-							dayEvents.map(function (ev) {
-								return el('span', {
-									className: 'fishka-calendar__month-chip',
-									text: ev.title || '',
-								});
-							})
-						)
+						children
 					)
 				);
 			})(i);
@@ -661,7 +673,9 @@
 
 		return el('div', { className: 'fishka-day__hours' }, [
 			el('p', { className: 'fishka-day__hours-hint', text: t('clickSlot') }),
-			el('div', { className: 'fishka-day__hours-grid' }, [hours, col]),
+			el('div', { className: 'fishka-day__hours-scroll' }, [
+				el('div', { className: 'fishka-day__hours-grid' }, [hours, col]),
+			]),
 		]);
 	}
 

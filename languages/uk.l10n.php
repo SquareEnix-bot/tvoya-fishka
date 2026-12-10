@@ -100,6 +100,8 @@ return array (
     'Click an empty hour to create an event.' => 'Клацніть порожню годину, щоб створити подію.',
     'Select an event or an empty hour.' => 'Оберіть подію або порожню годину.',
     'Back to month' => 'Назад до місяця',
+    'Enable dark theme' => 'Увімкнути темну тему',
+    'Enable light theme' => 'Увімкнути світлу тему',
     'Delete' => 'Видалити',
     'Invalid date range.' => 'Невірний діапазон дат.',
     'Event not found after create.' => 'Подію не знайдено після створення.',
