@@ -40,7 +40,7 @@ final class Fishka_Events_Standing_Hours
             'edit.php?post_type=' . Fishka_Events_Cpt::POST_TYPE,
             __('Club Hours', 'fishka'),
             __('Club Hours', 'fishka'),
-            'edit_posts',
+            Fishka_Events_Roles::manage_cap(),
             'fishka-standing-hours',
             [self::class, 'render_page']
         );
@@ -61,7 +61,7 @@ final class Fishka_Events_Standing_Hours
 
     public static function render_page(): void
     {
-        if (!current_user_can('edit_posts')) {
+        if (!current_user_can(Fishka_Events_Roles::manage_cap())) {
             return;
         }
         ?>

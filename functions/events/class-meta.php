@@ -27,7 +27,7 @@ final class Fishka_Events_Meta
     public static function register(): void
     {
         $auth = static function (): bool {
-            return current_user_can('edit_posts');
+            return current_user_can(Fishka_Events_Roles::manage_cap());
         };
 
         $common = [

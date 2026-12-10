@@ -43,7 +43,8 @@ final class Fishka_Events_Cpt
                 'menu_icon' => 'dashicons-calendar-alt',
                 'menu_position' => 20,
                 'supports' => ['title', 'editor', 'excerpt', 'thumbnail'],
-                'capability_type' => 'post',
+                'capability_type' => ['fishka_event', 'fishka_events'],
+                'map_meta_cap' => true,
             ]
         );
 
@@ -68,6 +69,12 @@ final class Fishka_Events_Cpt
                 'show_in_rest' => true,
                 'show_admin_column' => true,
                 'rewrite' => ['slug' => 'event-tag'],
+                'capabilities' => [
+                    'manage_terms' => 'manage_fishka_event_tags',
+                    'edit_terms' => 'edit_fishka_event_tags',
+                    'delete_terms' => 'delete_fishka_event_tags',
+                    'assign_terms' => 'assign_fishka_event_tags',
+                ],
             ]
         );
 
