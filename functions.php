@@ -15,3 +15,7 @@ require get_template_directory() . '/functions/core/cleanups.php';
 require get_template_directory() . '/functions/core/admin.php';
 require get_template_directory() . '/functions/core/blocks.php';
 require get_template_directory() . '/functions/assets.php';
+
+// Events CPT + schedule API (theme-packaged)
+require get_template_directory() . '/functions/events/bootstrap.php';
+

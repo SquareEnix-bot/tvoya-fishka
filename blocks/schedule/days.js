@@ -1,79 +1,23 @@
 /**
- * Prototype schedule data (editor mirror).
- * Front PHP source of truth: blocks/schedule/data.php — keep in sync.
+ * Editor preview helpers for the schedule block.
+ * Front source of truth: CPT Події via blocks/schedule/data.php.
+ * Keep PROTOTYPE_* only as a static skeleton so the editor does not drift into a second seed.
  */
-export const PROTOTYPE_WEEK_LABEL = '5–11 серпня';
+export const PROTOTYPE_WEEK_LABEL = 'Розклад на сайті';
 export const PROTOTYPE_STANDING_HOURS = 'Ср і пт з 18:00 · сб–нд з 14:00';
 
+/** Static empty-ish skeleton — live week is rendered on the front from Події. */
 export const PROTOTYPE_DAYS = [
 	{
-		weekday: 'Середа',
-		date: '06.08',
-		hours: '18:15–21:00',
+		weekday: '—',
+		date: '',
+		hours: '',
 		events: [
 			{
-				time: '18:15',
-				tag: 'Ігротека',
-				title: 'Відкрита ігротека',
-				text: 'Обираємо гру на місці та збираємо компанії.',
-				accent: 'Для новачків',
-				linkLabel: 'Детальніше →',
-				linkUrl: '#',
-			},
-		],
-	},
-	{
-		weekday: 'П’ятниця',
-		date: '08.08',
-		hours: '18:00–22:00',
-		events: [
-			{
-				time: '18:30',
-				tag: 'MTG',
-				title: 'Friday Night Magic',
-				text: 'Вечір Magic: The Gathering у клубі.',
-				places: 'Є місця',
-				linkLabel: 'Записатися →',
-				linkUrl: '#',
-			},
-			{
-				time: '18:00',
-				tag: 'Ігротека',
-				title: 'Вільні столи',
-				text: 'Можна приходити зі своєю грою або обрати клубну.',
-				accent: 'Без запису',
-				linkLabel: 'Детальніше →',
-				linkUrl: '#',
-			},
-		],
-	},
-	{
-		weekday: 'Субота',
-		date: '09.08',
-		hours: '14:00–21:00',
-		events: [
-			{
-				time: '15:00',
-				tag: 'Настілки',
-				title: 'Знайомство з новими іграми',
-				text: 'Пояснюємо правила й одразу сідаємо грати.',
-				accent: 'Для новачків',
-				linkLabel: 'Детальніше →',
-				linkUrl: '#',
-			},
-		],
-	},
-	{
-		weekday: 'Неділя',
-		date: '10.08',
-		hours: '14:00–20:00',
-		events: [
-			{
-				time: '14:00',
-				tag: 'Ігротека',
-				title: 'Недільна ігротека',
-				text: 'Спокійний день для великих і маленьких настільних ігор.',
-				accent: 'Без запису',
+				time: '',
+				tag: 'Події',
+				title: 'Розклад на сайті береться з Події',
+				text: 'Додайте або відредагуйте записи в адмінці WordPress → Події.',
 				linkLabel: 'Детальніше →',
 				linkUrl: '#',
 			},
@@ -97,13 +41,13 @@ const UK_MONTH_GENITIVE = {
 };
 
 /**
- * Earliest listed day/event — must match PHP fishka_get_next_event_card().
+ * Hero editor contract — prefers first provided day/event; front PHP uses CPT next-upcoming.
  */
 export function getNextEventCard(days = PROTOTYPE_DAYS) {
 	const day = days[0];
 	const event = day?.events?.[0];
 
-	if (!day || !event) {
+	if (!day || !event || !event.title) {
 		return {
 			label: 'Найближча зустріч',
 			day: '',
@@ -130,8 +74,11 @@ export function getNextEventCard(days = PROTOTYPE_DAYS) {
 export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 	return (
 		<div className="schedule-grid">
+			<p className="home-schedule__editor-note" style={{ marginBottom: '1rem', opacity: 0.75 }}>
+				Розклад на сайті береться з Події
+			</p>
 			{days.map((day) => (
-				<article className="schedule-day" key={`${day.weekday}-${day.date}`}>
+				<article className="schedule-day" key={`${day.weekday}-${day.date}-${day.events?.[0]?.title || 'empty'}`}>
 					<header className="schedule-day__header">
 						<div>
 							<p className="schedule-day__weekday">{day.weekday}</p>

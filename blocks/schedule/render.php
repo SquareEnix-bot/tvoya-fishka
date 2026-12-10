@@ -10,11 +10,41 @@ $schedule = fishka_get_schedule_prototype();
 
 $eyebrow = fishka_block_attr($attributes, 'eyebrow', 'Розклад');
 $title = fishka_block_attr($attributes, 'title', 'Цього тижня у клубі');
-$week_label = fishka_block_attr($attributes, 'weekLabel', $schedule['week_label']);
+// Live CPT weeks always own the label; block attribute is a fallback for empty seed.
+$week_label = !empty($schedule['week_start'])
+    ? (string) $schedule['week_label']
+    : fishka_block_attr($attributes, 'weekLabel', $schedule['week_label']);
+if ($week_label === '' || $week_label === '5–11 серпня') {
+    $week_label = (string) $schedule['week_label'];
+}
 $share_label = fishka_block_attr($attributes, 'shareLabel', 'Поділитися');
 $days = $schedule['days'];
 
-$wrapper = fishka_block_wrapper_attributes($attributes, 'home-schedule', ['id' => 'schedule']);
+$week_start = $schedule['week_start'] ?? null;
+if (!$week_start && class_exists('Fishka_Events_Query')) {
+    $week_start = Fishka_Events_Query::resolve_week_start(fishka_get_schedule_week_start_from_request())->format('Y-m-d');
+}
+if (!$week_start) {
+    $tz = function_exists('wp_timezone') ? wp_timezone() : new DateTimeZone('Europe/Kyiv');
+    $now = new DateTimeImmutable('now', $tz);
+    $dow = (int) $now->format('N');
+    $monday = $dow === 1 ? $now : $now->modify('-' . ($dow - 1) . ' days');
+    $week_start = $monday->format('Y-m-d');
+}
+
+$prev_week = (new DateTimeImmutable($week_start, wp_timezone()))->modify('-7 days')->format('Y-m-d');
+$next_week = (new DateTimeImmutable($week_start, wp_timezone()))->modify('+7 days')->format('Y-m-d');
+$prev_url = esc_url(add_query_arg('schedule_week', $prev_week, home_url('/')) . '#schedule');
+$next_url = esc_url(add_query_arg('schedule_week', $next_week, home_url('/')) . '#schedule');
+
+$wrapper = fishka_block_wrapper_attributes(
+    $attributes,
+    'home-schedule',
+    [
+        'id' => 'schedule',
+        'data-week-start' => $week_start,
+    ]
+);
 ?>
 <section <?= $wrapper; ?>>
     <div class="container">
@@ -25,13 +55,16 @@ $wrapper = fishka_block_wrapper_attributes($attributes, 'home-schedule', ['id' =
                 <p class="home-schedule__week"><?= esc_html($week_label); ?></p>
             </div>
             <div class="home-schedule__controls">
-                <button class="icon-button" type="button" aria-label="<?= esc_attr__('Попередній тиждень', 'fishka'); ?>">←</button>
-                <button class="icon-button" type="button" aria-label="<?= esc_attr__('Наступний тиждень', 'fishka'); ?>">→</button>
+                <a class="icon-button" href="<?= $prev_url; ?>" aria-label="<?= esc_attr__('Попередній тиждень', 'fishka'); ?>">←</a>
+                <a class="icon-button" href="<?= $next_url; ?>" aria-label="<?= esc_attr__('Наступний тиждень', 'fishka'); ?>">→</a>
                 <button class="button button--secondary" type="button"><?= esc_html($share_label); ?></button>
             </div>
         </div>
 
         <div class="schedule-grid">
+            <?php if ($days === []) : ?>
+                <p class="home-schedule__empty">Незабаром оновимо розклад</p>
+            <?php endif; ?>
             <?php foreach ($days as $day) : ?>
                 <article class="schedule-day">
                     <header class="schedule-day__header">
