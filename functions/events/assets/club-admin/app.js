@@ -101,16 +101,29 @@
 	}
 
 	function monthLabel(d) {
-		return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+		var months = cfg.months || [];
+		var name = months[d.getMonth()];
+		if (name) {
+			return name + ' ' + d.getFullYear();
+		}
+		try {
+			return d.toLocaleDateString(cfg.locale || 'uk', { month: 'long', year: 'numeric' });
+		} catch (err) {
+			return d.getFullYear() + '-' + pad(d.getMonth() + 1);
+		}
 	}
 
 	function dayLabel(d) {
-		return d.toLocaleDateString(undefined, {
-			weekday: 'long',
-			day: 'numeric',
-			month: 'long',
-			year: 'numeric',
-		});
+		try {
+			return d.toLocaleDateString(cfg.locale || 'uk', {
+				weekday: 'long',
+				day: 'numeric',
+				month: 'long',
+				year: 'numeric',
+			});
+		} catch (err) {
+			return ymd(d);
+		}
 	}
 
 	function rangeForScreen() {

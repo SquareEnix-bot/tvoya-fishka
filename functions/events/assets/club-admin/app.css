@@ -529,18 +529,21 @@ html[data-theme="dark"] .fishka-calendar__status.is-ok {
 
 .fishka-calendar__event {
 	position: absolute;
-	z-index: 2;
+	z-index: 3;
+	isolation: isolate;
 	padding: 0.28rem 0.35rem;
 	border: 0.094rem solid var(--color-ink);
 	border-radius: 0.3rem;
-	background: var(--color-surface-raised);
+	background-color: var(--color-surface-raised);
+	background-image: none;
 	box-shadow: 0.1rem 0.1rem 0 0 var(--color-red);
 	cursor: pointer;
 	overflow: hidden;
 	text-align: left;
 	color: var(--color-text);
 	box-sizing: border-box;
-	transition: box-shadow 160ms ease, background 160ms ease;
+	opacity: 1;
+	transition: box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .fishka-calendar__event:hover,
@@ -554,13 +557,19 @@ html[data-theme="dark"] .fishka-calendar__status.is-ok {
 }
 
 .fishka-calendar__event.is-draft {
-	opacity: 0.72;
 	border-style: dashed;
+	background-color: var(--color-surface-muted);
+	opacity: 1;
 }
 
 .fishka-calendar__event.is-selected {
-	background: rgba(var(--color-red-rgb), 0.12);
+	/* Opaque tint — never rgba/alpha over the hour grid */
+	background-color: #f6e0df;
 	box-shadow: 0.14rem 0.14rem 0 0 var(--color-ink);
+}
+
+html[data-theme="dark"] .fishka-calendar__event.is-selected {
+	background-color: #4a2a28;
 }
 
 .fishka-calendar__event-time {
