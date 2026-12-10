@@ -150,9 +150,7 @@ final class Fishka_Events_Club_Admin
             return;
         }
 
-        // Admin chrome stays English regardless of public front locale.
-        switch_to_locale('en_US');
-
+        // Front locale filter already forces `uk` for non-admin requests.
         nocache_headers();
         show_admin_bar(false);
         self::handle_login_post();
@@ -277,6 +275,9 @@ final class Fishka_Events_Club_Admin
             'error' => __('Something went wrong.', 'fishka'),
             'confirmDelete' => __('Delete this event?', 'fishka'),
             'noTag' => __('No tag', 'fishka'),
+            'newTag' => __('New tag', 'fishka'),
+            'createTag' => __('Create tag', 'fishka'),
+            'tagCreated' => __('Tag created.', 'fishka'),
             'clickDay' => __('Click a day to manage its schedule.', 'fishka'),
             'clickSlot' => __('Click an empty hour to create an event.', 'fishka'),
             'pickEvent' => __('Select an event or an empty hour.', 'fishka'),

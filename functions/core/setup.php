@@ -2,8 +2,8 @@
 // Theme setup and frontend-related tweaks
 
 /**
- * Club front UI is Ukrainian even when WP site/admin locale is en_US.
- * Admin (and WP-CLI) keep the site locale so Events chrome stays English.
+ * Club front UI (including /events-management/) is Ukrainian even when
+ * WP site/admin locale is en_US. Classic wp-admin and WP-CLI keep site locale.
  */
 function fishka_force_front_uk_locale(string $locale): string
 {

@@ -20,6 +20,7 @@
 		anchor: startOfLocalDay(new Date()),
 		day: null,
 		events: [],
+		tags: Array.isArray(cfg.tags) ? cfg.tags.slice() : [],
 		templates: Array.isArray(cfg.templates) ? cfg.templates.slice() : [],
 		loading: false,
 		error: '',
@@ -168,7 +169,7 @@
 			id: null,
 			template_id: '',
 			title: '',
-			tag_id: cfg.tags && cfg.tags[0] ? cfg.tags[0].id : 0,
+			tag_id: state.tags && state.tags[0] ? state.tags[0].id : 0,
 			start_at: toLocalInput(ymd(start) + ' ' + formatTime(start) + ':00'),
 			end_at: toLocalInput(ymd(end) + ' ' + formatTime(end) + ':00'),
 			status: 'publish',
@@ -177,10 +178,9 @@
 			signup_required: false,
 			badge_newcomer: false,
 			badge_no_signup: true,
-			link_url: '',
-			link_label: '',
 			status_note: '',
 			template_name: '',
+			new_tag_name: '',
 		};
 	}
 
@@ -205,8 +205,6 @@
 		next.signup_required = !!fields.signup_required;
 		next.badge_newcomer = !!fields.badge_newcomer;
 		next.badge_no_signup = !!fields.badge_no_signup;
-		next.link_url = fields.link_url || '';
-		next.link_label = fields.link_label || '';
 		next.status_note = fields.status_note || '';
 
 		if (!keepTimes && next.start_at) {
@@ -262,10 +260,9 @@
 			signup_required: !!ev.signup_required,
 			badge_newcomer: !!ev.badge_newcomer,
 			badge_no_signup: !!ev.badge_no_signup,
-			link_url: ev.link_url || '',
-			link_label: ev.link_label || '',
 			status_note: ev.status_note || '',
 			template_name: '',
+			new_tag_name: '',
 		};
 		render();
 	}
@@ -297,10 +294,54 @@
 			signup_required: formEl.signup_required.checked,
 			badge_newcomer: formEl.badge_newcomer.checked,
 			badge_no_signup: formEl.badge_no_signup.checked,
-			link_url: formEl.link_url.value.trim(),
-			link_label: formEl.link_label.value.trim(),
+			// CTA URL/label omitted — front presenter auto-fills; REST leaves meta alone.
 			status_note: formEl.status_note.value.trim(),
 		};
+	}
+
+	function createTagFromForm(formEl) {
+		var name = (formEl.new_tag_name && formEl.new_tag_name.value
+			? formEl.new_tag_name.value
+			: ''
+		).trim();
+		if (!name) {
+			state.error = t('error');
+			render();
+			return;
+		}
+		state.loading = true;
+		state.error = '';
+		state.notice = '';
+		render();
+		api('/tags', { method: 'POST', body: { name: name } })
+			.then(function (tag) {
+				state.loading = false;
+				if (!tag || !tag.id) {
+					state.error = t('error');
+					render();
+					return;
+				}
+				var exists = state.tags.some(function (row) {
+					return Number(row.id) === Number(tag.id);
+				});
+				if (!exists) {
+					state.tags = state.tags.concat([
+						{ id: tag.id, name: tag.name, slug: tag.slug || '' },
+					]);
+				}
+				cfg.tags = state.tags.slice();
+				if (state.form) {
+					state.form.tag_id = tag.id;
+					state.form.new_tag_name = '';
+				}
+				state.notice = t('tagCreated');
+				render();
+			})
+			.catch(function (err) {
+				state.loading = false;
+				state.error = err.message || t('error');
+				render();
+			});
 	}
 
 	function saveForm(formEl) {
@@ -430,7 +471,7 @@
 			});
 	}
 
-	function eventTopHeight(ev) {
+	function eventMinutes(ev) {
 		var start = parseMysql(ev.start_at);
 		var end = parseMysql(ev.end_at) || (start ? new Date(start.getTime() + 60 * 60 * 1000) : null);
 		if (!start || !end) {
@@ -442,9 +483,19 @@
 		var gridEnd = HOUR_END * 60;
 		var clampedStart = Math.max(startMin, gridStart);
 		var clampedEnd = Math.min(Math.max(endMin, clampedStart + 30), gridEnd);
+		return {
+			ev: ev,
+			start: start,
+			startMin: clampedStart,
+			endMin: clampedEnd,
+		};
+	}
+
+	function eventTopHeight(item) {
 		var span = HOUR_COUNT * 60;
-		var topPct = ((clampedStart - gridStart) / span) * 100;
-		var heightPct = ((clampedEnd - clampedStart) / span) * 100;
+		var gridStart = HOUR_START * 60;
+		var topPct = ((item.startMin - gridStart) / span) * 100;
+		var heightPct = ((item.endMin - item.startMin) / span) * 100;
 		return { top: topPct + '%', height: Math.max(heightPct, 2.2) + '%' };
 	}
 
@@ -453,6 +504,50 @@
 		return state.events.filter(function (ev) {
 			return String(ev.start_at || '').slice(0, 10) === key;
 		});
+	}
+
+	/**
+	 * Pack overlapping events into columns so concurrent items sit side-by-side.
+	 */
+	function layoutDayEvents(day) {
+		var items = eventsForDay(day)
+			.map(eventMinutes)
+			.filter(Boolean)
+			.sort(function (a, b) {
+				if (a.startMin !== b.startMin) {
+					return a.startMin - b.startMin;
+				}
+				return b.endMin - a.endMin;
+			});
+
+		var colEnds = [];
+		items.forEach(function (item) {
+			var placed = false;
+			for (var c = 0; c < colEnds.length; c++) {
+				if (colEnds[c] <= item.startMin) {
+					item.col = c;
+					colEnds[c] = item.endMin;
+					placed = true;
+					break;
+				}
+			}
+			if (!placed) {
+				item.col = colEnds.length;
+				colEnds.push(item.endMin);
+			}
+		});
+
+		items.forEach(function (item) {
+			var maxCol = item.col;
+			items.forEach(function (other) {
+				if (other.startMin < item.endMin && other.endMin > item.startMin) {
+					maxCol = Math.max(maxCol, other.col);
+				}
+			});
+			item.cols = maxCol + 1;
+		});
+
+		return items;
 	}
 
 	function el(tag, attrs, children) {
@@ -629,14 +724,14 @@
 			},
 		});
 
-		eventsForDay(day).forEach(function (ev) {
-			var pos = eventTopHeight(ev);
-			if (!pos) {
-				return;
-			}
+		layoutDayEvents(day).forEach(function (item) {
+			var pos = eventTopHeight(item);
+			var ev = item.ev;
 			var tag = ev.tags && ev.tags[0] ? ev.tags[0].name : '';
-			var start = parseMysql(ev.start_at);
 			var selected = state.form && state.form.mode === 'edit' && Number(state.form.id) === Number(ev.id);
+			var gap = 0.35;
+			var width = 100 / item.cols;
+			var left = item.col * width;
 			col.appendChild(
 				el(
 					'button',
@@ -646,7 +741,20 @@
 							'fishka-calendar__event' +
 							(ev.status === 'draft' ? ' is-draft' : '') +
 							(selected ? ' is-selected' : ''),
-						style: 'top:' + pos.top + ';height:' + pos.height + ';',
+						style:
+							'top:' +
+							pos.top +
+							';height:' +
+							pos.height +
+							';left:calc(' +
+							left +
+							'% + ' +
+							gap +
+							'rem);width:calc(' +
+							width +
+							'% - ' +
+							gap * 1.5 +
+							'rem);',
 						onClick: function (e) {
 							e.stopPropagation();
 							openEdit(ev);
@@ -655,7 +763,7 @@
 					[
 						el('span', {
 							className: 'fishka-calendar__event-time',
-							text: start ? formatTime(start) : '',
+							text: item.start ? formatTime(item.start) : '',
 						}),
 						el('span', { className: 'fishka-calendar__event-title', text: ev.title || '' }),
 						tag ? el('span', { className: 'fishka-calendar__event-tag', text: tag }) : null,
@@ -689,7 +797,7 @@
 
 		var m = state.form;
 		var tagOptions = [el('option', { value: '0', text: t('noTag') })].concat(
-			(cfg.tags || []).map(function (tag) {
+			state.tags.map(function (tag) {
 				return el('option', {
 					value: String(tag.id),
 					text: tag.name,
@@ -790,6 +898,29 @@
 		);
 
 		form.appendChild(
+			el('div', { className: 'fishka-calendar__tag-create' }, [
+				el('label', {}, [
+					el('span', { text: t('newTag') }),
+					el('input', {
+						type: 'text',
+						name: 'new_tag_name',
+						value: m.new_tag_name || '',
+						placeholder: t('newTag'),
+					}),
+				]),
+				el('button', {
+					type: 'button',
+					className: 'fishka-calendar__btn',
+					text: t('createTag'),
+					onClick: function (e) {
+						e.preventDefault();
+						createTagFromForm(form);
+					},
+				}),
+			])
+		);
+
+		form.appendChild(
 			el('div', { className: 'fishka-calendar__row fishka-calendar__row--2' }, [
 				el('label', {}, [
 					el('span', { text: t('start') }),
@@ -857,19 +988,6 @@
 						checked: m.badge_no_signup,
 					}),
 					document.createTextNode(t('noSignupBadge')),
-				]),
-			])
-		);
-
-		form.appendChild(
-			el('div', { className: 'fishka-calendar__row fishka-calendar__row--2' }, [
-				el('label', {}, [
-					el('span', { text: t('ctaUrl') }),
-					el('input', { type: 'url', name: 'link_url', value: m.link_url }),
-				]),
-				el('label', {}, [
-					el('span', { text: t('ctaLabel') }),
-					el('input', { type: 'text', name: 'link_label', value: m.link_label }),
 				]),
 			])
 		);

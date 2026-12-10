@@ -92,6 +92,69 @@ final class Fishka_Events_Calendar_Rest
                 ],
             ],
         ]);
+
+        register_rest_route(self::NAMESPACE, '/calendar/tags', [
+            [
+                'methods' => WP_REST_Server::CREATABLE,
+                'callback' => [self::class, 'create_tag'],
+                'permission_callback' => [self::class, 'can_manage_tags'],
+            ],
+        ]);
+    }
+
+    public static function can_manage_tags(): bool
+    {
+        return current_user_can(Fishka_Events_Roles::manage_cap())
+            && current_user_can('edit_fishka_event_tags');
+    }
+
+    public static function create_tag(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $params = $request->get_json_params();
+        if (!is_array($params)) {
+            $params = $request->get_params();
+        }
+
+        $name = isset($params['name']) ? sanitize_text_field((string) $params['name']) : '';
+        if ($name === '') {
+            return new WP_Error('fishka_tag_name', __('Tag name is required.', 'fishka'), ['status' => 400]);
+        }
+
+        $existing = term_exists($name, Fishka_Events_Cpt::TAXONOMY);
+        if (is_array($existing) && !empty($existing['term_id'])) {
+            $term = get_term((int) $existing['term_id'], Fishka_Events_Cpt::TAXONOMY);
+            if ($term instanceof WP_Term) {
+                return new WP_REST_Response(
+                    [
+                        'id' => (int) $term->term_id,
+                        'name' => $term->name,
+                        'slug' => $term->slug,
+                        'existing' => true,
+                    ],
+                    200
+                );
+            }
+        }
+
+        $created = wp_insert_term($name, Fishka_Events_Cpt::TAXONOMY);
+        if (is_wp_error($created)) {
+            return $created;
+        }
+
+        $term = get_term((int) $created['term_id'], Fishka_Events_Cpt::TAXONOMY);
+        if (!$term instanceof WP_Term) {
+            return new WP_Error('fishka_tag_missing', __('Tag not found after create.', 'fishka'), ['status' => 500]);
+        }
+
+        return new WP_REST_Response(
+            [
+                'id' => (int) $term->term_id,
+                'name' => $term->name,
+                'slug' => $term->slug,
+                'existing' => false,
+            ],
+            201
+        );
     }
 
     public static function list_templates(): WP_REST_Response
@@ -323,6 +386,8 @@ final class Fishka_Events_Calendar_Rest
             $tag_ids[] = absint($params['tag_id']);
         }
 
+        $touch_links = array_key_exists('link_url', $params) || array_key_exists('link_label', $params);
+
         return [
             'title' => $title,
             'status' => $status,
@@ -333,8 +398,13 @@ final class Fishka_Events_Calendar_Rest
             'signup_required' => $signup,
             'badge_newcomer' => $badge_newcomer,
             'badge_no_signup' => $badge_no_signup,
-            'link_url' => isset($params['link_url']) ? esc_url_raw((string) $params['link_url']) : '',
-            'link_label' => isset($params['link_label']) ? sanitize_text_field((string) $params['link_label']) : '',
+            'touch_links' => $touch_links,
+            'link_url' => $touch_links
+                ? (isset($params['link_url']) ? esc_url_raw((string) $params['link_url']) : '')
+                : '',
+            'link_label' => $touch_links
+                ? (isset($params['link_label']) ? sanitize_text_field((string) $params['link_label']) : '')
+                : '',
             'status_note' => isset($params['status_note']) ? sanitize_text_field((string) $params['status_note']) : '',
             'tag_ids' => $tag_ids,
         ];
@@ -352,8 +422,10 @@ final class Fishka_Events_Calendar_Rest
         update_post_meta($post_id, 'fishka_signup_required', $payload['signup_required']);
         update_post_meta($post_id, 'fishka_badge_newcomer', $payload['badge_newcomer']);
         update_post_meta($post_id, 'fishka_badge_no_signup', $payload['badge_no_signup']);
-        update_post_meta($post_id, 'fishka_link_url', $payload['link_url']);
-        update_post_meta($post_id, 'fishka_link_label', $payload['link_label']);
+        if (!empty($payload['touch_links'])) {
+            update_post_meta($post_id, 'fishka_link_url', $payload['link_url']);
+            update_post_meta($post_id, 'fishka_link_label', $payload['link_label']);
+        }
         update_post_meta($post_id, 'fishka_status_note', $payload['status_note']);
     }
 

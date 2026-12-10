@@ -128,5 +128,10 @@ return array (
     'Log in' => 'Увійти',
     'Template name is required.' => 'Назва шаблону обов’язкова.',
     'Template not found.' => 'Шаблон не знайдено.',
+    'New tag' => 'Новий тег',
+    'Create tag' => 'Створити тег',
+    'Tag created.' => 'Тег створено.',
+    'Tag name is required.' => 'Назва тегу обов’язкова.',
+    'Tag not found after create.' => 'Тег не знайдено після створення.',
   ),
 );
