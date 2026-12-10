@@ -149,7 +149,15 @@
 			credentials: 'same-origin',
 			body: options.body ? JSON.stringify(options.body) : undefined,
 		}).then(function (res) {
-			return res.json().then(function (data) {
+			return res.text().then(function (text) {
+				var data = null;
+				if (text) {
+					try {
+						data = JSON.parse(text);
+					} catch (err) {
+						throw new Error(t('error'));
+					}
+				}
 				if (!res.ok) {
 					var msg =
 						(data && data.message) ||
@@ -159,6 +167,58 @@
 				}
 				return data;
 			});
+		});
+	}
+
+	function field(formEl, name) {
+		if (!formEl || !formEl.elements) {
+			return null;
+		}
+		return formEl.elements.namedItem(name);
+	}
+
+	function fieldValue(formEl, name) {
+		var node = field(formEl, name);
+		return node && typeof node.value === 'string' ? node.value : '';
+	}
+
+	function fieldChecked(formEl, name) {
+		var node = field(formEl, name);
+		return !!(node && node.checked);
+	}
+
+	function applyPayloadToFormState(body, extras) {
+		if (!state.form || !body) {
+			return;
+		}
+		state.form.title = body.title || '';
+		state.form.tag_id = body.tag_ids && body.tag_ids.length ? body.tag_ids[0] : 0;
+		state.form.start_at = toLocalInput(body.start_at);
+		state.form.end_at = toLocalInput(body.end_at);
+		state.form.status = body.status || state.form.status || 'publish';
+		state.form.capacity = body.capacity || 0;
+		state.form.seats_taken = body.seats_taken || 0;
+		state.form.signup_required = !!body.signup_required;
+		state.form.badge_newcomer = !!body.badge_newcomer;
+		state.form.badge_no_signup = !!body.badge_no_signup;
+		state.form.status_note = body.status_note || '';
+		if (extras) {
+			if (typeof extras.template_name === 'string') {
+				state.form.template_name = extras.template_name;
+			}
+			if (typeof extras.new_tag_name === 'string') {
+				state.form.new_tag_name = extras.new_tag_name;
+			}
+		}
+	}
+
+	function syncFormToState(formEl) {
+		if (!state.form || !formEl) {
+			return;
+		}
+		applyPayloadToFormState(readForm(formEl), {
+			template_name: fieldValue(formEl, 'template_name'),
+			new_tag_name: fieldValue(formEl, 'new_tag_name'),
 		});
 	}
 
@@ -356,27 +416,27 @@
 	}
 
 	function readForm(formEl) {
+		var tagRaw = fieldValue(formEl, 'tag_id');
+		var tagId = parseInt(tagRaw, 10);
 		return {
-			title: formEl.title.value.trim(),
-			tag_ids: formEl.tag_id.value ? [parseInt(formEl.tag_id.value, 10)] : [],
-			start_at: fromLocalInput(formEl.start_at.value),
-			end_at: fromLocalInput(formEl.end_at.value),
-			status: formEl.status.value,
-			capacity: parseInt(formEl.capacity.value, 10) || 0,
-			seats_taken: parseInt(formEl.seats_taken.value, 10) || 0,
-			signup_required: formEl.signup_required.checked,
-			badge_newcomer: formEl.badge_newcomer.checked,
-			badge_no_signup: formEl.badge_no_signup.checked,
+			title: fieldValue(formEl, 'title').trim(),
+			tag_ids: tagId ? [tagId] : [],
+			start_at: fromLocalInput(fieldValue(formEl, 'start_at')),
+			end_at: fromLocalInput(fieldValue(formEl, 'end_at')),
+			status: fieldValue(formEl, 'status') || 'publish',
+			capacity: parseInt(fieldValue(formEl, 'capacity'), 10) || 0,
+			seats_taken: parseInt(fieldValue(formEl, 'seats_taken'), 10) || 0,
+			signup_required: fieldChecked(formEl, 'signup_required'),
+			badge_newcomer: fieldChecked(formEl, 'badge_newcomer'),
+			badge_no_signup: fieldChecked(formEl, 'badge_no_signup'),
 			// CTA URL/label omitted — front presenter auto-fills; REST leaves meta alone.
-			status_note: formEl.status_note.value.trim(),
+			status_note: fieldValue(formEl, 'status_note').trim(),
 		};
 	}
 
 	function createTagFromForm(formEl) {
-		var name = (formEl.new_tag_name && formEl.new_tag_name.value
-			? formEl.new_tag_name.value
-			: ''
-		).trim();
+		syncFormToState(formEl);
+		var name = ((state.form && state.form.new_tag_name) || '').trim();
 		if (!name) {
 			state.error = t('error');
 			render();
@@ -418,25 +478,34 @@
 	}
 
 	function saveForm(formEl) {
+		if (!state.form) {
+			return;
+		}
 		var body = readForm(formEl);
+		applyPayloadToFormState(body, {
+			template_name: fieldValue(formEl, 'template_name'),
+			new_tag_name: fieldValue(formEl, 'new_tag_name'),
+		});
 		if (!body.title || !body.start_at) {
 			state.error = t('error');
 			render();
 			return;
 		}
+		var editing = state.form.mode === 'edit';
+		var eventId = state.form.id;
 		state.loading = true;
 		state.error = '';
 		state.notice = '';
 		render();
 
-		var req =
-			state.form.mode === 'edit'
-				? api('/events/' + state.form.id, { method: 'PUT', body: body })
-				: api('/events', { method: 'POST', body: body });
+		var req = editing
+			? api('/events/' + eventId, { method: 'PUT', body: body })
+			: api('/events', { method: 'POST', body: body });
 
 		req
 			.then(function () {
 				state.form = null;
+				state.notice = t('eventSaved');
 				return loadEvents();
 			})
 			.catch(function (err) {
@@ -450,14 +519,20 @@
 		if (!state.form) {
 			return;
 		}
-		var name = (formEl.template_name.value || '').trim();
+		var body = readForm(formEl);
+		applyPayloadToFormState(body, {
+			template_name: fieldValue(formEl, 'template_name'),
+			new_tag_name: fieldValue(formEl, 'new_tag_name'),
+		});
+		var name = fieldValue(formEl, 'template_name').trim();
 		if (!name) {
 			name = window.prompt(t('templateName'), state.form.title || '');
 			if (!name) {
 				return;
 			}
 		}
-		var body = readForm(formEl);
+		var startLocal = fieldValue(formEl, 'start_at');
+		var endLocal = fieldValue(formEl, 'end_at');
 		state.loading = true;
 		state.error = '';
 		state.notice = '';
@@ -468,7 +543,7 @@
 			body: {
 				name: name,
 				fields: Object.assign({}, body, {
-					duration_minutes: durationMinutes(formEl.start_at.value, formEl.end_at.value),
+					duration_minutes: durationMinutes(startLocal, endLocal),
 				}),
 			},
 		})
@@ -486,8 +561,10 @@
 					} else {
 						state.templates = state.templates.concat([saved]);
 					}
-					state.form.template_id = saved.id;
-					state.form.template_name = '';
+					if (state.form) {
+						state.form.template_id = saved.id;
+						state.form.template_name = '';
+					}
 				}
 				render();
 			})
@@ -532,9 +609,12 @@
 			return;
 		}
 		state.loading = true;
+		state.error = '';
+		state.notice = '';
 		api('/events/' + state.form.id, { method: 'DELETE' })
 			.then(function () {
 				state.form = null;
+				state.notice = t('eventDeleted');
 				return loadEvents();
 			})
 			.catch(function (err) {
@@ -749,7 +829,7 @@
 					children.push(
 						el('span', {
 							className: 'fishka-calendar__month-more',
-							text: '+' + extra + ' more',
+							text: t('moreEvents').replace('%d', String(extra)),
 						})
 					);
 				}
