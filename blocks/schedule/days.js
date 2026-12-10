@@ -1,7 +1,10 @@
 /**
- * Prototype schedule data.
- * Replace with Events CPT query in a dynamic block later.
+ * Prototype schedule data (editor mirror).
+ * Front PHP source of truth: blocks/schedule/data.php — keep in sync.
  */
+export const PROTOTYPE_WEEK_LABEL = '5–11 серпня';
+export const PROTOTYPE_STANDING_HOURS = 'Ср і пт з 18:00 · сб–нд з 14:00';
+
 export const PROTOTYPE_DAYS = [
 	{
 		weekday: 'Середа',
@@ -77,6 +80,52 @@ export const PROTOTYPE_DAYS = [
 		],
 	},
 ];
+
+const UK_MONTH_GENITIVE = {
+	'01': 'січня',
+	'02': 'лютого',
+	'03': 'березня',
+	'04': 'квітня',
+	'05': 'травня',
+	'06': 'червня',
+	'07': 'липня',
+	'08': 'серпня',
+	'09': 'вересня',
+	10: 'жовтня',
+	11: 'листопада',
+	12: 'грудня',
+};
+
+/**
+ * Earliest listed day/event — must match PHP fishka_get_next_event_card().
+ */
+export function getNextEventCard(days = PROTOTYPE_DAYS) {
+	const day = days[0];
+	const event = day?.events?.[0];
+
+	if (!day || !event) {
+		return {
+			label: 'Найближча зустріч',
+			day: '',
+			month: '',
+			time: '',
+			title: '',
+		};
+	}
+
+	const [dayNum = '', monthNum = ''] = String(day.date).split('.');
+	const monthKey = monthNum.padStart(2, '0');
+	const month = UK_MONTH_GENITIVE[monthKey] || UK_MONTH_GENITIVE[Number(monthNum)] || '';
+	const weekday = String(day.weekday || '').toLocaleLowerCase('uk-UA');
+
+	return {
+		label: 'Найближча зустріч',
+		day: dayNum.padStart(2, '0'),
+		month: [month, weekday].filter(Boolean).join(' / '),
+		time: event.time || '',
+		title: event.title || '',
+	};
+}
 
 export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 	return (

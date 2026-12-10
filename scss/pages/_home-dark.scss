@@ -14,12 +14,21 @@ html[data-theme="dark"] {
     display: block;
   }
 
-  .schedule-day:hover {
-    box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
+  // Re-assert hard panel recipe (ink is soft in dusk — keep offset readable).
+  .schedule-day,
+  .event-card,
+  .step-card,
+  .home-contacts__card,
+  .home-hero__media {
+    box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
   }
 
   .home-hero__next-event {
     box-shadow: 0.28rem 0.28rem 0 0 var(--color-red);
+  }
+
+  .schedule-day:hover {
+    box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
   }
 
   // Sticky stays “paper yellow” — muted amber + dark ink, not a muddy card
@@ -39,6 +48,24 @@ html[data-theme="dark"] {
 
   .home-about__polaroid:hover {
     box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
+  }
+
+  // Map keeps light-mode physicality: tilt + hard shadow + red pin.
+  .home-contacts__map {
+    transform: rotate(1.25deg);
+    box-shadow: 0.26rem 0.26rem 0 0 var(--color-ink);
+
+    &:hover {
+      transform: rotate(0deg) translate(-0.08rem, -0.08rem);
+      box-shadow: 0.34rem 0.34rem 0 0 var(--color-red);
+    }
+  }
+
+  .home-contacts__pin {
+    border-color: var(--color-ink);
+    background: var(--color-red);
+    box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
+    transform: rotate(12deg);
   }
 
   .home-contacts__map:hover,

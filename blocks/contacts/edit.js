@@ -1,5 +1,6 @@
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
+import { PROTOTYPE_STANDING_HOURS } from '../schedule/days';
 import './editor.scss';
 
 export default function Edit({ attributes, setAttributes }) {
@@ -11,6 +12,7 @@ export default function Edit({ attributes, setAttributes }) {
 		addressValue,
 		hoursLabel,
 		hoursValue,
+		hoursScheduleLabel,
 		contactLabel,
 		telegramLabel,
 		telegramUrl,
@@ -104,9 +106,17 @@ export default function Edit({ attributes, setAttributes }) {
 								/>
 								<RichText
 									tagName="strong"
-									value={hoursValue}
+									value={hoursValue || PROTOTYPE_STANDING_HOURS}
 									onChange={(v) => setAttributes({ hoursValue: v })}
 									allowedFormats={[]}
+								/>
+								<RichText
+									tagName="a"
+									className="home-contacts__hours-link"
+									value={hoursScheduleLabel}
+									onChange={(v) => setAttributes({ hoursScheduleLabel: v })}
+									allowedFormats={[]}
+									withoutInteractiveFormatting
 								/>
 							</li>
 							<li className="home-contacts__card home-contacts__card--3">

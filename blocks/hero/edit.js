@@ -1,10 +1,12 @@
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, RichText, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, TextControl } from '@wordpress/components';
+import { getNextEventCard } from '../schedule/days';
 import './editor.scss';
 
 export default function Edit({ attributes, setAttributes }) {
 	const {
+		brandLabel,
 		title,
 		titleAccent,
 		text,
@@ -14,13 +16,9 @@ export default function Edit({ attributes, setAttributes }) {
 		secondaryUrl,
 		visualLabel,
 		visualImage,
-		nextEventLabel,
-		nextEventDay,
-		nextEventMonth,
-		nextEventTime,
-		nextEventTitle,
 	} = attributes;
 
+	const nextEvent = getNextEventCard();
 	const blockProps = useBlockProps({ className: 'home-hero' });
 
 	return (
@@ -43,6 +41,14 @@ export default function Edit({ attributes, setAttributes }) {
 			<section {...blockProps}>
 				<div className="container home-hero__grid">
 					<div className="home-hero__content">
+						<RichText
+							tagName="p"
+							className="home-hero__brand"
+							value={brandLabel}
+							onChange={(value) => setAttributes({ brandLabel: value })}
+							placeholder={__('Brand…', 'fishka')}
+							allowedFormats={[]}
+						/>
 						<h1>
 							<RichText
 								tagName="span"
@@ -103,46 +109,16 @@ export default function Edit({ attributes, setAttributes }) {
 								</span>
 							)}
 						</figure>
-						<aside className="home-hero__next-event">
-							<RichText
-								tagName="span"
-								className="home-hero__next-event-label"
-								value={nextEventLabel}
-								onChange={(value) => setAttributes({ nextEventLabel: value })}
-								allowedFormats={[]}
-							/>
+						<aside className="home-hero__next-event" aria-label={nextEvent.label}>
+							<span className="home-hero__next-event-label">{nextEvent.label}</span>
 							<div className="home-hero__next-event-main">
-								<RichText
-									tagName="span"
-									className="home-hero__next-event-day"
-									value={nextEventDay}
-									onChange={(value) => setAttributes({ nextEventDay: value })}
-									allowedFormats={[]}
-								/>
+								<span className="home-hero__next-event-day">{nextEvent.day}</span>
 								<div className="home-hero__next-event-meta">
-									<RichText
-										tagName="span"
-										className="home-hero__next-event-month"
-										value={nextEventMonth}
-										onChange={(value) => setAttributes({ nextEventMonth: value })}
-										allowedFormats={[]}
-									/>
-									<RichText
-										tagName="span"
-										className="home-hero__next-event-time"
-										value={nextEventTime}
-										onChange={(value) => setAttributes({ nextEventTime: value })}
-										allowedFormats={[]}
-									/>
+									<span className="home-hero__next-event-month">{nextEvent.month}</span>
+									<span className="home-hero__next-event-time">{nextEvent.time}</span>
 								</div>
 							</div>
-							<RichText
-								tagName="strong"
-								className="home-hero__next-event-title"
-								value={nextEventTitle}
-								onChange={(value) => setAttributes({ nextEventTitle: value })}
-								allowedFormats={[]}
-							/>
+							<strong className="home-hero__next-event-title">{nextEvent.title}</strong>
 						</aside>
 						<span className="home-hero__dice" aria-hidden="true">
 							<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">

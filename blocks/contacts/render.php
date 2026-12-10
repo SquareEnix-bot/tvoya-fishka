@@ -1,5 +1,8 @@
 <?php
 require_once dirname(__DIR__) . '/_shared.php';
+require_once dirname(__DIR__) . '/schedule/data.php';
+
+$schedule = fishka_get_schedule_prototype();
 
 $eyebrow = fishka_block_attr($attributes, 'eyebrow', 'Де ми');
 $title = fishka_block_attr($attributes, 'title', 'Заходь у');
@@ -11,7 +14,12 @@ $address_value = fishka_block_attr(
     'м. Луцьк, вул. Лесі Українки 33а, офісний центр «Старе місто», 4 поверх'
 );
 $hours_label = fishka_block_attr($attributes, 'hoursLabel', 'Години');
-$hours_value = fishka_block_attr($attributes, 'hoursValue', 'За актуальним розкладом');
+$hours_value = fishka_block_attr($attributes, 'hoursValue', $schedule['standing_hours']);
+// Migrate stale vague copy still saved on older block instances.
+if ($hours_value === '' || $hours_value === 'За актуальним розкладом') {
+    $hours_value = $schedule['standing_hours'];
+}
+$hours_schedule_label = fishka_block_attr($attributes, 'hoursScheduleLabel', 'Див. розклад');
 $contact_label = fishka_block_attr($attributes, 'contactLabel', 'Зв’язок');
 $telegram_label = fishka_block_attr($attributes, 'telegramLabel', 'Telegram');
 $telegram_url = fishka_block_attr($attributes, 'telegramUrl', 'https://t.me/+HVfLXv3mJU02OTI6');
@@ -27,6 +35,7 @@ $map_embed_url = fishka_block_attr(
 $map_title = fishka_block_attr($attributes, 'mapTitle', 'Карта: Твоя фішка, Луцьк');
 
 $wrapper = fishka_block_wrapper_attributes($attributes, 'home-contacts', ['id' => 'contacts']);
+$schedule_url = home_url('/#schedule');
 ?>
 <section <?= $wrapper; ?>>
     <div class="container home-contacts__grid">
@@ -45,6 +54,7 @@ $wrapper = fishka_block_wrapper_attributes($attributes, 'home-contacts', ['id' =
                 <li class="home-contacts__card home-contacts__card--2">
                     <span><?= esc_html($hours_label); ?></span>
                     <strong><?= esc_html($hours_value); ?></strong>
+                    <a class="home-contacts__hours-link" href="<?= esc_url($schedule_url); ?>"><?= esc_html($hours_schedule_label); ?></a>
                 </li>
                 <li class="home-contacts__card home-contacts__card--3">
                     <span><?= esc_html($contact_label); ?></span>

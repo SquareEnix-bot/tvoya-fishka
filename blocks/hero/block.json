@@ -26,6 +26,10 @@
       "type": "string",
       "default": "full"
     },
+    "brandLabel": {
+      "type": "string",
+      "default": "Твоя фішка"
+    },
     "title": {
       "type": "string",
       "default": "Тут знаходять свою"
@@ -56,31 +60,11 @@
     },
     "visualLabel": {
       "type": "string",
-      "default": "Фото клубу"
+      "default": "Партія за столом у клубі"
     },
     "visualImage": {
       "type": "string",
       "default": ""
-    },
-    "nextEventLabel": {
-      "type": "string",
-      "default": "Найближча зустріч"
-    },
-    "nextEventDay": {
-      "type": "string",
-      "default": "05"
-    },
-    "nextEventMonth": {
-      "type": "string",
-      "default": "червня / середа"
-    },
-    "nextEventTime": {
-      "type": "string",
-      "default": "18:15"
-    },
-    "nextEventTitle": {
-      "type": "string",
-      "default": "Відкрита партія"
     }
   },
   "editorScript": "file:./index.js",

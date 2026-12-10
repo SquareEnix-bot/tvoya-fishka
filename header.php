@@ -116,8 +116,8 @@
                         </span>
                     </button>
 
-                    <a class="button button--primary site-header__cta" href="#contacts">
-                        <?= esc_html__('Реєстрація', 'fishka'); ?>
+                    <a class="button button--primary site-header__cta" href="<?= esc_url(home_url('/#schedule')); ?>">
+                        <?= esc_html__('Дивитися розклад', 'fishka'); ?>
                     </a>
                 </div>
             </div>

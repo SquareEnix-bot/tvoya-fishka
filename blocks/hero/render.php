@@ -6,6 +6,7 @@
  */
 
 require_once dirname(__DIR__) . '/_shared.php';
+require_once dirname(__DIR__) . '/schedule/data.php';
 
 $title = fishka_block_attr($attributes, 'title', 'Тут знаходять свою');
 $title_accent = fishka_block_attr($attributes, 'titleAccent', 'фішку.');
@@ -18,23 +19,35 @@ $primary_label = fishka_block_attr($attributes, 'primaryLabel', 'Дивитис�
 $primary_url = fishka_block_attr($attributes, 'primaryUrl', '#schedule');
 $secondary_label = fishka_block_attr($attributes, 'secondaryLabel', 'Як нас знайти?');
 $secondary_url = fishka_block_attr($attributes, 'secondaryUrl', '#contacts');
-$visual_label = fishka_block_attr($attributes, 'visualLabel', 'Фото клубу');
-$visual_image = fishka_block_attr(
-    $attributes,
-    'visualImage',
-    get_template_directory_uri() . '/img/home/hero-games.jpg'
-);
-$next_event_label = fishka_block_attr($attributes, 'nextEventLabel', 'Найближча зустріч');
-$next_event_day = fishka_block_attr($attributes, 'nextEventDay', '05');
-$next_event_month = fishka_block_attr($attributes, 'nextEventMonth', 'червня / середа');
-$next_event_time = fishka_block_attr($attributes, 'nextEventTime', '18:15');
-$next_event_title = fishka_block_attr($attributes, 'nextEventTitle', 'Відкрита партія');
+$brand_label = fishka_block_attr($attributes, 'brandLabel', 'Твоя фішка');
+$visual_label = fishka_block_attr($attributes, 'visualLabel', 'Партія за столом у клубі');
+$default_visual = get_template_directory_uri() . '/img/home/about-table.jpg';
+$visual_image = fishka_block_attr($attributes, 'visualImage', $default_visual);
+// Prefer club-table art direction over the older shelf stock still saved on some instances.
+if (
+    $visual_image === ''
+    || str_contains($visual_image, 'hero-games.jpg')
+) {
+    $visual_image = $default_visual;
+}
+if ($visual_label === 'Фото клубу') {
+    $visual_label = 'Партія за столом у клубі';
+}
+
+// Always derive next-event from the shared schedule prototype (never drift from #schedule).
+$next_event = fishka_get_next_event_card();
+$next_event_label = $next_event['label'];
+$next_event_day = $next_event['day'];
+$next_event_month = $next_event['month'];
+$next_event_time = $next_event['time'];
+$next_event_title = $next_event['title'];
 
 $wrapper = fishka_block_wrapper_attributes($attributes, 'home-hero');
 ?>
 <section <?= $wrapper; ?>>
     <div class="container home-hero__grid">
         <div class="home-hero__content">
+            <p class="home-hero__brand"><?= esc_html($brand_label); ?></p>
             <h1>
                 <?= esc_html($title); ?>
                 <span class="accent"><?= esc_html($title_accent); ?></span>

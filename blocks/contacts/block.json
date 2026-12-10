@@ -47,7 +47,11 @@
     },
     "hoursValue": {
       "type": "string",
-      "default": "За актуальним розкладом"
+      "default": "Ср і пт з 18:00 · сб–нд з 14:00"
+    },
+    "hoursScheduleLabel": {
+      "type": "string",
+      "default": "Див. розклад"
     },
     "contactLabel": {
       "type": "string",

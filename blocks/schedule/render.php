@@ -4,87 +4,15 @@
  */
 
 require_once dirname(__DIR__) . '/_shared.php';
+require_once __DIR__ . '/data.php';
+
+$schedule = fishka_get_schedule_prototype();
 
 $eyebrow = fishka_block_attr($attributes, 'eyebrow', 'Розклад');
 $title = fishka_block_attr($attributes, 'title', 'Цього тижня у клубі');
-$week_label = fishka_block_attr($attributes, 'weekLabel', '5–11 серпня');
+$week_label = fishka_block_attr($attributes, 'weekLabel', $schedule['week_label']);
 $share_label = fishka_block_attr($attributes, 'shareLabel', 'Поділитися');
-
-$days = [
-    [
-        'weekday' => 'Середа',
-        'date' => '06.08',
-        'hours' => '18:15–21:00',
-        'events' => [
-            [
-                'time' => '18:15',
-                'tag' => 'Ігротека',
-                'title' => 'Відкрита ігротека',
-                'text' => 'Обираємо гру на місці та збираємо компанії.',
-                'accent' => 'Для новачків',
-                'link_label' => 'Детальніше →',
-                'link_url' => '#',
-            ],
-        ],
-    ],
-    [
-        'weekday' => 'П’ятниця',
-        'date' => '08.08',
-        'hours' => '18:00–22:00',
-        'events' => [
-            [
-                'time' => '18:30',
-                'tag' => 'MTG',
-                'title' => 'Friday Night Magic',
-                'text' => 'Вечір Magic: The Gathering у клубі.',
-                'places' => 'Є місця',
-                'link_label' => 'Записатися →',
-                'link_url' => '#',
-            ],
-            [
-                'time' => '18:00',
-                'tag' => 'Ігротека',
-                'title' => 'Вільні столи',
-                'text' => 'Можна приходити зі своєю грою або обрати клубну.',
-                'accent' => 'Без запису',
-                'link_label' => 'Детальніше →',
-                'link_url' => '#',
-            ],
-        ],
-    ],
-    [
-        'weekday' => 'Субота',
-        'date' => '09.08',
-        'hours' => '14:00–21:00',
-        'events' => [
-            [
-                'time' => '15:00',
-                'tag' => 'Настілки',
-                'title' => 'Знайомство з новими іграми',
-                'text' => 'Пояснюємо правила й одразу сідаємо грати.',
-                'accent' => 'Для новачків',
-                'link_label' => 'Детальніше →',
-                'link_url' => '#',
-            ],
-        ],
-    ],
-    [
-        'weekday' => 'Неділя',
-        'date' => '10.08',
-        'hours' => '14:00–20:00',
-        'events' => [
-            [
-                'time' => '14:00',
-                'tag' => 'Ігротека',
-                'title' => 'Недільна ігротека',
-                'text' => 'Спокійний день для великих і маленьких настільних ігор.',
-                'accent' => 'Без запису',
-                'link_label' => 'Детальніше →',
-                'link_url' => '#',
-            ],
-        ],
-    ],
-];
+$days = $schedule['days'];
 
 $wrapper = fishka_block_wrapper_attributes($attributes, 'home-schedule', ['id' => 'schedule']);
 ?>
