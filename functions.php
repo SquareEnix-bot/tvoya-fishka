@@ -7,6 +7,7 @@ require get_template_directory() . '/functions/tgm/tgm-configuration.php';
 require get_template_directory() . '/functions/helpers/env.php';
 require get_template_directory() . '/functions/helpers/utils.php';
 require get_template_directory() . '/functions/helpers/wp.php';
+require get_template_directory() . '/functions/helpers/transliterate.php';
 
 // Core
 require get_template_directory() . '/functions/core/setup.php';
