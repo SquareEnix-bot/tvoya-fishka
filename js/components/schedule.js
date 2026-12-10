@@ -41,6 +41,12 @@
         return weekFromUrl(url) !== displayedWeek(root);
     };
 
+    /** History URL for AJAX week changes — never touch the fragment (avoids scroll-to-#schedule). */
+    const historyUrlFor = (url) => {
+        const nextUrl = new URL(url, window.location.origin);
+        return `${nextUrl.pathname}${nextUrl.search}`;
+    };
+
     const syncNavDisabled = (root, { forceAllDisabled = false } = {}) => {
         if (!root) {
             return;
@@ -109,6 +115,38 @@
         syncNavDisabled(root);
     };
 
+    /**
+     * Update the live #schedule section in place.
+     * Replacing the node while location.hash === #schedule makes browsers scroll to it.
+     */
+    const applyScheduleMarkup = (liveRoot, nextRoot) => {
+        const panel = liveRoot.querySelector('[data-schedule-panel]');
+        const panelHeight = panel ? panel.getBoundingClientRect().height : 0;
+
+        Array.from(liveRoot.attributes).forEach((attr) => {
+            if (!nextRoot.hasAttribute(attr.name)) {
+                liveRoot.removeAttribute(attr.name);
+            }
+        });
+        Array.from(nextRoot.attributes).forEach((attr) => {
+            liveRoot.setAttribute(attr.name, attr.value);
+        });
+
+        liveRoot.replaceChildren(...Array.from(nextRoot.cloneNode(true).childNodes));
+
+        const nextPanel = liveRoot.querySelector('[data-schedule-panel]');
+        if (nextPanel && panelHeight > 0) {
+            nextPanel.style.minHeight = `${panelHeight / 16}rem`;
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    if (nextPanel.isConnected) {
+                        nextPanel.style.minHeight = '';
+                    }
+                });
+            });
+        }
+    };
+
     const swapSchedule = async (url, { updateHistory = true } = {}) => {
         const root = getRoot();
         if (!root || loading) {
@@ -158,21 +196,17 @@
                 throw new Error('Live schedule root missing');
             }
 
-            liveRoot.replaceWith(nextRoot);
-            settleRoot(getRoot());
+            applyScheduleMarkup(liveRoot, nextRoot);
+            settleRoot(liveRoot);
 
             if (updateHistory) {
-                const nextUrl = new URL(url, window.location.origin);
-                if (!nextUrl.hash) {
-                    nextUrl.hash = 'schedule';
-                }
                 window.history.pushState(
                     {
                         scheduleWeek: true,
-                        week: nextUrl.searchParams.get('schedule_week') || displayedWeek(getRoot()),
+                        week: weekFromUrl(url),
                     },
                     '',
-                    nextUrl.toString()
+                    historyUrlFor(url)
                 );
             }
         } catch (error) {
@@ -219,10 +253,7 @@
             return;
         }
 
-        if (!url.hash) {
-            url.hash = 'schedule';
-        }
-
+        // Do not force #schedule — fragment changes scroll the page.
         swapSchedule(url.toString(), { updateHistory: false });
     };
 
@@ -250,10 +281,14 @@
 
         settleRoot(root);
 
-        const url = new URL(window.location.href);
         const week = displayedWeek(root);
         if (!window.history.state || !window.history.state.scheduleWeek) {
-            window.history.replaceState({ scheduleWeek: true, week }, '', url.toString());
+            // Keep the current URL (including any existing hash) as-is.
+            window.history.replaceState(
+                { scheduleWeek: true, week },
+                '',
+                `${window.location.pathname}${window.location.search}${window.location.hash}`
+            );
         }
     };
 
