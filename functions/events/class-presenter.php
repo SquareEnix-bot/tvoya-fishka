@@ -132,36 +132,7 @@ final class Fishka_Events_Presenter
     public static function event_card(WP_Post $post, ?DateTimeImmutable $start = null): array
     {
         $start = $start ?: self::parse_local((string) get_post_meta($post->ID, 'fishka_start_at', true));
-        $signup = (bool) get_post_meta($post->ID, 'fishka_signup_required', true);
         $badge_newcomer = (bool) get_post_meta($post->ID, 'fishka_badge_newcomer', true);
-        $badge_no_signup = (bool) get_post_meta($post->ID, 'fishka_badge_no_signup', true);
-        $capacity = (int) get_post_meta($post->ID, 'fishka_capacity', true);
-        $taken = (int) get_post_meta($post->ID, 'fishka_seats_taken', true);
-        $status_note = (string) get_post_meta($post->ID, 'fishka_status_note', true);
-        $link_url = (string) get_post_meta($post->ID, 'fishka_link_url', true);
-        $link_label = (string) get_post_meta($post->ID, 'fishka_link_label', true);
-
-        // One primary accent string for v1 (matches prototype cards).
-        if ($badge_newcomer) {
-            $accent = __('For newcomers', 'fishka');
-        } elseif ($badge_no_signup || !$signup) {
-            $accent = __('No signup', 'fishka');
-        } else {
-            $accent = '';
-        }
-
-        $places = $status_note;
-        if ($places === '' && $signup && $capacity > 0) {
-            $remaining = max(0, $capacity - $taken);
-            $places = $remaining > 0 ? __('Places available', 'fishka') : __('No places left', 'fishka');
-        }
-
-        if ($link_label === '') {
-            $link_label = $signup ? __('Sign up →', 'fishka') : __('Details →', 'fishka');
-        }
-        if ($link_url === '') {
-            $link_url = '#';
-        }
 
         $text = has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags($post->post_content), 24, '…');
 
@@ -170,15 +141,11 @@ final class Fishka_Events_Presenter
             'tag' => self::primary_tag($post->ID),
             'title' => get_the_title($post),
             'text' => $text,
-            'link_label' => $link_label,
-            'link_url' => $link_url,
         ];
 
-        if ($accent !== '') {
-            $card['accent'] = $accent;
-        }
-        if ($places !== '') {
-            $card['places'] = $places;
+        // Calendar is event listing only — no booking / “see more” CTAs on main.
+        if ($badge_newcomer) {
+            $card['accent'] = __('For newcomers', 'fishka');
         }
 
         return $card;

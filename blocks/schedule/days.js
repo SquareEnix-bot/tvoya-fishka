@@ -18,8 +18,6 @@ export const PROTOTYPE_DAYS = [
 				tag: 'Події',
 				title: 'Розклад на сайті береться з Події',
 				text: 'Додайте або відредагуйте записи в адмінці WordPress → Події.',
-				linkLabel: 'Детальніше →',
-				linkUrl: '#',
 			},
 		],
 	},
@@ -95,15 +93,11 @@ export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 								</div>
 								<h3>{event.title}</h3>
 								<p>{event.text}</p>
-								<div className="event-card__footer">
-									{event.accent ? (
+								{event.accent ? (
+									<div className="event-card__footer">
 										<span className="tag tag--accent">{event.accent}</span>
-									) : null}
-									{event.places ? (
-										<span className="event-card__places">{event.places}</span>
-									) : null}
-									<a href={event.linkUrl || '#'}>{event.linkLabel}</a>
-								</div>
+									</div>
+								) : null}
 							</div>
 						))}
 					</div>

@@ -20,7 +20,6 @@ require_once FISHKA_EVENTS_DIR . '/class-admin.php';
 require_once FISHKA_EVENTS_DIR . '/class-query.php';
 require_once FISHKA_EVENTS_DIR . '/class-presenter.php';
 require_once FISHKA_EVENTS_DIR . '/class-standing-hours.php';
-require_once FISHKA_EVENTS_DIR . '/class-booking-hooks.php';
 require_once FISHKA_EVENTS_DIR . '/class-seed.php';
 require_once FISHKA_EVENTS_DIR . '/class-slugs.php';
 require_once FISHKA_EVENTS_DIR . '/calendar/class-rest.php';
@@ -37,7 +36,6 @@ final class Fishka_Events
         Fishka_Events_Meta::init();
         Fishka_Events_Admin::init();
         Fishka_Events_Standing_Hours::init();
-        Fishka_Events_Booking_Hooks::init();
         Fishka_Events_Seed::init();
         Fishka_Events_Slugs::init();
         Fishka_Events_Calendar_Rest::init();

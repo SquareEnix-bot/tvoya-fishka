@@ -63,29 +63,8 @@ final class Fishka_Events_Admin
 
         update_post_meta($post_id, 'fishka_start_at', $start);
         update_post_meta($post_id, 'fishka_end_at', $end);
-        update_post_meta($post_id, 'fishka_capacity', isset($_POST['fishka_capacity']) ? absint($_POST['fishka_capacity']) : 0);
-        update_post_meta($post_id, 'fishka_seats_taken', isset($_POST['fishka_seats_taken']) ? absint($_POST['fishka_seats_taken']) : 0);
-
-        $signup = !empty($_POST['fishka_signup_required']);
-        $badge_newcomer = !empty($_POST['fishka_badge_newcomer']);
-        $badge_no_signup = !empty($_POST['fishka_badge_no_signup']);
-
-        // Auto-suggest “No signup” badge when signup is off and no badge was chosen.
-        if (!$signup && !$badge_newcomer && !$badge_no_signup) {
-            $badge_no_signup = true;
-        }
-
-        update_post_meta($post_id, 'fishka_signup_required', $signup);
-        update_post_meta($post_id, 'fishka_badge_newcomer', $badge_newcomer);
-        update_post_meta($post_id, 'fishka_badge_no_signup', $badge_no_signup);
-
-        $link_url = isset($_POST['fishka_link_url']) ? esc_url_raw(wp_unslash($_POST['fishka_link_url'])) : '';
-        $link_label = isset($_POST['fishka_link_label']) ? sanitize_text_field(wp_unslash($_POST['fishka_link_label'])) : '';
-        $status_note = isset($_POST['fishka_status_note']) ? sanitize_text_field(wp_unslash($_POST['fishka_status_note'])) : '';
-
-        update_post_meta($post_id, 'fishka_link_url', $link_url);
-        update_post_meta($post_id, 'fishka_link_label', $link_label);
-        update_post_meta($post_id, 'fishka_status_note', $status_note);
+        update_post_meta($post_id, 'fishka_badge_newcomer', !empty($_POST['fishka_badge_newcomer']));
+        // Booking / seats / CTA meta stay registered for feature/booking — not edited here.
     }
 
     public static function columns(array $columns): array
@@ -95,8 +74,6 @@ final class Fishka_Events_Admin
             $new[$key] = $label;
             if ($key === 'title') {
                 $new['fishka_start'] = __('Start', 'fishka');
-                $new['fishka_signup'] = __('Signup', 'fishka');
-                $new['fishka_seats'] = __('Seats', 'fishka');
             }
         }
 
@@ -108,24 +85,6 @@ final class Fishka_Events_Admin
         if ($column === 'fishka_start') {
             $start = (string) get_post_meta($post_id, 'fishka_start_at', true);
             echo $start !== '' ? esc_html($start) : '—';
-            return;
-        }
-
-        if ($column === 'fishka_signup') {
-            echo !empty(get_post_meta($post_id, 'fishka_signup_required', true))
-                ? esc_html__('Yes', 'fishka')
-                : esc_html__('No', 'fishka');
-            return;
-        }
-
-        if ($column === 'fishka_seats') {
-            $capacity = (int) get_post_meta($post_id, 'fishka_capacity', true);
-            $taken = (int) get_post_meta($post_id, 'fishka_seats_taken', true);
-            if ($capacity <= 0) {
-                echo '—';
-                return;
-            }
-            echo esc_html($taken . '/' . $capacity);
         }
     }
 

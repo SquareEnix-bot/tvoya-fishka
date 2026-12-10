@@ -83,58 +83,6 @@ function fishka_events_get_standing_hours(): string
     return Fishka_Events_Standing_Hours::get();
 }
 
-/**
- * @return int|null Null when capacity is unlimited / N/A.
- */
-function fishka_events_remaining_capacity(int $post_id): ?int
-{
-    $capacity = (int) get_post_meta($post_id, 'fishka_capacity', true);
-    if ($capacity <= 0) {
-        return null;
-    }
-
-    $taken = (int) get_post_meta($post_id, 'fishka_seats_taken', true);
-
-    return max(0, $capacity - $taken);
-}
-
-function fishka_events_can_book(int $post_id): bool
-{
-    /**
-     * Whether a guest may book this event (phase-2 stub).
-     *
-     * @param bool $can
-     * @param int  $post_id
-     */
-    return (bool) apply_filters('fishka_events_can_book', true, $post_id);
-}
-
-/**
- * Fire booking lifecycle hooks (no-op helpers for phase 2 callers).
- *
- * @param array<string, mixed> $payload
- */
-function fishka_events_before_book(int $post_id, array $payload = []): void
-{
-    do_action('fishka_events_before_book', $post_id, $payload);
-}
-
-/**
- * @param array<string, mixed> $payload
- */
-function fishka_events_booked(int $post_id, array $payload = []): void
-{
-    do_action('fishka_events_booked', $post_id, $payload);
-}
-
-/**
- * @param array<string, mixed> $payload
- */
-function fishka_events_booking_cancelled(int $post_id, array $payload = []): void
-{
-    do_action('fishka_events_booking_cancelled', $post_id, $payload);
-}
-
 function fishka_events_has_published(): bool
 {
     return Fishka_Events_Query::has_any_published();

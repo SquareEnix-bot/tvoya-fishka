@@ -196,12 +196,7 @@
 		state.form.start_at = toLocalInput(body.start_at);
 		state.form.end_at = toLocalInput(body.end_at);
 		state.form.status = body.status || state.form.status || 'publish';
-		state.form.capacity = body.capacity || 0;
-		state.form.seats_taken = body.seats_taken || 0;
-		state.form.signup_required = !!body.signup_required;
 		state.form.badge_newcomer = !!body.badge_newcomer;
-		state.form.badge_no_signup = !!body.badge_no_signup;
-		state.form.status_note = body.status_note || '';
 		if (extras) {
 			if (typeof extras.template_name === 'string') {
 				state.form.template_name = extras.template_name;
@@ -301,12 +296,7 @@
 			start_at: toLocalInput(ymd(start) + ' ' + formatTime(start) + ':00'),
 			end_at: toLocalInput(ymd(end) + ' ' + formatTime(end) + ':00'),
 			status: 'publish',
-			capacity: 0,
-			seats_taken: 0,
-			signup_required: false,
 			badge_newcomer: false,
-			badge_no_signup: true,
-			status_note: '',
 			template_name: '',
 			new_tag_name: '',
 		};
@@ -328,12 +318,7 @@
 		if (fields.status) {
 			next.status = fields.status;
 		}
-		next.capacity = fields.capacity || 0;
-		next.seats_taken = fields.seats_taken || 0;
-		next.signup_required = !!fields.signup_required;
 		next.badge_newcomer = !!fields.badge_newcomer;
-		next.badge_no_signup = !!fields.badge_no_signup;
-		next.status_note = fields.status_note || '';
 
 		if (!keepTimes && next.start_at) {
 			var start = parseMysql(fromLocalInput(next.start_at));
@@ -388,12 +373,7 @@
 			start_at: toLocalInput(ev.start_at),
 			end_at: toLocalInput(ev.end_at),
 			status: ev.status || 'publish',
-			capacity: ev.capacity || 0,
-			seats_taken: ev.seats_taken || 0,
-			signup_required: !!ev.signup_required,
 			badge_newcomer: !!ev.badge_newcomer,
-			badge_no_signup: !!ev.badge_no_signup,
-			status_note: ev.status_note || '',
 			template_name: '',
 			new_tag_name: '',
 		};
@@ -424,13 +404,7 @@
 			start_at: fromLocalInput(fieldValue(formEl, 'start_at')),
 			end_at: fromLocalInput(fieldValue(formEl, 'end_at')),
 			status: fieldValue(formEl, 'status') || 'publish',
-			capacity: parseInt(fieldValue(formEl, 'capacity'), 10) || 0,
-			seats_taken: parseInt(fieldValue(formEl, 'seats_taken'), 10) || 0,
-			signup_required: fieldChecked(formEl, 'signup_required'),
 			badge_newcomer: fieldChecked(formEl, 'badge_newcomer'),
-			badge_no_signup: fieldChecked(formEl, 'badge_no_signup'),
-			// CTA URL/label omitted — front presenter auto-fills; REST leaves meta alone.
-			status_note: fieldValue(formEl, 'status_note').trim(),
 		};
 	}
 
@@ -1088,40 +1062,7 @@
 		);
 
 		form.appendChild(
-			el('div', { className: 'fishka-calendar__row fishka-calendar__row--2' }, [
-				el('label', {}, [
-					el('span', { text: t('capacity') }),
-					el('input', {
-						type: 'number',
-						name: 'capacity',
-						min: '0',
-						step: '1',
-						value: String(m.capacity),
-					}),
-				]),
-				el('label', {}, [
-					el('span', { text: t('seatsTaken') }),
-					el('input', {
-						type: 'number',
-						name: 'seats_taken',
-						min: '0',
-						step: '1',
-						value: String(m.seats_taken),
-					}),
-				]),
-			])
-		);
-
-		form.appendChild(
 			el('div', { className: 'fishka-calendar__checks' }, [
-				el('label', { className: 'fishka-calendar__check' }, [
-					el('input', {
-						type: 'checkbox',
-						name: 'signup_required',
-						checked: m.signup_required,
-					}),
-					document.createTextNode(t('signupRequired')),
-				]),
 				el('label', { className: 'fishka-calendar__check' }, [
 					el('input', {
 						type: 'checkbox',
@@ -1129,23 +1070,6 @@
 						checked: m.badge_newcomer,
 					}),
 					document.createTextNode(t('forNewcomers')),
-				]),
-				el('label', { className: 'fishka-calendar__check' }, [
-					el('input', {
-						type: 'checkbox',
-						name: 'badge_no_signup',
-						checked: m.badge_no_signup,
-					}),
-					document.createTextNode(t('noSignupBadge')),
-				]),
-			])
-		);
-
-		form.appendChild(
-			el('div', { className: 'fishka-calendar__row' }, [
-				el('label', {}, [
-					el('span', { text: t('placesNote') }),
-					el('input', { type: 'text', name: 'status_note', value: m.status_note }),
 				]),
 			])
 		);

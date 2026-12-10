@@ -129,14 +129,14 @@ final class Fishka_Events_Seed
 
             update_post_meta($post_id, 'fishka_start_at', $row['start_at']);
             update_post_meta($post_id, 'fishka_end_at', $row['end_at']);
-            update_post_meta($post_id, 'fishka_capacity', $row['capacity']);
-            update_post_meta($post_id, 'fishka_seats_taken', $row['seats_taken']);
-            update_post_meta($post_id, 'fishka_signup_required', $row['signup_required']);
+            update_post_meta($post_id, 'fishka_capacity', 0);
+            update_post_meta($post_id, 'fishka_seats_taken', 0);
+            update_post_meta($post_id, 'fishka_signup_required', false);
             update_post_meta($post_id, 'fishka_badge_newcomer', $row['badge_newcomer']);
-            update_post_meta($post_id, 'fishka_badge_no_signup', $row['badge_no_signup']);
-            update_post_meta($post_id, 'fishka_link_url', $row['link_url']);
-            update_post_meta($post_id, 'fishka_link_label', $row['link_label']);
-            update_post_meta($post_id, 'fishka_status_note', $row['status_note']);
+            update_post_meta($post_id, 'fishka_badge_no_signup', false);
+            update_post_meta($post_id, 'fishka_link_url', '');
+            update_post_meta($post_id, 'fishka_link_label', '');
+            update_post_meta($post_id, 'fishka_status_note', '');
 
             if ($row['tag'] !== '') {
                 wp_set_object_terms($post_id, [$row['tag']], Fishka_Events_Cpt::TAXONOMY, false);
@@ -169,14 +169,7 @@ final class Fishka_Events_Seed
                 'tag' => 'Ігротека',
                 'start_at' => $day(2, '18:15:00'),
                 'end_at' => $day(2, '21:00:00'),
-                'capacity' => 0,
-                'seats_taken' => 0,
-                'signup_required' => false,
                 'badge_newcomer' => true,
-                'badge_no_signup' => false,
-                'link_url' => '#',
-                'link_label' => 'Детальніше →',
-                'status_note' => '',
             ],
             [
                 'title' => 'Friday Night Magic',
@@ -184,14 +177,7 @@ final class Fishka_Events_Seed
                 'tag' => 'MTG',
                 'start_at' => $day(4, '18:30:00'),
                 'end_at' => $day(4, '22:00:00'),
-                'capacity' => 16,
-                'seats_taken' => 4,
-                'signup_required' => true,
                 'badge_newcomer' => false,
-                'badge_no_signup' => false,
-                'link_url' => '#',
-                'link_label' => 'Записатися →',
-                'status_note' => 'Є місця',
             ],
             [
                 'title' => 'Вільні столи',
@@ -199,14 +185,7 @@ final class Fishka_Events_Seed
                 'tag' => 'Ігротека',
                 'start_at' => $day(4, '18:00:00'),
                 'end_at' => $day(4, '22:00:00'),
-                'capacity' => 0,
-                'seats_taken' => 0,
-                'signup_required' => false,
                 'badge_newcomer' => false,
-                'badge_no_signup' => true,
-                'link_url' => '#',
-                'link_label' => 'Детальніше →',
-                'status_note' => '',
             ],
             [
                 'title' => 'Знайомство з новими іграми',
@@ -214,14 +193,7 @@ final class Fishka_Events_Seed
                 'tag' => 'Настілки',
                 'start_at' => $day(5, '15:00:00'),
                 'end_at' => $day(5, '21:00:00'),
-                'capacity' => 0,
-                'seats_taken' => 0,
-                'signup_required' => false,
                 'badge_newcomer' => true,
-                'badge_no_signup' => false,
-                'link_url' => '#',
-                'link_label' => 'Детальніше →',
-                'status_note' => '',
             ],
             [
                 'title' => 'Недільна ігротека',
@@ -229,14 +201,7 @@ final class Fishka_Events_Seed
                 'tag' => 'Ігротека',
                 'start_at' => $day(6, '14:00:00'),
                 'end_at' => $day(6, '20:00:00'),
-                'capacity' => 0,
-                'seats_taken' => 0,
-                'signup_required' => false,
                 'badge_newcomer' => false,
-                'badge_no_signup' => true,
-                'link_url' => '#',
-                'link_label' => 'Детальніше →',
-                'status_note' => '',
             ],
         ];
     }

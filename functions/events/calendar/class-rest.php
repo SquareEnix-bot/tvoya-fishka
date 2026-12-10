@@ -330,21 +330,7 @@ final class Fishka_Events_Calendar_Rest
     }
 
     /**
-     * @return array{
-     *   title: string,
-     *   status: string,
-     *   start_at: string,
-     *   end_at: string,
-     *   capacity: int,
-     *   seats_taken: int,
-     *   signup_required: bool,
-     *   badge_newcomer: bool,
-     *   badge_no_signup: bool,
-     *   link_url: string,
-     *   link_label: string,
-     *   status_note: string,
-     *   tag_ids: list<int>
-     * }|WP_Error
+     * @return array<string, mixed>|WP_Error
      */
     private static function payload_from_request(WP_REST_Request $request)
     {
@@ -369,13 +355,6 @@ final class Fishka_Events_Calendar_Rest
             $status = 'publish';
         }
 
-        $signup = !empty($params['signup_required']);
-        $badge_newcomer = !empty($params['badge_newcomer']);
-        $badge_no_signup = !empty($params['badge_no_signup']);
-        if (!$signup && !$badge_newcomer && !$badge_no_signup) {
-            $badge_no_signup = true;
-        }
-
         $tag_ids = [];
         if (!empty($params['tag_ids']) && is_array($params['tag_ids'])) {
             foreach ($params['tag_ids'] as $id) {
@@ -386,6 +365,12 @@ final class Fishka_Events_Calendar_Rest
             $tag_ids[] = absint($params['tag_id']);
         }
 
+        // Booking / seats / CTA fields optional — preserved when omitted (feature/booking).
+        $touch_booking = array_key_exists('capacity', $params)
+            || array_key_exists('seats_taken', $params)
+            || array_key_exists('signup_required', $params)
+            || array_key_exists('badge_no_signup', $params)
+            || array_key_exists('status_note', $params);
         $touch_links = array_key_exists('link_url', $params) || array_key_exists('link_label', $params);
 
         return [
@@ -393,11 +378,13 @@ final class Fishka_Events_Calendar_Rest
             'status' => $status,
             'start_at' => $start_at,
             'end_at' => $end_at,
+            'badge_newcomer' => !empty($params['badge_newcomer']),
+            'touch_booking' => $touch_booking,
             'capacity' => isset($params['capacity']) ? absint($params['capacity']) : 0,
             'seats_taken' => isset($params['seats_taken']) ? absint($params['seats_taken']) : 0,
-            'signup_required' => $signup,
-            'badge_newcomer' => $badge_newcomer,
-            'badge_no_signup' => $badge_no_signup,
+            'signup_required' => !empty($params['signup_required']),
+            'badge_no_signup' => !empty($params['badge_no_signup']),
+            'status_note' => isset($params['status_note']) ? sanitize_text_field((string) $params['status_note']) : '',
             'touch_links' => $touch_links,
             'link_url' => $touch_links
                 ? (isset($params['link_url']) ? esc_url_raw((string) $params['link_url']) : '')
@@ -405,7 +392,6 @@ final class Fishka_Events_Calendar_Rest
             'link_label' => $touch_links
                 ? (isset($params['link_label']) ? sanitize_text_field((string) $params['link_label']) : '')
                 : '',
-            'status_note' => isset($params['status_note']) ? sanitize_text_field((string) $params['status_note']) : '',
             'tag_ids' => $tag_ids,
         ];
     }
@@ -417,16 +403,20 @@ final class Fishka_Events_Calendar_Rest
     {
         update_post_meta($post_id, 'fishka_start_at', $payload['start_at']);
         update_post_meta($post_id, 'fishka_end_at', $payload['end_at']);
-        update_post_meta($post_id, 'fishka_capacity', $payload['capacity']);
-        update_post_meta($post_id, 'fishka_seats_taken', $payload['seats_taken']);
-        update_post_meta($post_id, 'fishka_signup_required', $payload['signup_required']);
         update_post_meta($post_id, 'fishka_badge_newcomer', $payload['badge_newcomer']);
-        update_post_meta($post_id, 'fishka_badge_no_signup', $payload['badge_no_signup']);
+
+        if (!empty($payload['touch_booking'])) {
+            update_post_meta($post_id, 'fishka_capacity', $payload['capacity']);
+            update_post_meta($post_id, 'fishka_seats_taken', $payload['seats_taken']);
+            update_post_meta($post_id, 'fishka_signup_required', $payload['signup_required']);
+            update_post_meta($post_id, 'fishka_badge_no_signup', $payload['badge_no_signup']);
+            update_post_meta($post_id, 'fishka_status_note', $payload['status_note']);
+        }
+
         if (!empty($payload['touch_links'])) {
             update_post_meta($post_id, 'fishka_link_url', $payload['link_url']);
             update_post_meta($post_id, 'fishka_link_label', $payload['link_label']);
         }
-        update_post_meta($post_id, 'fishka_status_note', $payload['status_note']);
     }
 
     /**

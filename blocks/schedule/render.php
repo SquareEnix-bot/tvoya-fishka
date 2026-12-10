@@ -129,15 +129,11 @@ $wrapper = fishka_block_wrapper_attributes(
                                         </div>
                                         <h3><?= esc_html($event['title']); ?></h3>
                                         <p><?= esc_html($event['text']); ?></p>
-                                        <div class="event-card__footer">
-                                            <?php if (!empty($event['accent'])) : ?>
+                                        <?php if (!empty($event['accent'])) : ?>
+                                            <div class="event-card__footer">
                                                 <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>
-                                            <?php endif; ?>
-                                            <?php if (!empty($event['places'])) : ?>
-                                                <span class="event-card__places"><?= esc_html($event['places']); ?></span>
-                                            <?php endif; ?>
-                                            <a href="<?= esc_url($event['link_url']); ?>"><?= esc_html($event['link_label']); ?></a>
-                                        </div>
+                                            </div>
+                                        <?php endif; ?>
                                     </div>
                                 <?php endforeach; ?>
                             </div>
