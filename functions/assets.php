@@ -61,6 +61,14 @@ function fishka_register_theme_assets()
         getVer('/js/components/navigation.js'),
         true
     );
+
+    wp_register_script(
+        'fishka-schedule',
+        get_template_directory_uri() . '/js/components/schedule.js',
+        [],
+        getVer('/js/components/schedule.js'),
+        true
+    );
 }
 
 // Include global scripts
@@ -70,6 +78,7 @@ function fishka_enqueue_scripts()
 {
     wp_enqueue_script('fishka-theme-switcher');
     wp_enqueue_script('fishka-navigation');
+    wp_enqueue_script('fishka-schedule');
 }
 
 // Disable Gutenberg front styles (theme owns typography/layout)
