@@ -20,7 +20,7 @@ final class Fishka_Events_Admin
     {
         add_meta_box(
             'fishka_event_details',
-            'Деталі події',
+            __('Event Details', 'fishka'),
             [self::class, 'render_meta_box'],
             Fishka_Events_Cpt::POST_TYPE,
             'normal',
@@ -70,7 +70,7 @@ final class Fishka_Events_Admin
         $badge_newcomer = !empty($_POST['fishka_badge_newcomer']);
         $badge_no_signup = !empty($_POST['fishka_badge_no_signup']);
 
-        // Auto-suggest «Без запису» when signup is off and admin left badge unchecked intentionally? Keep explicit.
+        // Auto-suggest “No signup” badge when signup is off and no badge was chosen.
         if (!$signup && !$badge_newcomer && !$badge_no_signup) {
             $badge_no_signup = true;
         }
@@ -94,9 +94,9 @@ final class Fishka_Events_Admin
         foreach ($columns as $key => $label) {
             $new[$key] = $label;
             if ($key === 'title') {
-                $new['fishka_start'] = 'Початок';
-                $new['fishka_signup'] = 'Запис';
-                $new['fishka_seats'] = 'Місця';
+                $new['fishka_start'] = __('Start', 'fishka');
+                $new['fishka_signup'] = __('Signup', 'fishka');
+                $new['fishka_seats'] = __('Seats', 'fishka');
             }
         }
 
@@ -112,7 +112,9 @@ final class Fishka_Events_Admin
         }
 
         if ($column === 'fishka_signup') {
-            echo !empty(get_post_meta($post_id, 'fishka_signup_required', true)) ? 'Так' : 'Ні';
+            echo !empty(get_post_meta($post_id, 'fishka_signup_required', true))
+                ? esc_html__('Yes', 'fishka')
+                : esc_html__('No', 'fishka');
             return;
         }
 

@@ -3,6 +3,8 @@
 
 function theme_setup()
 {
+    load_theme_textdomain('fishka', get_template_directory() . '/languages');
+
     add_theme_support('post-thumbnails');
     add_theme_support('title-tag');
     // add_theme_support('custom-logo');

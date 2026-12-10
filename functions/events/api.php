@@ -4,25 +4,36 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('fishka_uk_month_genitive')) {
-    function fishka_uk_month_genitive(int $month): string
+if (!function_exists('fishka_month_genitive')) {
+    /**
+     * Month name in genitive case for schedule/hero date lines.
+     */
+    function fishka_month_genitive(int $month): string
     {
         $months = [
-            1 => 'січня',
-            2 => 'лютого',
-            3 => 'березня',
-            4 => 'квітня',
-            5 => 'травня',
-            6 => 'червня',
-            7 => 'липня',
-            8 => 'серпня',
-            9 => 'вересня',
-            10 => 'жовтня',
-            11 => 'листопада',
-            12 => 'грудня',
+            1 => _x('January', 'genitive month', 'fishka'),
+            2 => _x('February', 'genitive month', 'fishka'),
+            3 => _x('March', 'genitive month', 'fishka'),
+            4 => _x('April', 'genitive month', 'fishka'),
+            5 => _x('May', 'genitive month', 'fishka'),
+            6 => _x('June', 'genitive month', 'fishka'),
+            7 => _x('July', 'genitive month', 'fishka'),
+            8 => _x('August', 'genitive month', 'fishka'),
+            9 => _x('September', 'genitive month', 'fishka'),
+            10 => _x('October', 'genitive month', 'fishka'),
+            11 => _x('November', 'genitive month', 'fishka'),
+            12 => _x('December', 'genitive month', 'fishka'),
         ];
 
         return $months[$month] ?? '';
+    }
+}
+
+/** @deprecated Use fishka_month_genitive(). */
+if (!function_exists('fishka_uk_month_genitive')) {
+    function fishka_uk_month_genitive(int $month): string
+    {
+        return fishka_month_genitive($month);
     }
 }
 

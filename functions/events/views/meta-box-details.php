@@ -57,22 +57,22 @@ if (!empty($meta['fishka_end_at'])) {
 <div class="fishka-event-meta">
 	<div class="fishka-event-meta__row fishka-event-meta__row--inline">
 		<label>
-			<span>Початок</span>
+			<span><?= esc_html__('Start', 'fishka'); ?></span>
 			<input type="datetime-local" name="fishka_start_at" value="<?= esc_attr($start_local); ?>" required>
 		</label>
 		<label>
-			<span>Кінець</span>
+			<span><?= esc_html__('End', 'fishka'); ?></span>
 			<input type="datetime-local" name="fishka_end_at" value="<?= esc_attr($end_local); ?>">
 		</label>
 	</div>
 
 	<div class="fishka-event-meta__row fishka-event-meta__row--inline">
 		<label>
-			<span>Місткість (0 = без ліміту)</span>
+			<span><?= esc_html__('Capacity (0 = unlimited)', 'fishka'); ?></span>
 			<input type="number" name="fishka_capacity" min="0" step="1" value="<?= esc_attr((string) (int) $meta['fishka_capacity']); ?>">
 		</label>
 		<label>
-			<span>Зайнято місць</span>
+			<span><?= esc_html__('Seats taken', 'fishka'); ?></span>
 			<input type="number" name="fishka_seats_taken" min="0" step="1" value="<?= esc_attr((string) (int) $meta['fishka_seats_taken']); ?>">
 		</label>
 	</div>
@@ -80,33 +80,33 @@ if (!empty($meta['fishka_end_at'])) {
 	<div class="fishka-event-meta__checks">
 		<label>
 			<input type="checkbox" name="fishka_signup_required" value="1" <?php checked(!empty($meta['fishka_signup_required'])); ?>>
-			Потрібен запис
+			<?= esc_html__('Signup required', 'fishka'); ?>
 		</label>
 		<label>
 			<input type="checkbox" name="fishka_badge_newcomer" value="1" <?php checked(!empty($meta['fishka_badge_newcomer'])); ?>>
-			Для новачків
+			<?= esc_html__('For newcomers', 'fishka'); ?>
 		</label>
 		<label>
 			<input type="checkbox" name="fishka_badge_no_signup" value="1" <?php checked(!empty($meta['fishka_badge_no_signup'])); ?>>
-			Без запису (бейдж)
+			<?= esc_html__('No signup (badge)', 'fishka'); ?>
 		</label>
 	</div>
 
 	<div class="fishka-event-meta__row fishka-event-meta__row--inline">
 		<label>
-			<span>CTA URL</span>
+			<span><?= esc_html__('CTA URL', 'fishka'); ?></span>
 			<input type="url" name="fishka_link_url" value="<?= esc_attr((string) $meta['fishka_link_url']); ?>" placeholder="#">
 		</label>
 		<label>
-			<span>CTA підпис</span>
-			<input type="text" name="fishka_link_label" value="<?= esc_attr((string) $meta['fishka_link_label']); ?>" placeholder="Записатися →">
+			<span><?= esc_html__('CTA label', 'fishka'); ?></span>
+			<input type="text" name="fishka_link_label" value="<?= esc_attr((string) $meta['fishka_link_label']); ?>" placeholder="<?= esc_attr__('Sign up →', 'fishka'); ?>">
 		</label>
 	</div>
 
 	<div class="fishka-event-meta__row">
 		<label>
-			<span>Нотатка про місця (опційно)</span>
-			<input type="text" name="fishka_status_note" value="<?= esc_attr((string) $meta['fishka_status_note']); ?>" placeholder="Є місця">
+			<span><?= esc_html__('Places note (optional)', 'fishka'); ?></span>
+			<input type="text" name="fishka_status_note" value="<?= esc_attr((string) $meta['fishka_status_note']); ?>" placeholder="<?= esc_attr__('Places available', 'fishka'); ?>">
 		</label>
 	</div>
 </div>

@@ -20,8 +20,8 @@ final class Fishka_Events_Seed
     {
         add_submenu_page(
             'edit.php?post_type=' . Fishka_Events_Cpt::POST_TYPE,
-            'Імпорт прототипу',
-            'Імпорт прототипу',
+            __('Import Prototype', 'fishka'),
+            __('Import Prototype', 'fishka'),
             'manage_options',
             'fishka-events-seed',
             [self::class, 'render_tools_page']
@@ -35,13 +35,13 @@ final class Fishka_Events_Seed
         }
         ?>
 		<div class="wrap">
-			<h1>Імпорт прототипного тижня</h1>
-			<p>Створює опубліковані події з колишнього seed у <code>blocks/schedule/data.php</code> на поточному ISO-тижні (ср / пт / сб / нд).</p>
-			<p>Після імпорту фронт бере CPT; прототип лишається fallback лише якщо опублікованих подій немає (або константа <code>FISHKA_EVENTS_FORCE_PROTOTYPE</code>).</p>
+			<h1><?= esc_html__('Import prototype week', 'fishka'); ?></h1>
+			<p><?= esc_html__('Creates published events from the former seed in blocks/schedule/data.php on the current ISO week (Wed / Fri / Sat / Sun).', 'fishka'); ?></p>
+			<p><?= esc_html__('After import the front uses the CPT; the prototype remains a fallback only when there are no published events (or the FISHKA_EVENTS_FORCE_PROTOTYPE constant).', 'fishka'); ?></p>
 			<form method="post" action="<?= esc_url(admin_url('admin-post.php')); ?>">
 				<input type="hidden" name="action" value="fishka_import_prototype">
 				<?php wp_nonce_field('fishka_import_prototype'); ?>
-				<?php submit_button('Імпортувати прототипний тиждень'); ?>
+				<?php submit_button(__('Import prototype week', 'fishka')); ?>
 			</form>
 		</div>
 		<?php
@@ -50,7 +50,7 @@ final class Fishka_Events_Seed
     public static function handle_admin_import(): void
     {
         if (!current_user_can('manage_options')) {
-            wp_die('Forbidden');
+            wp_die(esc_html__('Forbidden', 'fishka'));
         }
         check_admin_referer('fishka_import_prototype');
 
@@ -87,7 +87,7 @@ final class Fishka_Events_Seed
     public static function import_prototype_week(?DateTimeInterface $week_start = null): array
     {
         $monday = Fishka_Events_Query::resolve_week_start($week_start);
-        update_option(Fishka_Events_Standing_Hours::OPTION, Fishka_Events_Standing_Hours::DEFAULT);
+        update_option(Fishka_Events_Standing_Hours::OPTION, Fishka_Events_Standing_Hours::default_text());
 
         $seed = self::prototype_rows($monday);
         $created = 0;
@@ -150,6 +150,8 @@ final class Fishka_Events_Seed
 
     /**
      * Map Aug prototype rows onto weekdays of the given ISO week (Mon-based).
+     *
+     * Seed content stays in Ukrainian (club copy). Admin chrome uses gettext elsewhere.
      *
      * @return list<array<string, mixed>>
      */

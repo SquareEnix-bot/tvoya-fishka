@@ -6,15 +6,21 @@ if (!defined('ABSPATH')) {
 
 final class Fishka_Events_Presenter
 {
-    private const WEEKDAYS = [
-        1 => 'Понеділок',
-        2 => 'Вівторок',
-        3 => 'Середа',
-        4 => 'Четвер',
-        5 => 'П’ятниця',
-        6 => 'Субота',
-        7 => 'Неділя',
-    ];
+    /**
+     * @return array<int, string>
+     */
+    private static function weekdays(): array
+    {
+        return [
+            1 => __('Monday', 'fishka'),
+            2 => __('Tuesday', 'fishka'),
+            3 => __('Wednesday', 'fishka'),
+            4 => __('Thursday', 'fishka'),
+            5 => __('Friday', 'fishka'),
+            6 => __('Saturday', 'fishka'),
+            7 => __('Sunday', 'fishka'),
+        ];
+    }
 
     /**
      * @param list<WP_Post> $posts
@@ -25,6 +31,7 @@ final class Fishka_Events_Presenter
         $tz = wp_timezone();
         $week_start = self::as_immutable($week_start)->setTimezone($tz)->setTime(0, 0, 0);
         $week_end = $week_start->modify('+6 days');
+        $weekdays = self::weekdays();
 
         $by_day = [];
 
@@ -41,7 +48,7 @@ final class Fishka_Events_Presenter
 
             if (!isset($by_day[$day_key])) {
                 $by_day[$day_key] = [
-                    'weekday' => self::WEEKDAYS[(int) $start->format('N')] ?? $start->format('l'),
+                    'weekday' => $weekdays[(int) $start->format('N')] ?? $start->format('l'),
                     'date' => $start->format('d.m'),
                     'start_min' => $start,
                     'end_max' => $end,
@@ -88,7 +95,7 @@ final class Fishka_Events_Presenter
     public static function next_event_card(?WP_Post $post): array
     {
         $empty = [
-            'label' => 'Найближча зустріч',
+            'label' => __('Next meetup', 'fishka'),
             'day' => '',
             'month' => '',
             'time' => '',
@@ -104,13 +111,14 @@ final class Fishka_Events_Presenter
             return $empty;
         }
 
-        $weekday = mb_strtolower(self::WEEKDAYS[(int) $start->format('N')] ?? '', 'UTF-8');
-        $month = function_exists('fishka_uk_month_genitive')
-            ? fishka_uk_month_genitive((int) $start->format('n'))
+        $weekdays = self::weekdays();
+        $weekday = mb_strtolower($weekdays[(int) $start->format('N')] ?? '', 'UTF-8');
+        $month = function_exists('fishka_month_genitive')
+            ? fishka_month_genitive((int) $start->format('n'))
             : $start->format('F');
 
         return [
-            'label' => 'Найближча зустріч',
+            'label' => __('Next meetup', 'fishka'),
             'day' => $start->format('d'),
             'month' => trim($month . ' / ' . $weekday, ' /'),
             'time' => $start->format('H:i'),
@@ -135,9 +143,9 @@ final class Fishka_Events_Presenter
 
         // One primary accent string for v1 (matches prototype cards).
         if ($badge_newcomer) {
-            $accent = 'Для новачків';
+            $accent = __('For newcomers', 'fishka');
         } elseif ($badge_no_signup || !$signup) {
-            $accent = 'Без запису';
+            $accent = __('No signup', 'fishka');
         } else {
             $accent = '';
         }
@@ -145,11 +153,11 @@ final class Fishka_Events_Presenter
         $places = $status_note;
         if ($places === '' && $signup && $capacity > 0) {
             $remaining = max(0, $capacity - $taken);
-            $places = $remaining > 0 ? 'Є місця' : 'Немає місць';
+            $places = $remaining > 0 ? __('Places available', 'fishka') : __('No places left', 'fishka');
         }
 
         if ($link_label === '') {
-            $link_label = $signup ? 'Записатися →' : 'Детальніше →';
+            $link_label = $signup ? __('Sign up →', 'fishka') : __('Details →', 'fishka');
         }
         if ($link_url === '') {
             $link_url = '#';
@@ -185,16 +193,16 @@ final class Fishka_Events_Presenter
         $start_month = (int) $start->format('n');
         $end_month = (int) $end->format('n');
 
-        $month_end = function_exists('fishka_uk_month_genitive')
-            ? fishka_uk_month_genitive($end_month)
+        $month_end = function_exists('fishka_month_genitive')
+            ? fishka_month_genitive($end_month)
             : $end->format('F');
 
         if ($start_month === $end_month) {
             return sprintf('%d–%d %s', $start_day, $end_day, $month_end);
         }
 
-        $month_start = function_exists('fishka_uk_month_genitive')
-            ? fishka_uk_month_genitive($start_month)
+        $month_start = function_exists('fishka_month_genitive')
+            ? fishka_month_genitive($start_month)
             : $start->format('F');
 
         return sprintf('%d %s – %d %s', $start_day, $month_start, $end_day, $month_end);

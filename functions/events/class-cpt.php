@@ -20,18 +20,18 @@ final class Fishka_Events_Cpt
             self::POST_TYPE,
             [
                 'labels' => [
-                    'name' => 'Події',
-                    'singular_name' => 'Подія',
-                    'add_new' => 'Додати подію',
-                    'add_new_item' => 'Додати подію',
-                    'edit_item' => 'Редагувати подію',
-                    'new_item' => 'Нова подія',
-                    'view_item' => 'Переглянути подію',
-                    'search_items' => 'Шукати події',
-                    'not_found' => 'Подій не знайдено',
-                    'not_found_in_trash' => 'У кошику подій немає',
-                    'all_items' => 'Усі події',
-                    'menu_name' => 'Події',
+                    'name' => __('Events', 'fishka'),
+                    'singular_name' => __('Event', 'fishka'),
+                    'add_new' => __('Add Event', 'fishka'),
+                    'add_new_item' => __('Add Event', 'fishka'),
+                    'edit_item' => __('Edit Event', 'fishka'),
+                    'new_item' => __('New Event', 'fishka'),
+                    'view_item' => __('View Event', 'fishka'),
+                    'search_items' => __('Search Events', 'fishka'),
+                    'not_found' => __('No events found', 'fishka'),
+                    'not_found_in_trash' => __('No events found in Trash', 'fishka'),
+                    'all_items' => __('All Events', 'fishka'),
+                    'menu_name' => __('Events', 'fishka'),
                 ],
                 'public' => true,
                 'publicly_queryable' => true,
@@ -52,15 +52,15 @@ final class Fishka_Events_Cpt
             self::POST_TYPE,
             [
                 'labels' => [
-                    'name' => 'Теги подій',
-                    'singular_name' => 'Тег події',
-                    'search_items' => 'Шукати теги',
-                    'all_items' => 'Усі теги',
-                    'edit_item' => 'Редагувати тег',
-                    'update_item' => 'Оновити тег',
-                    'add_new_item' => 'Додати тег',
-                    'new_item_name' => 'Новий тег',
-                    'menu_name' => 'Теги',
+                    'name' => __('Event Tags', 'fishka'),
+                    'singular_name' => __('Event Tag', 'fishka'),
+                    'search_items' => __('Search Tags', 'fishka'),
+                    'all_items' => __('All Tags', 'fishka'),
+                    'edit_item' => __('Edit Tag', 'fishka'),
+                    'update_item' => __('Update Tag', 'fishka'),
+                    'add_new_item' => __('Add Tag', 'fishka'),
+                    'new_item_name' => __('New Tag', 'fishka'),
+                    'menu_name' => __('Tags', 'fishka'),
                 ],
                 'public' => true,
                 'hierarchical' => false,
@@ -76,6 +76,7 @@ final class Fishka_Events_Cpt
 
     private static function ensure_default_terms(): void
     {
+        // Content terms (Ukrainian club vocabulary); not UI chrome.
         $defaults = ['Ігротека', 'MTG', 'Настілки'];
 
         foreach ($defaults as $name) {
