@@ -1,0 +1,24 @@
+.page-404 {
+  padding-top: calc(15vh + 50px);
+  padding-bottom: 20vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5vw;
+
+  @include breakpoint($brp-992) {
+    padding-top: calc(20vh + 50px);
+    padding-bottom: 20vh;
+  }
+
+  &__title {
+    text-transform: uppercase;
+  }
+
+  &__desc {
+    text-transform: uppercase;
+  }
+
+  &__link {}
+}

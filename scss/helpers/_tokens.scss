@@ -1,0 +1,89 @@
+// Fishka design tokens (CSS custom properties).
+// Values are rem-based where applicable. Colors switch via html[data-theme].
+// Palette catalog: see `_palettes.scss`. Active: 5 — Paper / Ink (+ Warm dusk dark).
+
+:root {
+  color-scheme: light;
+
+  // Typography — Unbounded (headings) + Golos Text (UI/body) · Tabletop B
+  --font-primary: "Golos Text", "Segoe UI", sans-serif;
+  --font-display: "Unbounded", system-ui, sans-serif;
+
+  // Chrome — used for full-viewport hero (target MacBook ~1440×720)
+  --header-h: 4.75rem;
+
+  // Light palette — Variant 5: Paper / Ink
+  --color-bg: #f7f5f2;
+  --color-bg-rgb: 247, 245, 242;
+  --color-surface: #fffefb;
+  --color-surface-rgb: 255, 254, 251;
+  --color-surface-muted: #efece7;
+  --color-surface-muted-rgb: 239, 236, 231;
+  --color-surface-raised: #ffffff;
+  --color-surface-raised-rgb: 255, 255, 255;
+  --color-text: #111111;
+  --color-text-rgb: 17, 17, 17;
+  --color-muted: #6b6b6b;
+  --color-muted-rgb: 107, 107, 107;
+  --color-line: #ddd8d0;
+  --color-line-rgb: 221, 216, 208;
+  // Hard borders / tabletop shadows (same as text in light)
+  --color-ink: #111111;
+  --color-ink-rgb: 17, 17, 17;
+  --color-red: #d92924;
+  --color-red-rgb: 217, 41, 36;
+  --color-red-dark: #b91f1b;
+  --color-red-dark-rgb: 185, 31, 27;
+  --color-red-hover: #b91f1b;
+  --color-white: #ffffff;
+  --color-white-rgb: 255, 255, 255;
+
+  // Radii
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  // Layout
+  --container: 80rem; // legacy max; gutters use padding
+  --gutter: 10vw;
+
+  @media (max-width: 50rem) {
+    --gutter: 5vw;
+  }
+
+  @media (max-width: 36.25rem) {
+    --gutter: 1.125rem;
+  }
+
+  // Motion
+  --ease-fast: 180ms ease;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  // Dark palette — Warm dusk (paper-night mirror of light)
+  --color-bg: #1c1916;
+  --color-bg-rgb: 28, 25, 22;
+  --color-surface: #24201b;
+  --color-surface-rgb: 36, 32, 27;
+  --color-surface-muted: #2e2a24;
+  --color-surface-muted-rgb: 46, 42, 36;
+  --color-surface-raised: #332e27;
+  --color-surface-raised-rgb: 51, 46, 39;
+  --color-text: #f3ebe3;
+  --color-text-rgb: 243, 235, 227;
+  --color-muted: #a39e94;
+  --color-muted-rgb: 163, 158, 148;
+  --color-line: #4a453c;
+  --color-line-rgb: 74, 69, 60;
+  // Softer edge so hard shadows don’t read as white neon
+  --color-ink: #8f877c;
+  --color-ink-rgb: 143, 135, 124;
+  --color-red: #d92924;
+  --color-red-rgb: 217, 41, 36;
+  --color-red-dark: #b91f1b;
+  --color-red-dark-rgb: 185, 31, 27;
+  --color-red-hover: #b91f1b;
+}

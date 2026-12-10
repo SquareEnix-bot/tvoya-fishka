@@ -1,0 +1,28 @@
+// BREAKPOINTS (rem @ 16px root)
+$brp-1920: 120rem;
+$brp-1440: 90rem;
+$brp-1366: 85.375rem;
+$brp-1280: 80rem;
+$brp-1100: 68.75rem;
+$brp-992: 62rem;
+$brp-900: 56.25rem;
+$brp-800: 50rem;
+$brp-768: 48rem;
+$brp-640: 40rem;
+$brp-580: 36.25rem;
+$brp-480: 30rem;
+$brp-390: 24.375rem;
+
+// TRANSITIONS
+$fast: 200ms ease-in-out;
+$medium: 400ms ease-in-out;
+$slow: 600ms ease-in-out;
+
+// FONTS (aliases for SCSS tooling — runtime uses CSS vars)
+$primary-font: var(--font-primary);
+$title-font: var(--font-display);
+$title-secondary-font: var(--font-display);
+
+// Legacy color aliases → CSS variables (for any leftover SCSS)
+$white: var(--color-white);
+$black: var(--color-text);

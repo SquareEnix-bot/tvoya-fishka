@@ -1,0 +1,78 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fishka/about",
+  "version": "0.4.0",
+  "title": "About",
+  "category": "fishka",
+  "icon": "info-outline",
+  "description": "About the club section.",
+  "textdomain": "fishka",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Про клуб"
+    },
+    "title": {
+      "type": "string",
+      "default": "Сюди приходять грати, знайомитися й пробувати нове"
+    },
+    "text": {
+      "type": "string",
+      "default": "Локальний клуб у Луцьку. Тут сідають за стіл, знайомляться і проводять вечір інакше — з настілками, Magic і живою компанією."
+    },
+    "note": {
+      "type": "string",
+      "default": "Краще один раз сісти за стіл, ніж довго думати над цим."
+    },
+    "photoOne": {
+      "type": "string",
+      "default": ""
+    },
+    "photoOneAlt": {
+      "type": "string",
+      "default": "Кіт біля столу з настільною грою"
+    },
+    "photoTwo": {
+      "type": "string",
+      "default": ""
+    },
+    "photoTwoAlt": {
+      "type": "string",
+      "default": "Партія настільної гри за столом"
+    },
+    "tags": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Ігротеки",
+          "text": "Відкритий стіл"
+        },
+        {
+          "title": "Бібліотека ігор",
+          "text": "Підкажемо з чого почати"
+        },
+        {
+          "title": "Спільнота",
+          "text": "Люди, до яких вертаються"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

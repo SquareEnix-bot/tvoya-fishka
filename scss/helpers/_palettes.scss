@@ -1,0 +1,27 @@
+// Named palettes for quick switching.
+// Active palette lives in `_tokens.scss`.
+// To switch: copy the chosen block into `:root` / `html[data-theme="dark"]` there.
+
+// -----------------------------------------------------------------------------
+// 5 — Paper / Ink (ACTIVE) — warm paper light + Warm dusk dark, red accent
+// -----------------------------------------------------------------------------
+// Light:
+//   bg #f7f5f2 | surface #fffefb | muted #efece7 | raised #ffffff
+//   text #111111 | muted-text #6b6b6b | line #ddd8d0 | ink #111111
+//   red #d92924 | red-dark #b91f1b
+// Dark (Warm dusk):
+//   bg #1c1916 | surface #24201b | muted #2e2a24 | raised #332e27
+//   text #f3ebe3 | muted-text #a39e94 | line #4a453c | ink #8f877c
+//   red #d92924 | red-dark #b91f1b
+
+// -----------------------------------------------------------------------------
+// 2 — Zinc (archived) — neutral gray, red accent
+// -----------------------------------------------------------------------------
+// Light:
+//   bg #fafafa | surface #ffffff | muted #f4f4f5 | raised #ffffff
+//   text #18181b | muted-text #71717a | line #e4e4e7
+//   red #dc2626 | red-dark #b91c1c
+// Dark:
+//   bg #18181b | surface #27272a | muted #3f3f46 | raised #52525b
+//   text #fafafa | muted-text #a1a1aa | line #52525b
+//   red #f87171 | red-dark #fca5a5

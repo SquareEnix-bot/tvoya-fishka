@@ -1,0 +1,72 @@
+@use 'helpers' as *;
+@use 'pages/home';
+@use 'pages/home-dark';
+
+// Gutenberg canvas ≈ frontend. WP defaults constrain .wp-block to ~840px
+// via `html :where(.wp-block) { max-width: 840px; margin: 28px 0 }` (:where = 0 specificity).
+
+.editor-styles-wrapper {
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--font-primary);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // Beat core editor heading resets so Unbounded sizes match the front
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    color: var(--color-text);
+  }
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.375rem, 3.6vw, 3.5rem) !important;
+  }
+
+  h2 {
+    margin-bottom: 1.125rem;
+    font-size: clamp(2rem, 3vw, 2.875rem) !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  // Match front container gutters inside the canvas
+  .container {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  // Full-bleed fishka sections (no 840px column, no default block gaps)
+  .wp-block[data-type^='fishka/'],
+  .wp-block[data-align='wide'],
+  .wp-block[data-align='full'] {
+    max-width: none;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  // Align wrappers WP inserts for wide/full
+  .wp-block[data-align='wide'],
+  .wp-block[data-align='full'] {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .block-editor-block-list__layout.is-root-container > .wp-block[data-type^='fishka/'] {
+    max-width: none;
+  }
+}

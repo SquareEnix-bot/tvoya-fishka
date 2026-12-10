@@ -1,0 +1,30 @@
+@use '../helpers' as *;
+
+.article-hero + .article-layout.wp-block-columns {
+  padding-top: 0;
+}
+
+.article-layout.wp-block-columns {
+  padding-top: clampSize(50px, 100px);
+  padding-bottom: clampSize(50px, 100px);
+  margin-bottom: 0;
+  gap: clampSize(32px, 56px);
+
+  &.container {
+    @include breakpoint($brp-1280) {
+      padding-left: 11.75rem;
+      padding-right: 11.75rem;
+    }
+  }
+
+  &:has(.article-broker-tip).container {
+    @include breakpoint($brp-1280) {
+      padding-left: 11.75rem;
+      padding-right: 7.5rem;
+    }
+  }
+
+  .article-content.wysiwyg {
+    @include wysiwyg-article-content;
+  }
+}

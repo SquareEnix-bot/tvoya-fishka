@@ -1,0 +1,494 @@
+.archive-hero {
+  padding-top: calc(15vh + 50px);
+  padding-bottom: 40px;
+
+  @include breakpoint($brp-992) {
+    padding-top: calc(20vh + 50px);
+    padding-bottom: 80px;
+  }
+
+  @include breakpoint($brp-1440) {
+    padding-top: calc(30vh + 50px);
+  }
+
+  &__title {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    @include breakpoint($brp-992) {
+      padding-left: 35vw;
+    }
+
+    @include breakpoint($brp-1280) {
+      width: 65vw;
+    }
+  }
+}
+
+.chosen-works {
+  padding-top: 40px;
+  padding-bottom: 40px;
+
+  @include breakpoint($brp-992) {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+.work-preview {
+  &:not(:last-child) {
+    position: relative;
+    margin-bottom: 51px;
+
+    @include breakpoint($brp-992) {
+      margin-bottom: 101px;
+    }
+
+    &::after {
+      position: absolute;
+      content: '';
+      left: 0;
+      bottom: -26px;
+      width: calc(100% + 7vw);
+      height: 1px;
+      background-color: var(--color-20);
+
+      @include breakpoint($brp-992) {
+        bottom: -51px;
+      }
+
+      @include breakpoint($brp-1280) {
+        width: 100%;
+      }
+    }
+  }
+
+  &__top-link {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    @include breakpoint($brp-640) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    @include breakpoint($brp-992) {
+      justify-content: flex-start;
+      gap: 30px;
+    }
+  }
+
+  &__title {
+    @include breakpoint($brp-1280) {
+      @include underline-hover(var(--color));
+    }
+  }
+
+  &__location {
+    text-transform: uppercase;
+  }
+
+  &__terms {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+
+    @include breakpoint($brp-992) {
+      margin-left: auto;
+      width: auto;
+    }
+
+    &-item {
+      padding: 0 3px;
+      width: fit-content;
+      height: fit-content;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1px solid var(--color);
+      border-radius: 2px;
+    }
+  }
+
+  &__media {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+
+    &>* {
+      height: 100%;
+      transform: scale(1);
+      transition: transform $medium;
+    }
+
+    &:hover,
+    &:focus {
+      &>* {
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  &__video {
+    position: relative;
+    height: 100%;
+
+    &-preview {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: opacity $medium;
+      z-index: 1;
+    }
+
+    &-content {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .swiper {
+    margin-top: 20px;
+    width: calc(100% + 7vw);
+    height: 315px;
+
+    @include breakpoint($brp-992) {
+      margin-top: 40px;
+    }
+
+    @include breakpoint($brp-1280) {
+      width: 100%;
+      overflow: visible;
+    }
+
+    @include breakpoint($brp-1920) {
+      height: 415px;
+    }
+  }
+}
+
+.more-artworks {
+  padding-top: 40px;
+
+  &__title {
+    margin-bottom: 30px;
+
+    @include breakpoint($brp-992) {
+      margin-bottom: 60px;
+    }
+  }
+
+  &__heading {
+    display: none;
+
+    @include breakpoint($brp-992) {
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 1fr;
+      gap: 0 40px;
+      grid-template-areas:
+        "heading1 heading1 heading1 heading2 heading2 heading2 heading2 heading3 heading3 heading3 heading3 heading3";
+    }
+
+    @include breakpoint($brp-1440) {
+      gap: 0 80px;
+    }
+
+    p {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-50);
+    }
+
+    .heading1 {
+      grid-area: heading1;
+    }
+
+    .heading2 {
+      grid-area: heading2;
+    }
+
+    .heading3 {
+      grid-area: heading3;
+    }
+  }
+
+  &__item {
+    &:not(:last-child) {
+      .more-artworks__item-link {
+        border-bottom: 1px solid var(--color-50);
+      }
+    }
+
+    &-link {
+      padding: 20px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      @include breakpoint($brp-640) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      @include breakpoint($brp-992) {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: 1fr;
+        gap: 0 40px;
+        grid-template-areas:
+          "area1 area1 area1 area2 area2 area2 area2 area3 area3 area3 area3 area3";
+      }
+
+      @include breakpoint($brp-1280) {
+
+        &:hover,
+        &:focus {
+          .more-artworks__item-title svg {
+            color: var(--color);
+          }
+        }
+      }
+
+      @include breakpoint($brp-1440) {
+        gap: 0 80px;
+      }
+
+      &:hover .more-artworks__item-title span::after,
+      &:focus .more-artworks__item-title span::after {
+        transform: scaleX(1);
+      }
+
+      .area1 {
+        grid-area: area1;
+      }
+
+      .area2 {
+        grid-area: area2;
+      }
+
+      .area3 {
+        grid-area: area3;
+      }
+    }
+
+    &-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-transform: uppercase;
+
+      span {
+        @include underline-hover(var(--color));
+      }
+    }
+
+    &-terms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    &-term {
+      padding: 0 3px;
+      width: fit-content;
+      height: fit-content;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1px solid var(--color);
+      border-radius: 2px;
+    }
+  }
+
+  &__pagination {
+    display: none;
+  }
+}
+
+.more-projects {
+  padding-top: 40px;
+
+  &__title {
+    margin-bottom: 30px;
+
+    @include breakpoint($brp-992) {
+      margin-bottom: 60px;
+    }
+  }
+
+  &__heading {
+    display: none;
+
+    @include breakpoint($brp-992) {
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 1fr;
+      gap: 0 40px;
+      grid-template-areas:
+        "heading1 heading1 heading1 heading2 heading2 heading2 heading3 heading3 heading3 heading3 heading3 heading4";
+    }
+
+    @include breakpoint($brp-1440) {
+      gap: 0 80px;
+    }
+
+    p {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--color-50);
+
+      &:last-child {
+        @include breakpoint($brp-1280) {
+          text-align: right;
+        }
+      }
+    }
+
+    .heading1 {
+      grid-area: heading1;
+    }
+
+    .heading2 {
+      grid-area: heading2;
+    }
+
+    .heading3 {
+      grid-area: heading3;
+    }
+
+    .heading4 {
+      grid-area: heading4;
+    }
+  }
+
+  &__item {
+    &:not(:last-child) {
+      .more-projects__item-link {
+        border-bottom: 1px solid var(--color-50);
+      }
+    }
+
+    &-link {
+      padding: 20px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      @include breakpoint($brp-640) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      @include breakpoint($brp-992) {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: 1fr;
+        gap: 0 40px;
+        grid-template-areas:
+          "area1 area1 area1 area2 area2 area2 area3 area3 area3 area3 area3 area4";
+      }
+
+      @include breakpoint($brp-1280) {
+
+        &:hover,
+        &:focus {
+          .more-projects__item-title svg {
+            color: var(--color);
+          }
+        }
+      }
+
+      @include breakpoint($brp-1440) {
+        gap: 0 80px;
+      }
+
+      &:hover .more-projects__item-title span::after,
+      &:focus .more-projects__item-title span::after {
+        transform: scaleX(1);
+      }
+
+      .area1 {
+        grid-area: area1;
+      }
+
+      .area2 {
+        grid-area: area2;
+      }
+
+      .area3 {
+        grid-area: area3;
+      }
+    }
+
+    &-title {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-transform: uppercase;
+
+      @include breakpoint($brp-992) {
+        width: auto;
+      }
+
+      span {
+        @include underline-hover(var(--color));
+      }
+    }
+
+    &-terms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    &-term {
+      padding: 0 3px;
+      width: fit-content;
+      height: fit-content;
+      font-size: 12px;
+      text-transform: uppercase;
+      border: 1px solid var(--color);
+      border-radius: 2px;
+    }
+
+    &-location {
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    &-year {
+      font-size: 12px;
+
+      @include breakpoint($brp-1280) {
+        text-align: right;
+      }
+    }
+  }
+
+  &__pagination {
+    display: none;
+  }
+}

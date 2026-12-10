@@ -1,0 +1,269 @@
+@use 'variables' as *;
+@use 'functions' as *;
+
+@mixin wysiwyg-table-element {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--black);
+  font-size: 0.75rem;
+
+  th,
+  td {
+    min-width: 3rem;
+    border: 1px solid var(--black);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  thead {
+    border: none;
+
+    th {
+      font-weight: 400;
+      color: var(--white);
+      border-bottom: none;
+      background-color: var(--green-primary);
+    }
+  }
+
+  tbody {
+    tr:first-child {
+      td {
+        border-top: none;
+      }
+    }
+
+    td {
+      background-color: var(--white);
+    }
+
+    th {
+      font-weight: 400;
+      color: var(--white);
+      background-color: var(--green-primary);
+    }
+  }
+
+  tfoot {
+    border-top: none;
+
+    th,
+    td {
+      background-color: var(--blue-gray-light);
+      color: var(--black);
+    }
+  }
+}
+
+@mixin wysiwyg-table {
+  .wp-block-table {
+    margin-top: clampSize(20px, 40px);
+    margin-bottom: clampSize(20px, 40px);
+    overflow-x: auto;
+    max-width: 100%;
+
+    table {
+      @include wysiwyg-table-element;
+    }
+  }
+
+  > table {
+    @include wysiwyg-table-element;
+    margin-top: clampSize(20px, 40px);
+    margin-bottom: clampSize(20px, 40px);
+  }
+}
+
+@mixin wysiwyg-article-content {
+  h2 {
+    font-size: clampSize(24px, 32px);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: clampSize(18px, 24px);
+  }
+
+  h4 {
+    font-size: toRem(20px);
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+  }
+
+  * + h2,
+  * + h3,
+  * + h4 {
+    margin-top: 1.25em;
+  }
+
+  a {
+    color: var(--green-primary);
+    text-decoration: underline;
+
+    @include hover-focus() {
+      color: var(--turquoise);
+    }
+  }
+}
+
+@mixin wysiwyg-policy-layout {
+  h2, h3 {
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--green-primary);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+
+    @include hover-focus() {
+      text-decoration-color: inherit;
+    }
+  }
+}
+
+// min-width (>=)
+@mixin breakpoint($from) {
+  @media (width >=$from) {
+    @content;
+  }
+}
+
+// max-width (<)
+@mixin breakpoint-max($to) {
+  @media (width < $to) {
+    @content;
+  }
+}
+
+// [from; to]
+@mixin between-breakpoints($from, $to) {
+  @media ($from <=width) and (width < $to) {
+    @content;
+  }
+}
+
+@mixin height($brp) {
+  @media (min-height: $brp) {
+    @content;
+  }
+}
+
+@mixin hover-focus($element: null) {
+  @if $element {
+    @media (hover: hover) {
+      &:hover #{$element} {
+        @content;
+      }
+    }
+
+    &:focus-visible #{$element} {
+      @content;
+    }
+  }
+
+  @else {
+    @media (hover: hover) {
+      &:hover {
+        @content;
+      }
+    }
+
+    &:focus-visible {
+      @content;
+    }
+  }
+}
+
+@mixin hover-focus-pseudo($pseudo: before) {
+  @media (hover: hover) {
+    &:hover::#{$pseudo} {
+      @content;
+    }
+  }
+
+  &:focus-visible::#{$pseudo} {
+    @content;
+  }
+}
+
+@mixin focus-ring($width: 2px, $offset: 2px, $color: var(--green-primary)) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+@mixin stickyFooter() {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  main {
+    flex-grow: 1;
+  }
+}
+
+@mixin underline-hover($color: #030303) {
+  position: relative;
+  padding-bottom: 0.1em;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0.1em;
+    background-color: $color;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $medium;
+  }
+
+  &:hover::after,
+  &:focus::after {
+    transform: scaleX(1);
+  }
+}
+
+@mixin oneLineText() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin fill() {
+  position: absolute;
+  inset: 0;
+}
+
+@mixin centerXY() {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin centerX() {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@mixin centerY() {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@mixin blankElement($width: 30px, $height: 30px) {
+  &:after {
+    content: '';
+    @include centerXY();
+    width: $width;
+    height: $height;
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fishka/contacts",
+  "version": "0.3.0",
+  "title": "Contacts",
+  "category": "fishka",
+  "icon": "location",
+  "description": "Location and contact section.",
+  "textdomain": "fishka",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Де ми"
+    },
+    "title": {
+      "type": "string",
+      "default": "Заходь у"
+    },
+    "titleAccent": {
+      "type": "string",
+      "default": "«Твою фішку»"
+    },
+    "addressLabel": {
+      "type": "string",
+      "default": "Адреса"
+    },
+    "addressValue": {
+      "type": "string",
+      "default": "м. Луцьк, вул. Лесі Українки 33а, офісний центр «Старе місто», 4 поверх"
+    },
+    "hoursLabel": {
+      "type": "string",
+      "default": "Години"
+    },
+    "hoursValue": {
+      "type": "string",
+      "default": "За актуальним розкладом"
+    },
+    "contactLabel": {
+      "type": "string",
+      "default": "Зв’язок"
+    },
+    "telegramLabel": {
+      "type": "string",
+      "default": "Telegram"
+    },
+    "telegramUrl": {
+      "type": "string",
+      "default": "https://t.me/+HVfLXv3mJU02OTI6"
+    },
+    "instagramLabel": {
+      "type": "string",
+      "default": "Instagram"
+    },
+    "instagramUrl": {
+      "type": "string",
+      "default": "https://www.instagram.com/tvoya_fishka_lutsk/"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "Побудувати маршрут"
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": "https://share.google/cim0yY2YkoA6qDYMX"
+    },
+    "mapEmbedUrl": {
+      "type": "string",
+      "default": "https://maps.google.com/maps?q=50.743509,25.320889&hl=uk&z=17&output=embed"
+    },
+    "mapTitle": {
+      "type": "string",
+      "default": "Карта: Твоя фішка, Луцьк"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

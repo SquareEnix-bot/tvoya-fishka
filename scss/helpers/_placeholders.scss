@@ -1,0 +1,24 @@
+@use 'functions' as *;
+
+//%title-xl {
+//  font-size: clampSize(32px, 70px);
+//  font-weight: 700;
+//}
+
+%title-l {
+  font-size: clampSize(32px, 40px);
+  font-weight: 600;
+}
+
+%title-m {
+  font-size: clampSize(18px, 22px);
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.0065em;
+}
+
+%title-s {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: normal;
+}

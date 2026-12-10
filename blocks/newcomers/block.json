@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fishka/newcomers",
+  "version": "0.1.0",
+  "title": "Newcomers",
+  "category": "fishka",
+  "icon": "groups",
+  "description": "Steps for first-time visitors.",
+  "textdomain": "fishka",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Вперше у клубі?"
+    },
+    "title": {
+      "type": "string",
+      "default": "Все простіше, ніж здається"
+    },
+    "text": {
+      "type": "string",
+      "default": "Не треба мати свою компанію чи знати правила. Якщо для конкретної події потрібен запис — ми прямо це вкажемо."
+    },
+    "steps": {
+      "type": "array",
+      "default": [
+        {
+          "number": "01",
+          "title": "Обираєш формат",
+          "text": "Подію з розкладу або просто відкриту ігротеку.",
+          "accent": false
+        },
+        {
+          "number": "02",
+          "title": "Записуєшся",
+          "text": "Тільки якщо для цієї події потрібна реєстрація.",
+          "accent": false
+        },
+        {
+          "number": "03",
+          "title": "Приходиш",
+          "text": "Самостійно або з компанією — обидва варіанти нормальні.",
+          "accent": true
+        },
+        {
+          "number": "04",
+          "title": "Граємо",
+          "text": "Допоможемо підібрати гру та розібратися з правилами.",
+          "accent": false
+        }
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

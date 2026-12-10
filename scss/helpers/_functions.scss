@@ -1,0 +1,26 @@
+$rem-base: 16px;
+
+@function toRem($size) {
+  @return calc($size / $rem-base) * 1rem;
+}
+
+/**
+ * Returns a fluid CSS value using `clamp()`.
+ * Converts min/max from `px` to `rem`, and computes the middle value in `vw`
+ * based on a reference viewport. Ensures smooth scaling between min and max
+ * and never exceeds those bounds.
+ *
+ * Parameter order:
+ * @param {Length} $min      Minimum value in px (e.g., 20px).
+ * @param {Length} $max      Maximum value in px (e.g., 40px).
+ * @param {Length} $viewport Reference viewport width (defaults to 1440px).
+ *
+ * Usage:
+ * font-size: clampSize(20px, 40px);         // default 1440px viewport
+ * font-size: clampSize(20px, 40px, 1280px); // custom viewport
+ */
+@function clampSize($min, $max, $viewport: 1440px) {
+  @return clamp(#{toRem($min)},
+    #{calc($max / $viewport * 100vw)},
+    #{toRem($max)});
+}

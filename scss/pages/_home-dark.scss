@@ -1,0 +1,55 @@
+// Dark-only UI tweaks that are not covered by token swaps.
+html[data-theme="dark"] {
+  .theme-switch__thumb {
+    background: var(--color-surface-raised);
+  }
+
+  .site-header__logo-img--for-light,
+  .site-footer__logo-img--for-light {
+    display: none;
+  }
+
+  .site-header__logo-img--for-dark,
+  .site-footer__logo-img--for-dark {
+    display: block;
+  }
+
+  .schedule-day:hover {
+    box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
+  }
+
+  .home-hero__next-event {
+    box-shadow: 0.28rem 0.28rem 0 0 var(--color-red);
+  }
+
+  // Sticky stays “paper yellow” — muted amber + dark ink, not a muddy card
+  .home-about__note {
+    border-color: #2a241c;
+    background: #c9a84c;
+    box-shadow: 0.2rem 0.2rem 0 0 #2a241c;
+
+    &:hover {
+      box-shadow: 0.28rem 0.28rem 0 0 #2a241c;
+    }
+
+    p {
+      color: #1c1916;
+    }
+  }
+
+  .home-about__polaroid:hover {
+    box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
+  }
+
+  .home-contacts__map:hover,
+  .home-contacts__card:hover,
+  .event-card:hover,
+  .step-card:hover {
+    box-shadow: 0.3rem 0.3rem 0 0 var(--color-red);
+  }
+
+  .step-card--accent:hover,
+  .home-about__tag--3:hover {
+    box-shadow: 0.3rem 0.3rem 0 0 var(--color-ink);
+  }
+}

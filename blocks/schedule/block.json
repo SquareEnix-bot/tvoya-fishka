@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fishka/schedule",
+  "version": "0.1.0",
+  "title": "Schedule",
+  "category": "fishka",
+  "icon": "calendar-alt",
+  "description": "Weekly schedule section. Prototype content — later powered by Events CPT.",
+  "keywords": [
+    "schedule",
+    "events",
+    "fishka"
+  ],
+  "textdomain": "fishka",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Розклад"
+    },
+    "title": {
+      "type": "string",
+      "default": "Цього тижня у клубі"
+    },
+    "weekLabel": {
+      "type": "string",
+      "default": "5–11 серпня"
+    },
+    "shareLabel": {
+      "type": "string",
+      "default": "Поділитися"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

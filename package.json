@@ -1,0 +1,47 @@
+{
+  "name": "fishka",
+  "version": "1.0.0",
+  "main": "gulpfile.js",
+  "scripts": {
+    "dev": "concurrently -n theme,blocks -c cyan,magenta \"npm:dev:theme\" \"npm:dev:blocks\"",
+    "dev:theme": "gulp",
+    "dev:blocks": "wp-scripts start --source-path=blocks --webpack-copy-php --blocks-manifest",
+    "watch:styles": "gulp watchStyles",
+    "watch:assets": "gulp watchAssets",
+    "build:styles": "gulp styles",
+    "build:editor": "gulp editorStyles",
+    "build:theme": "gulp _compileAll",
+    "build:blocks": "wp-scripts build --source-path=blocks --webpack-copy-php --blocks-manifest",
+    "build": "npm run build:theme && npm run build:blocks",
+    "packages-update": "wp-scripts packages-update"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^34.0.0",
+    "ajv": "^8.20.0",
+    "autoprefixer": "^10.4.19",
+    "choices.js": "^11.1.0",
+    "concurrently": "^10.0.4",
+    "dotenv": "^16.4.5",
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-newer": "^1.4.0",
+    "gulp-postcss": "^10.0.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^6.0.1",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-svgo": "^2.2.1",
+    "gulp-svgstore": "^9.0.0",
+    "gulp-tinypng": "^1.0.2",
+    "postcss-sort-media-queries": "^5.2.0",
+    "sass": "^1.86.3"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not IE 10",
+    "not IE 11",
+    "not ie_mob 10",
+    "not ie_mob 11",
+    "not bb 7",
+    "not bb 10"
+  ]
+}

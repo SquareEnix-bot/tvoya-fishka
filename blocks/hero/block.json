@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "fishka/hero",
+  "version": "0.2.0",
+  "title": "Hero",
+  "category": "fishka",
+  "icon": "cover-image",
+  "description": "Homepage hero with intro and next-event card.",
+  "keywords": [
+    "hero",
+    "intro",
+    "fishka"
+  ],
+  "textdomain": "fishka",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "title": {
+      "type": "string",
+      "default": "Тут знаходять свою"
+    },
+    "titleAccent": {
+      "type": "string",
+      "default": "фішку."
+    },
+    "text": {
+      "type": "string",
+      "default": "Приходь сам або з компанією — підберемо гру й пояснимо правила. Ігротеки, Magic і нові знайомства — навіть якщо ти тут уперше."
+    },
+    "primaryLabel": {
+      "type": "string",
+      "default": "Дивитися розклад"
+    },
+    "primaryUrl": {
+      "type": "string",
+      "default": "#schedule"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "default": "Як нас знайти?"
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": "#contacts"
+    },
+    "visualLabel": {
+      "type": "string",
+      "default": "Фото клубу"
+    },
+    "visualImage": {
+      "type": "string",
+      "default": ""
+    },
+    "nextEventLabel": {
+      "type": "string",
+      "default": "Найближча зустріч"
+    },
+    "nextEventDay": {
+      "type": "string",
+      "default": "05"
+    },
+    "nextEventMonth": {
+      "type": "string",
+      "default": "червня / середа"
+    },
+    "nextEventTime": {
+      "type": "string",
+      "default": "18:15"
+    },
+    "nextEventTitle": {
+      "type": "string",
+      "default": "Відкрита партія"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

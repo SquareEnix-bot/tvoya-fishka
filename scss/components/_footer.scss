@@ -1,0 +1,290 @@
+@use '../helpers' as *;
+
+.otgs-development-site-front-end {
+  display: none;
+}
+
+.main-footer {
+  font-size: 1rem;
+  color: var(--white);
+  background-color: var(--black);
+
+  &__top {
+    padding-top: clampSize(30px, 60px);
+    padding-bottom: clampSize(30px, 60px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 5rem;
+    border-bottom: toRem(1px) solid var(--green-primary);
+  }
+
+  &__logo {
+    margin-bottom: clampSize(24px, 44px);
+    height: toRem(37px);
+
+    img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+
+  &__contact-phone {
+    margin-top: 0.5rem;
+    color: var(--turquoise);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+
+    @include hover-focus() {
+      text-decoration-color: var(--turquoise);
+    }
+  }
+
+  &__newsletter {
+    @include breakpoint($brp-768) {
+      width: 60%;
+    }
+
+    @include breakpoint($brp-1280) {
+      width: 40%;
+    }
+  }
+
+  &__newsletter-title + &__newsletter-form {
+    margin-top: 1rem;
+  }
+
+  &__middle {
+    padding-top: clampSize(30px, 60px);
+    padding-bottom: clampSize(30px, 60px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 5rem;
+  }
+
+  &__right {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 5rem;
+  }
+
+  &__socials {
+    &-title + &-list {
+      margin-top: 1.5rem;
+    }
+
+    &-list {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  }
+
+  &__social-link {
+    height: 1.5rem;
+    transition: transform $medium;
+
+    @include hover-focus() {
+      transform: scale(1.2);
+    }
+
+    svg {
+      height: 100%;
+      width: auto;
+    }
+  }
+
+  &__back-to-top-btn {
+    padding: 0.5rem 1.5rem;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-transform: uppercase;
+    border-radius: 4.375rem;
+    border: toRem(1px) solid var(--white);
+
+    @include hover-focus() {
+      color: var(--turquoise);
+      border-color: var(--turquoise);
+    }
+
+    @include breakpoint($brp-1440) {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+    }
+
+    &-icon {
+      width: 0.75rem;
+      height: 0.375rem;
+      transform: scaleY(-1);
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 5rem;
+
+    &-title {
+      margin-bottom: 1.5rem;
+
+      @at-root a#{&} {
+        @include hover-focus() {
+          color: var(--turquoise);
+        }
+      }
+    }
+
+    &-item + &-item {
+      margin-top: 1rem;
+    }
+
+    &-link {
+      @include hover-focus() {
+        color: var(--turquoise);
+      }
+    }
+  }
+
+  &__legal {
+    padding-top: clampSize(20px, 40px);
+    padding-bottom: clampSize(20px, 40px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 5rem;
+    border-top: 1px solid var(--green-primary);
+
+    @include breakpoint($brp-992) {
+      flex-wrap: nowrap;
+    }
+
+    &-nav {
+      order: 3;
+
+      @include breakpoint($brp-992) {
+        order: 2;
+      }
+    }
+
+    &-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+
+      @include breakpoint($brp-992) {
+        justify-content: center;
+      }
+    }
+
+    &-link {
+      @include hover-focus() {
+        color: var(--turquoise);
+      }
+    }
+  }
+
+  &__lang {
+    flex-shrink: 0;
+    order: 1;
+
+    .wpml-ls-statics-shortcode_actions {
+      padding: 0;
+      border: none;
+
+      ul {
+        display: flex;
+        gap: 1rem;
+
+        @include breakpoint($brp-1280) {
+          gap: 0.5rem;
+        }
+      }
+
+      .wpml-ls-current-language a {
+        text-decoration: underline;
+      }
+
+      .wpml-ls-link {
+        padding: 0;
+
+        @include hover-focus() {
+          color: var(--turquoise);
+        }
+
+        span {
+          vertical-align: unset;
+        }
+      }
+    }
+  }
+
+  &__copyright {
+    flex-shrink: 0;
+    order: 2;
+
+    @include breakpoint($brp-992) {
+      order: 3;
+    }
+
+    &-link {
+      @include hover-focus() {
+        color: var(--turquoise);
+      }
+    }
+  }
+
+  &__bottom {
+    padding-top: clampSize(24px, 48px);
+    padding-bottom: clampSize(24px, 32px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 5rem;
+    border-top: 1px solid var(--green-primary);
+  }
+
+  &__registration {
+    font-size: 0.875rem;
+
+    &-amf + &-address {
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__insurer {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+
+    @include breakpoint($brp-992) {
+      max-width: 45%;
+    }
+
+    @include breakpoint($brp-1280) {
+      max-width: 35%;
+    }
+
+    &-text {
+      font-size: 0.875rem;
+    }
+
+    &-logo {
+      flex-shrink: 0;
+      height: toRem(39px);
+
+      img {
+        height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+  }
+}

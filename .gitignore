@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Built assets (regenerate with: npm run build)
+build/
+css/styles.min.css
+css/editor.min.css
+*.map
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.local
+.idea/
+.vscode/
+
+# Logs / caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+.stylelintcache
+.cache/

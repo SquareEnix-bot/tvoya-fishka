@@ -1,0 +1,42 @@
+.singular {}
+
+.singular-content {
+  &__title {}
+
+  h2 {
+    scroll-margin-top: 20vh;
+
+    @include breakpoint($brp-1920) {
+      scroll-margin-top: 24vh;
+    }
+
+    &+p {
+      margin-top: 1em;
+    }
+  }
+
+  p {
+    //font-family: $secondary-font;
+    line-height: 1.7;
+
+    a {
+      text-decoration: underline;
+    }
+
+    strong {
+      font-weight: 400;
+    }
+
+    &+h2 {
+      margin-top: 50px;
+
+      @include breakpoint($brp-992) {
+        margin-top: 70px;
+      }
+    }
+
+    &+p {
+      margin-top: 1em;
+    }
+  }
+}
