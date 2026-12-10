@@ -1,12 +1,14 @@
+@use '../helpers' as *;
+
 .contact-hero {
-  padding-top: calc(15vh + 50px);
+  padding-top: calc(15vh + toRem(50px));
 
   @include breakpoint($brp-992) {
-    padding-top: calc(20vh + 50px);
+    padding-top: calc(20vh + toRem(50px));
   }
 
   @include breakpoint($brp-1440) {
-    padding-top: calc(30vh + 50px);
+    padding-top: calc(30vh + toRem(50px));
   }
 
   &__title {
@@ -23,7 +25,7 @@
     }
 
     @include breakpoint($brp-1920) {
-      gap: 250px;
+      gap: toRem(250px);
     }
   }
 
@@ -34,7 +36,7 @@
   }
 
   &__text {
-    font-size: 20px;
+    font-size: toRem(20px);
 
     @include breakpoint($brp-1440) {
       max-width: 85%;
@@ -42,10 +44,10 @@
   }
 
   &__link {
-    margin-top: 20px;
+    margin-top: toRem(20px);
 
     @include breakpoint($brp-992) {
-      margin-top: 40px;
+      margin-top: toRem(40px);
     }
 
     span {
@@ -57,18 +59,18 @@
 
 
     &-title {
-      margin-bottom: 20px;
+      margin-bottom: toRem(20px);
       text-transform: uppercase;
 
       @include breakpoint($brp-992) {
-        margin-bottom: 40px;
+        margin-bottom: toRem(40px);
       }
     }
   }
 
   &__image {
     position: relative;
-    height: 400px;
+    height: toRem(400px);
 
     @include breakpoint($brp-992) {
       width: 40%;
@@ -86,37 +88,37 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      border-radius: 4px;
+      border-radius: toRem(4px);
       background-color: rgba(3, 3, 3, 0.5);
       z-index: 1;
     }
 
     img {
-      border-radius: 4px;
+      border-radius: toRem(4px);
     }
   }
 
   &__location {
     position: absolute;
-    top: 30px;
-    left: 25px;
+    top: toRem(30px);
+    left: toRem(25px);
     z-index: 2;
 
     @include breakpoint($brp-992) {
-      top: 55px;
-      left: 50px;
+      top: toRem(55px);
+      left: toRem(50px);
     }
   }
 
   &__links {
     position: absolute;
-    bottom: 35px;
-    left: 25px;
+    bottom: toRem(35px);
+    left: toRem(25px);
     z-index: 2;
 
     @include breakpoint($brp-992) {
-      bottom: 70px;
-      left: 50px;
+      bottom: toRem(70px);
+      left: toRem(50px);
     }
 
     a {
@@ -130,7 +132,7 @@
   }
 
   &__socials {
-    margin-top: 15px;
+    margin-top: toRem(15px);
     justify-content: flex-start;
   }
 }

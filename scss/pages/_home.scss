@@ -1,3 +1,5 @@
+@use '../helpers' as *;
+
 // Homepage + site chrome styles (rem + CSS variables).
 // Section blocks reuse these BEM classes.
 
@@ -67,7 +69,7 @@
     right: 0;
     bottom: 0.05em;
     left: 0;
-    height: 1.5px;
+    height: toRem(1.5px);
     background: var(--color-red);
     content: '';
     transform: scaleX(0);
@@ -80,7 +82,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: toRem(2px) solid var(--color-red);
     outline-offset: 0.2rem;
     border-radius: 0.2rem;
   }
@@ -117,7 +119,7 @@
   justify-content: center;
   min-height: 3rem;
   padding: 0 1.25rem;
-  border: 1.5px solid var(--color-ink);
+  border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.65rem;
   color: var(--color-text);
   background: var(--color-surface-raised);
@@ -141,7 +143,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: toRem(2px) solid var(--color-red);
     outline-offset: 0.2rem;
   }
 }
@@ -198,7 +200,7 @@
   place-items: center;
   min-height: 17.5rem;
   color: var(--color-muted);
-  background: linear-gradient(135deg, transparent calc(50% - 0.5px), rgba(var(--color-text-rgb), 0.08) 50%, transparent calc(50% + 0.5px)),
+  background: linear-gradient(135deg, transparent calc(50% - toRem(0.5px)), rgba(var(--color-text-rgb), 0.08) 50%, transparent calc(50% + toRem(0.5px))),
   var(--color-surface-muted);
   font-size: 0.75rem;
   font-weight: 700;
@@ -304,7 +306,7 @@
     min-height: 0;
     margin: 0;
     overflow: hidden;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 1.25rem;
     background-color: var(--color-surface-muted);
     box-shadow: 0.4rem 0.4rem 0 0 var(--color-ink);
@@ -338,7 +340,7 @@
     gap: 0.55rem;
     width: min(17.25rem, calc(100% - 5rem));
     padding: 0.95rem 1.1rem 1.05rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.85rem;
     color: var(--color-text);
     background: var(--color-surface-raised);
@@ -410,7 +412,7 @@
     place-items: center;
     width: 3.35rem;
     height: 3.35rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.65rem;
     color: var(--color-red);
     background: var(--color-surface-raised);
@@ -431,7 +433,7 @@
     z-index: 2;
     width: 1.35rem;
     height: 1.35rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 50%;
     background: var(--color-red);
     box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
@@ -457,7 +459,7 @@
     align-items: center;
     margin: 0;
     padding: 0.4rem 0.75rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.5rem;
     color: var(--color-text);
     background: var(--color-surface-raised);
@@ -487,7 +489,7 @@
   min-width: 0;
   margin: 0 0 1.125rem;
   padding: 1.15rem 1.1rem 1.2rem;
-  border: 1.5px solid var(--color-ink);
+  border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.9rem;
   background: var(--color-surface-raised);
   box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
@@ -519,7 +521,7 @@
     min-height: 0;
     padding-bottom: 1rem;
     margin-bottom: 0.15rem;
-    border-bottom: 1.5px solid var(--color-line);
+    border-bottom: toRem(1.5px) solid var(--color-line);
   }
 
   &__weekday {
@@ -543,7 +545,7 @@
   &__hours {
     flex: 0 0 auto;
     padding: 0.3rem 0.5rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.4rem;
     color: var(--color-text);
     background: var(--color-surface-muted);
@@ -563,7 +565,7 @@
 
 .event-card {
   padding: 0.95rem 0.95rem 1rem;
-  border: 1.5px solid var(--color-ink);
+  border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.7rem;
   background: var(--color-bg);
   box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
@@ -631,7 +633,7 @@
   display: inline-flex;
   width: max-content;
   padding: 0.3rem 0.45rem;
-  border: 1.5px solid var(--color-ink);
+  border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.35rem;
   background: var(--color-surface-raised);
   font-size: 0.625rem;
@@ -672,7 +674,7 @@
   flex-direction: column;
   min-height: 17.5rem;
   padding: 1.25rem 1.2rem 1.35rem;
-  border: 1.5px solid var(--color-ink);
+  border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.9rem;
   background: var(--color-surface-raised);
   box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
@@ -784,7 +786,7 @@
     gap: 0.2rem;
     min-width: 7.5rem;
     padding: 0.7rem 0.85rem 0.75rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.65rem;
     background: var(--color-surface-raised);
     box-shadow: 0.14rem 0.14rem 0 0 var(--color-ink);
@@ -864,7 +866,7 @@
     z-index: 1;
     margin: 0;
     padding: 0.75rem 0.75rem 0.85rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.85rem;
     background: var(--color-surface-raised);
     box-shadow: 0.26rem 0.26rem 0 0 var(--color-ink);
@@ -931,7 +933,7 @@
     z-index: 3;
     width: min(14.5rem, 46%);
     padding: 0.85rem 0.9rem 0.95rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.65rem;
     background: #fff6bf;
     box-shadow: 0.2rem 0.2rem 0 0 var(--color-ink);
@@ -963,7 +965,7 @@
     z-index: 5;
     width: 1.35rem;
     height: 1.35rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 50%;
     background: var(--color-red);
     box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
@@ -979,7 +981,7 @@
     place-items: center;
     width: 2.85rem;
     height: 2.85rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.55rem;
     color: var(--color-red);
     background: var(--color-surface-raised);
@@ -1035,7 +1037,7 @@
     display: grid;
     gap: 0.35rem;
     padding: 1rem 1.1rem 1.05rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.75rem;
     background: var(--color-surface-raised);
     box-shadow: 0.18rem 0.18rem 0 0 var(--color-ink);
@@ -1101,7 +1103,7 @@
     position: relative;
     overflow: hidden;
     min-height: 28rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.9rem;
     background: var(--color-surface-muted);
     box-shadow: 0.26rem 0.26rem 0 0 var(--color-ink);
@@ -1131,7 +1133,7 @@
     z-index: 2;
     width: 1.35rem;
     height: 1.35rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 50%;
     background: var(--color-red);
     box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
@@ -1425,9 +1427,9 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: toRem(2px) solid var(--color-red);
     outline-offset: 0.25rem;
-    border-radius: 999px;
+    border-radius: toRem(999px);
   }
 
   &__track {
@@ -1435,8 +1437,8 @@
     display: block;
     width: var(--switch-width);
     height: var(--switch-height);
-    border: 1.5px solid var(--color-ink);
-    border-radius: 999px;
+    border: toRem(1.5px) solid var(--color-ink);
+    border-radius: toRem(999px);
     background: var(--color-surface-muted);
     box-shadow: 0.1rem 0.1rem 0 0 var(--color-ink);
     transition: background-color var(--ease-fast), box-shadow var(--ease-fast);
@@ -1450,7 +1452,7 @@
     place-items: center;
     width: var(--switch-thumb);
     height: var(--switch-thumb);
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 50%;
     color: var(--color-muted);
     background: var(--color-surface-raised);
@@ -1512,7 +1514,7 @@
 
   &__panel {
     padding-inline: clamp(1rem, 2.5vw, 1.5rem);
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.9rem;
     background: var(--color-surface-raised);
     box-shadow: 0.2rem 0.2rem 0 0 var(--color-ink);
@@ -1622,7 +1624,7 @@
     width: 2.85rem;
     height: 2.85rem;
     padding: 0;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.55rem;
     color: var(--color-red);
     background: var(--color-surface-raised);
@@ -1661,7 +1663,7 @@
 
   &__panel {
     padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.15rem, 2.5vw, 1.75rem) clamp(1.15rem, 2.5vw, 1.5rem);
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.9rem;
     background: var(--color-surface-raised);
     box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
@@ -1741,7 +1743,7 @@
     align-items: center;
     gap: 1rem 1.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--color-line);
+    border-top: toRem(1px) solid var(--color-line);
     color: var(--color-muted);
     font-size: 0.75rem;
 
@@ -1765,7 +1767,7 @@
     place-items: center;
     width: 2.35rem;
     height: 2.35rem;
-    border: 1.5px solid var(--color-ink);
+    border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.55rem;
     color: var(--color-text);
     background: var(--color-surface-raised);
@@ -1793,7 +1795,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-red);
+      outline: toRem(2px) solid var(--color-red);
       outline-offset: 0.2rem;
     }
   }
@@ -1865,7 +1867,7 @@
       max-height: calc(100vh - 6rem);
       padding: 1.25rem 1.15rem 1.5rem;
       overflow: auto;
-      border: 1.5px solid var(--color-ink);
+      border: toRem(1.5px) solid var(--color-ink);
       border-radius: 0.9rem;
       background: var(--color-surface-raised);
       box-shadow: 0.2rem 0.2rem 0 0 var(--color-ink);
@@ -1887,7 +1889,7 @@
 
       a {
         padding: 1rem 0;
-        border-bottom: 1px solid var(--color-line);
+        border-bottom: toRem(1px) solid var(--color-line);
         font-size: 1.5rem;
 
         &::after {

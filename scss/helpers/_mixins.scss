@@ -4,13 +4,13 @@
 @mixin wysiwyg-table-element {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid var(--black);
+  border: toRem(1px) solid var(--black);
   font-size: 0.75rem;
 
   th,
   td {
     min-width: 3rem;
-    border: 1px solid var(--black);
+    border: toRem(1px) solid var(--black);
     text-align: center;
     vertical-align: middle;
   }
@@ -191,7 +191,7 @@
   }
 }
 
-@mixin focus-ring($width: 2px, $offset: 2px, $color: var(--green-primary)) {
+@mixin focus-ring($width: toRem(2px), $offset: toRem(2px), $color: var(--green-primary)) {
   outline: $width solid $color;
   outline-offset: $offset;
 }
@@ -259,7 +259,7 @@
   transform: translateY(-50%);
 }
 
-@mixin blankElement($width: 30px, $height: 30px) {
+@mixin blankElement($width: toRem(30px), $height: toRem(30px)) {
   &:after {
     content: '';
     @include centerXY();

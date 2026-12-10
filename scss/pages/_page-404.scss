@@ -1,5 +1,7 @@
+@use '../helpers' as *;
+
 .page-404 {
-  padding-top: calc(15vh + 50px);
+  padding-top: calc(15vh + toRem(50px));
   padding-bottom: 20vh;
   display: flex;
   flex-direction: column;
@@ -8,7 +10,7 @@
   gap: 5vw;
 
   @include breakpoint($brp-992) {
-    padding-top: calc(20vh + 50px);
+    padding-top: calc(20vh + toRem(50px));
     padding-bottom: 20vh;
   }
 

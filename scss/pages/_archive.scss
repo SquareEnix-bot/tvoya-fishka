@@ -1,14 +1,16 @@
+@use '../helpers' as *;
+
 .archive-hero {
-  padding-top: calc(15vh + 50px);
-  padding-bottom: 40px;
+  padding-top: calc(15vh + toRem(50px));
+  padding-bottom: toRem(40px);
 
   @include breakpoint($brp-992) {
-    padding-top: calc(20vh + 50px);
-    padding-bottom: 80px;
+    padding-top: calc(20vh + toRem(50px));
+    padding-bottom: toRem(80px);
   }
 
   @include breakpoint($brp-1440) {
-    padding-top: calc(30vh + 50px);
+    padding-top: calc(30vh + toRem(50px));
   }
 
   &__title {
@@ -28,35 +30,35 @@
 }
 
 .chosen-works {
-  padding-top: 40px;
-  padding-bottom: 40px;
+  padding-top: toRem(40px);
+  padding-bottom: toRem(40px);
 
   @include breakpoint($brp-992) {
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-top: toRem(80px);
+    padding-bottom: toRem(80px);
   }
 }
 
 .work-preview {
   &:not(:last-child) {
     position: relative;
-    margin-bottom: 51px;
+    margin-bottom: toRem(51px);
 
     @include breakpoint($brp-992) {
-      margin-bottom: 101px;
+      margin-bottom: toRem(101px);
     }
 
     &::after {
       position: absolute;
       content: '';
       left: 0;
-      bottom: -26px;
+      bottom: toRem(-26px);
       width: calc(100% + 7vw);
-      height: 1px;
+      height: toRem(1px);
       background-color: var(--color-20);
 
       @include breakpoint($brp-992) {
-        bottom: -51px;
+        bottom: toRem(-51px);
       }
 
       @include breakpoint($brp-1280) {
@@ -69,7 +71,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: toRem(15px);
 
     @include breakpoint($brp-640) {
       flex-direction: row;
@@ -80,7 +82,7 @@
 
     @include breakpoint($brp-992) {
       justify-content: flex-start;
-      gap: 30px;
+      gap: toRem(30px);
     }
   }
 
@@ -98,7 +100,7 @@
     width: 100%;
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
+    gap: toRem(3px);
 
     @include breakpoint($brp-992) {
       margin-left: auto;
@@ -106,20 +108,20 @@
     }
 
     &-item {
-      padding: 0 3px;
+      padding: 0 toRem(3px);
       width: fit-content;
       height: fit-content;
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
-      border: 1px solid var(--color);
-      border-radius: 2px;
+      border: toRem(1px) solid var(--color);
+      border-radius: toRem(2px);
     }
   }
 
   &__media {
     width: 100%;
     height: 100%;
-    border-radius: 4px;
+    border-radius: toRem(4px);
     overflow: hidden;
 
     &>* {
@@ -158,12 +160,12 @@
   }
 
   .swiper {
-    margin-top: 20px;
+    margin-top: toRem(20px);
     width: calc(100% + 7vw);
-    height: 315px;
+    height: toRem(315px);
 
     @include breakpoint($brp-992) {
-      margin-top: 40px;
+      margin-top: toRem(40px);
     }
 
     @include breakpoint($brp-1280) {
@@ -172,19 +174,19 @@
     }
 
     @include breakpoint($brp-1920) {
-      height: 415px;
+      height: toRem(415px);
     }
   }
 }
 
 .more-artworks {
-  padding-top: 40px;
+  padding-top: toRem(40px);
 
   &__title {
-    margin-bottom: 30px;
+    margin-bottom: toRem(30px);
 
     @include breakpoint($brp-992) {
-      margin-bottom: 60px;
+      margin-bottom: toRem(60px);
     }
   }
 
@@ -192,21 +194,21 @@
     display: none;
 
     @include breakpoint($brp-992) {
-      margin-bottom: 10px;
+      margin-bottom: toRem(10px);
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       grid-template-rows: 1fr;
-      gap: 0 40px;
+      gap: 0 toRem(40px);
       grid-template-areas:
         "heading1 heading1 heading1 heading2 heading2 heading2 heading2 heading3 heading3 heading3 heading3 heading3";
     }
 
     @include breakpoint($brp-1440) {
-      gap: 0 80px;
+      gap: 0 toRem(80px);
     }
 
     p {
-      font-size: 12px;
+      font-size: toRem(12px);
       font-style: italic;
       font-weight: 500;
       text-transform: uppercase;
@@ -229,16 +231,16 @@
   &__item {
     &:not(:last-child) {
       .more-artworks__item-link {
-        border-bottom: 1px solid var(--color-50);
+        border-bottom: toRem(1px) solid var(--color-50);
       }
     }
 
     &-link {
-      padding: 20px 0;
+      padding: toRem(20px) 0;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: toRem(10px);
 
       @include breakpoint($brp-640) {
         flex-direction: row;
@@ -251,7 +253,7 @@
         display: grid;
         grid-template-columns: repeat(12, 1fr);
         grid-template-rows: 1fr;
-        gap: 0 40px;
+        gap: 0 toRem(40px);
         grid-template-areas:
           "area1 area1 area1 area2 area2 area2 area2 area3 area3 area3 area3 area3";
       }
@@ -267,7 +269,7 @@
       }
 
       @include breakpoint($brp-1440) {
-        gap: 0 80px;
+        gap: 0 toRem(80px);
       }
 
       &:hover .more-artworks__item-title span::after,
@@ -291,7 +293,7 @@
     &-title {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: toRem(10px);
       text-transform: uppercase;
 
       span {
@@ -302,17 +304,17 @@
     &-terms {
       display: flex;
       flex-wrap: wrap;
-      gap: 3px;
+      gap: toRem(3px);
     }
 
     &-term {
-      padding: 0 3px;
+      padding: 0 toRem(3px);
       width: fit-content;
       height: fit-content;
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
-      border: 1px solid var(--color);
-      border-radius: 2px;
+      border: toRem(1px) solid var(--color);
+      border-radius: toRem(2px);
     }
   }
 
@@ -322,13 +324,13 @@
 }
 
 .more-projects {
-  padding-top: 40px;
+  padding-top: toRem(40px);
 
   &__title {
-    margin-bottom: 30px;
+    margin-bottom: toRem(30px);
 
     @include breakpoint($brp-992) {
-      margin-bottom: 60px;
+      margin-bottom: toRem(60px);
     }
   }
 
@@ -336,21 +338,21 @@
     display: none;
 
     @include breakpoint($brp-992) {
-      margin-bottom: 10px;
+      margin-bottom: toRem(10px);
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       grid-template-rows: 1fr;
-      gap: 0 40px;
+      gap: 0 toRem(40px);
       grid-template-areas:
         "heading1 heading1 heading1 heading2 heading2 heading2 heading3 heading3 heading3 heading3 heading3 heading4";
     }
 
     @include breakpoint($brp-1440) {
-      gap: 0 80px;
+      gap: 0 toRem(80px);
     }
 
     p {
-      font-size: 12px;
+      font-size: toRem(12px);
       font-style: italic;
       font-weight: 500;
       text-transform: uppercase;
@@ -383,16 +385,16 @@
   &__item {
     &:not(:last-child) {
       .more-projects__item-link {
-        border-bottom: 1px solid var(--color-50);
+        border-bottom: toRem(1px) solid var(--color-50);
       }
     }
 
     &-link {
-      padding: 20px 0;
+      padding: toRem(20px) 0;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: toRem(10px);
 
       @include breakpoint($brp-640) {
         flex-direction: row;
@@ -405,7 +407,7 @@
         display: grid;
         grid-template-columns: repeat(12, 1fr);
         grid-template-rows: 1fr;
-        gap: 0 40px;
+        gap: 0 toRem(40px);
         grid-template-areas:
           "area1 area1 area1 area2 area2 area2 area3 area3 area3 area3 area3 area4";
       }
@@ -421,7 +423,7 @@
       }
 
       @include breakpoint($brp-1440) {
-        gap: 0 80px;
+        gap: 0 toRem(80px);
       }
 
       &:hover .more-projects__item-title span::after,
@@ -446,7 +448,7 @@
       width: 100%;
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: toRem(10px);
       text-transform: uppercase;
 
       @include breakpoint($brp-992) {
@@ -461,26 +463,26 @@
     &-terms {
       display: flex;
       flex-wrap: wrap;
-      gap: 3px;
+      gap: toRem(3px);
     }
 
     &-term {
-      padding: 0 3px;
+      padding: 0 toRem(3px);
       width: fit-content;
       height: fit-content;
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
-      border: 1px solid var(--color);
-      border-radius: 2px;
+      border: toRem(1px) solid var(--color);
+      border-radius: toRem(2px);
     }
 
     &-location {
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
     }
 
     &-year {
-      font-size: 12px;
+      font-size: toRem(12px);
 
       @include breakpoint($brp-1280) {
         text-align: right;

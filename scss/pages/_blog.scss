@@ -1,22 +1,24 @@
+@use '../helpers' as *;
+
 .blog-hero {
-  padding-top: calc(15vh + 50px);
-  padding-bottom: 50px;
+  padding-top: calc(15vh + toRem(50px));
+  padding-bottom: toRem(50px);
 
   @include breakpoint($brp-992) {
-    padding-top: calc(20vh + 50px);
+    padding-top: calc(20vh + toRem(50px));
   }
 
   @include breakpoint($brp-1440) {
-    padding-top: calc(30vh + 50px);
+    padding-top: calc(30vh + toRem(50px));
   }
 
   &__title {
-    margin-bottom: 30px;
+    margin-bottom: toRem(30px);
     font-weight: 700;
     text-transform: uppercase;
 
     @include breakpoint($brp-992) {
-      margin-bottom: 60px;
+      margin-bottom: toRem(60px);
     }
   }
 
@@ -30,25 +32,25 @@
     }
 
     &-image {
-      height: 250px;
+      height: toRem(250px);
 
       @include breakpoint($brp-640) {
-        height: 350px;
+        height: toRem(350px);
       }
 
       @include breakpoint($brp-992) {
         width: 50%;
-        height: 450px;
-        max-height: 550px;
+        height: toRem(450px);
+        max-height: toRem(550px);
         flex-shrink: 0;
       }
 
       @include breakpoint($brp-1440) {
-        height: 550px;
+        height: toRem(550px);
       }
 
       img {
-        border-radius: 4px;
+        border-radius: toRem(4px);
       }
     }
 
@@ -59,14 +61,14 @@
     }
 
     &-meta {
-      margin-bottom: 15px;
+      margin-bottom: toRem(15px);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 25px;
+      gap: toRem(10px) toRem(25px);
     }
 
     &-type {
-      font-size: 12px;
+      font-size: toRem(12px);
       font-style: italic;
       font-weight: 500;
       text-transform: uppercase;
@@ -74,7 +76,7 @@
     }
 
     &-date {
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
     }
 
@@ -90,7 +92,7 @@
     }
 
     &-excerpt {
-      margin-top: 10px;
+      margin-top: toRem(10px);
     }
 
     &-link {
@@ -104,48 +106,48 @@
 
 .blog-body {
   &:first-child {
-    padding-top: calc(15vh + 50px);
+    padding-top: calc(15vh + toRem(50px));
 
     @include breakpoint($brp-992) {
-      padding-top: calc(20vh + 50px);
+      padding-top: calc(20vh + toRem(50px));
     }
 
     @include breakpoint($brp-1440) {
-      padding-top: calc(30vh + 50px);
+      padding-top: calc(30vh + toRem(50px));
     }
   }
 
   &__title {
-    margin-bottom: 30px;
+    margin-bottom: toRem(30px);
     font-weight: 700;
     text-transform: uppercase;
 
     @include breakpoint($brp-992) {
-      margin-bottom: 60px;
+      margin-bottom: toRem(60px);
     }
   }
 
   &__list {
-    border-top: 1px solid var(--color-20);
+    border-top: toRem(1px) solid var(--color-20);
   }
 
   &__item {
-    padding: 25px 0;
-    border-bottom: 1px solid var(--color-20);
+    padding: toRem(25px) 0;
+    border-bottom: toRem(1px) solid var(--color-20);
 
     @include breakpoint($brp-992) {
-      padding: 50px 0;
+      padding: toRem(50px) 0;
     }
 
     &-meta {
-      margin-bottom: 15px;
+      margin-bottom: toRem(15px);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 25px;
+      gap: toRem(10px) toRem(25px);
     }
 
     &-type {
-      font-size: 12px;
+      font-size: toRem(12px);
       font-style: italic;
       font-weight: 500;
       text-transform: uppercase;
@@ -153,12 +155,12 @@
     }
 
     &-date {
-      font-size: 12px;
+      font-size: toRem(12px);
       text-transform: uppercase;
     }
 
     &-title a {
-      font-size: 16px;
+      font-size: toRem(16px);
       text-transform: uppercase;
       text-decoration: underline;
       text-decoration-color: transparent;
@@ -170,20 +172,20 @@
     }
 
     &-content {
-      margin-top: 10px;
+      margin-top: toRem(10px);
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: toRem(15px);
 
       @include breakpoint($brp-992) {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 50px;
+        gap: toRem(50px);
       }
 
       @include breakpoint($brp-1440) {
-        gap: 125px;
+        gap: toRem(125px);
       }
     }
 

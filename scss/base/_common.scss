@@ -7,7 +7,7 @@
 }
 
 html {
-  font-size: 16px; // rem base until 1920
+  font-size: toRem(16px); // rem base until 1920
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 
@@ -54,10 +54,10 @@ button {
 
 .visually-hidden {
   position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
+  width: toRem(1px) !important;
+  height: toRem(1px) !important;
   padding: 0 !important;
-  margin: -1px !important;
+  margin: toRem(-1px) !important;
   overflow: hidden !important;
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;

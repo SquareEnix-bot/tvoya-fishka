@@ -1,3 +1,5 @@
+@use '../helpers' as *;
+
 .singular {}
 
 .singular-content {
@@ -28,10 +30,10 @@
     }
 
     &+h2 {
-      margin-top: 50px;
+      margin-top: toRem(50px);
 
       @include breakpoint($brp-992) {
-        margin-top: 70px;
+        margin-top: toRem(70px);
       }
     }
 

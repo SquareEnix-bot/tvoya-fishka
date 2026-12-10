@@ -160,7 +160,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 2rem 5rem;
-    border-top: 1px solid var(--green-primary);
+    border-top: toRem(1px) solid var(--green-primary);
 
     @include breakpoint($brp-992) {
       flex-wrap: nowrap;
@@ -248,7 +248,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 2rem 5rem;
-    border-top: 1px solid var(--green-primary);
+    border-top: toRem(1px) solid var(--green-primary);
   }
 
   &__registration {
