@@ -96,4 +96,105 @@ final class Fishka_Events_Query
 
         return $query->have_posts();
     }
+
+    /**
+     * Earliest published event start, or null when none.
+     */
+    public static function earliest_start_at(): ?DateTimeImmutable
+    {
+        return self::boundary_start_at('ASC');
+    }
+
+    /**
+     * Latest published event start, or null when none.
+     */
+    public static function latest_start_at(): ?DateTimeImmutable
+    {
+        return self::boundary_start_at('DESC');
+    }
+
+    /**
+     * Whether any published event starts before the given instant.
+     */
+    public static function has_events_before(DateTimeInterface $before): bool
+    {
+        $before = Fishka_Events_Presenter::as_immutable($before)->setTimezone(wp_timezone());
+
+        $query = new WP_Query([
+            'post_type' => Fishka_Events_Cpt::POST_TYPE,
+            'post_status' => 'publish',
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+            'orderby' => 'meta_value',
+            'order' => 'DESC',
+            'meta_key' => 'fishka_start_at',
+            'meta_type' => 'DATETIME',
+            'meta_query' => [
+                [
+                    'key' => 'fishka_start_at',
+                    'value' => $before->format('Y-m-d H:i:s'),
+                    'compare' => '<',
+                    'type' => 'DATETIME',
+                ],
+            ],
+            'no_found_rows' => true,
+        ]);
+
+        return $query->have_posts();
+    }
+
+    /**
+     * Whether any published event starts after the given instant.
+     */
+    public static function has_events_after(DateTimeInterface $after): bool
+    {
+        $after = Fishka_Events_Presenter::as_immutable($after)->setTimezone(wp_timezone());
+
+        $query = new WP_Query([
+            'post_type' => Fishka_Events_Cpt::POST_TYPE,
+            'post_status' => 'publish',
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+            'orderby' => 'meta_value',
+            'order' => 'ASC',
+            'meta_key' => 'fishka_start_at',
+            'meta_type' => 'DATETIME',
+            'meta_query' => [
+                [
+                    'key' => 'fishka_start_at',
+                    'value' => $after->format('Y-m-d H:i:s'),
+                    'compare' => '>',
+                    'type' => 'DATETIME',
+                ],
+            ],
+            'no_found_rows' => true,
+        ]);
+
+        return $query->have_posts();
+    }
+
+    private static function boundary_start_at(string $order): ?DateTimeImmutable
+    {
+        $order = strtoupper($order) === 'DESC' ? 'DESC' : 'ASC';
+
+        $query = new WP_Query([
+            'post_type' => Fishka_Events_Cpt::POST_TYPE,
+            'post_status' => 'publish',
+            'posts_per_page' => 1,
+            'orderby' => 'meta_value',
+            'order' => $order,
+            'meta_key' => 'fishka_start_at',
+            'meta_type' => 'DATETIME',
+            'no_found_rows' => true,
+        ]);
+
+        $post = $query->posts[0] ?? null;
+        if (!$post instanceof WP_Post) {
+            return null;
+        }
+
+        return Fishka_Events_Presenter::parse_local(
+            (string) get_post_meta($post->ID, 'fishka_start_at', true)
+        );
+    }
 }

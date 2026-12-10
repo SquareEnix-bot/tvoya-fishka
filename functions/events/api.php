@@ -139,3 +139,35 @@ function fishka_events_has_published(): bool
 {
     return Fishka_Events_Query::has_any_published();
 }
+
+/**
+ * Prev is allowed through one empty week before the first published event week.
+ */
+function fishka_events_can_navigate_prev(DateTimeInterface $week_start): bool
+{
+    $monday = Fishka_Events_Query::resolve_week_start($week_start);
+    $earliest = Fishka_Events_Query::earliest_start_at();
+    if (!$earliest) {
+        return false;
+    }
+
+    $min_monday = Fishka_Events_Query::resolve_week_start($earliest)->modify('-7 days');
+
+    return $monday > $min_monday;
+}
+
+/**
+ * Next is allowed through one empty week after the last published event week.
+ */
+function fishka_events_can_navigate_next(DateTimeInterface $week_start): bool
+{
+    $monday = Fishka_Events_Query::resolve_week_start($week_start);
+    $latest = Fishka_Events_Query::latest_start_at();
+    if (!$latest) {
+        return false;
+    }
+
+    $max_monday = Fishka_Events_Query::resolve_week_start($latest)->modify('+7 days');
+
+    return $monday < $max_monday;
+}

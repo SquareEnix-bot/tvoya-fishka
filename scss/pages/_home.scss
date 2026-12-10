@@ -500,23 +500,116 @@
   }
 
   &__panel {
+    position: relative;
     transition: opacity var(--ease-fast);
+  }
+
+  &__loader {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  &__dice {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: toRem(1.5px) solid var(--color-ink);
+    border-radius: 0.65rem;
+    color: var(--color-red);
+    background: var(--color-surface-raised);
+    box-shadow: 0.14rem 0.14rem 0 0 var(--color-ink);
+    animation: home-schedule-dice-roll 0.85s linear infinite;
+  }
+
+  &__dice-svg {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  &__empty {
+    break-inside: avoid;
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.35rem 1.6rem;
+    border: toRem(1.5px) solid var(--color-ink);
+    border-radius: 0.9rem;
+    background: var(--color-surface-raised);
+    box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
+  }
+
+  &__empty-dice {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: toRem(1.5px) solid var(--color-ink);
+    border-radius: 0.6rem;
+    color: var(--color-red);
+    background: var(--color-surface-muted);
+    box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
+    transform: rotate(-12deg);
+
+    .home-schedule__dice-svg {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+  }
+
+  &__empty-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  &__empty-text {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
 
   &.is-loading {
     .home-schedule__week,
-    .home-schedule__panel {
-      opacity: 0.35;
+    .schedule-grid,
+    .home-schedule__empty {
+      opacity: 0.28;
       pointer-events: none;
     }
+  }
+}
+
+@keyframes home-schedule-dice-roll {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-schedule {
     &__week,
-    &__panel {
+    &__panel,
+    .schedule-grid {
       transition: none;
+    }
+
+    &__dice {
+      animation: none;
     }
   }
 }
