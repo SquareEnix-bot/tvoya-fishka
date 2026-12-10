@@ -15,9 +15,32 @@
 		return;
 	}
 
+	function pad(n) {
+		return n < 10 ? '0' + n : String(n);
+	}
+
+	function startOfLocalDay(d) {
+		return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
+	}
+
+	function parseYmd(value) {
+		var m = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+		if (!m) {
+			return startOfLocalDay(new Date());
+		}
+		return new Date(+m[1], +m[2] - 1, +m[3], 0, 0, 0, 0);
+	}
+
+	function startOfMonth(d) {
+		return new Date(d.getFullYear(), d.getMonth(), 1, 0, 0, 0, 0);
+	}
+
+	var todayDate = parseYmd(cfg.today);
+	var fetchSeq = 0;
+
 	var state = {
 		screen: 'month', // month | day
-		anchor: startOfLocalDay(new Date()),
+		anchor: startOfMonth(todayDate),
 		day: null,
 		events: [],
 		tags: Array.isArray(cfg.tags) ? cfg.tags.slice() : [],
@@ -30,14 +53,6 @@
 
 	function t(key) {
 		return (cfg.i18n && cfg.i18n[key]) || key;
-	}
-
-	function pad(n) {
-		return n < 10 ? '0' + n : String(n);
-	}
-
-	function startOfLocalDay(d) {
-		return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
 	}
 
 	function addDays(d, n) {
@@ -136,20 +151,60 @@
 
 	function loadEvents() {
 		var range = rangeForScreen();
+		var seq = ++fetchSeq;
 		state.loading = true;
 		state.error = '';
 		render();
 		return api('/events?start=' + encodeURIComponent(range.start) + '&end=' + encodeURIComponent(range.end))
 			.then(function (data) {
+				if (seq !== fetchSeq) {
+					return;
+				}
 				state.events = (data && data.events) || [];
 				state.loading = false;
 				render();
 			})
 			.catch(function (err) {
+				if (seq !== fetchSeq) {
+					return;
+				}
 				state.loading = false;
 				state.error = err.message || t('error');
 				render();
 			});
+	}
+
+	function goTodayMonth() {
+		state.screen = 'month';
+		state.day = null;
+		state.form = null;
+		state.notice = '';
+		state.anchor = startOfMonth(parseYmd(cfg.today) || todayDate);
+		loadEvents();
+	}
+
+	function shiftMonth(delta) {
+		state.screen = 'month';
+		state.day = null;
+		state.form = null;
+		state.notice = '';
+		state.anchor = new Date(
+			state.anchor.getFullYear(),
+			state.anchor.getMonth() + delta,
+			1,
+			0,
+			0,
+			0,
+			0
+		);
+		loadEvents();
+	}
+
+	function shiftDay(delta) {
+		if (!state.day) {
+			return;
+		}
+		openDay(addDays(state.day, delta));
 	}
 
 	function loadTemplates() {
@@ -221,7 +276,7 @@
 	function openDay(day) {
 		state.screen = 'day';
 		state.day = startOfLocalDay(day);
-		state.anchor = new Date(day.getFullYear(), day.getMonth(), 1);
+		state.anchor = startOfMonth(day);
 		state.form = null;
 		state.notice = '';
 		loadEvents();
@@ -232,6 +287,11 @@
 		state.day = null;
 		state.form = null;
 		state.notice = '';
+		if (!(state.anchor instanceof Date) || isNaN(state.anchor.getTime())) {
+			state.anchor = startOfMonth(todayDate);
+		} else {
+			state.anchor = startOfMonth(state.anchor);
+		}
 		loadEvents();
 	}
 
@@ -576,37 +636,31 @@
 
 	function renderMonthToolbar() {
 		return el('div', { className: 'fishka-calendar__toolbar' }, [
-			el('div', { className: 'fishka-calendar__label', text: monthLabel(state.anchor) }),
+			el('div', {
+				className: 'fishka-calendar__label',
+				text: monthLabel(state.anchor),
+				'data-cal-month': ymd(state.anchor).slice(0, 7),
+			}),
 			el('div', { className: 'fishka-calendar__nav' }, [
 				el('button', {
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: '←',
 					'aria-label': t('prev'),
-					onClick: function () {
-						state.anchor = new Date(state.anchor.getFullYear(), state.anchor.getMonth() - 1, 1);
-						loadEvents();
-					},
+					'data-cal-action': 'month-prev',
 				}),
 				el('button', {
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: t('today'),
-					onClick: function () {
-						var now = startOfLocalDay(new Date());
-						state.anchor = new Date(now.getFullYear(), now.getMonth(), 1);
-						loadEvents();
-					},
+					'data-cal-action': 'month-today',
 				}),
 				el('button', {
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: '→',
 					'aria-label': t('next'),
-					onClick: function () {
-						state.anchor = new Date(state.anchor.getFullYear(), state.anchor.getMonth() + 1, 1);
-						loadEvents();
-					},
+					'data-cal-action': 'month-next',
 				}),
 			]),
 		]);
@@ -620,25 +674,21 @@
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: t('backToMonth'),
-					onClick: backToMonth,
+					'data-cal-action': 'back-month',
 				}),
 				el('button', {
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: '←',
 					'aria-label': t('prev'),
-					onClick: function () {
-						openDay(addDays(state.day, -1));
-					},
+					'data-cal-action': 'day-prev',
 				}),
 				el('button', {
 					type: 'button',
 					className: 'fishka-calendar__btn',
 					text: '→',
 					'aria-label': t('next'),
-					onClick: function () {
-						openDay(addDays(state.day, 1));
-					},
+					'data-cal-action': 'day-next',
 				}),
 			]),
 		]);
@@ -898,19 +948,20 @@
 		);
 
 		form.appendChild(
-			el('div', { className: 'fishka-calendar__tag-create' }, [
-				el('label', {}, [
+			el('div', { className: 'fishka-calendar__row fishka-calendar__tag-create' }, [
+				el('label', { className: 'fishka-calendar__tag-create-field' }, [
 					el('span', { text: t('newTag') }),
 					el('input', {
 						type: 'text',
 						name: 'new_tag_name',
 						value: m.new_tag_name || '',
 						placeholder: t('newTag'),
+						autocomplete: 'off',
 					}),
 				]),
 				el('button', {
 					type: 'button',
-					className: 'fishka-calendar__btn',
+					className: 'fishka-calendar__btn fishka-calendar__tag-create-btn',
 					text: t('createTag'),
 					onClick: function (e) {
 						e.preventDefault();
@@ -1079,6 +1130,29 @@
 		);
 		root.appendChild(state.screen === 'day' ? renderDayWorkspace() : renderMonth());
 	}
+
+	root.addEventListener('click', function (e) {
+		var btn = e.target.closest('[data-cal-action]');
+		if (!btn || !root.contains(btn)) {
+			return;
+		}
+		e.preventDefault();
+		e.stopPropagation();
+		var action = btn.getAttribute('data-cal-action');
+		if (action === 'month-prev') {
+			shiftMonth(-1);
+		} else if (action === 'month-next') {
+			shiftMonth(1);
+		} else if (action === 'month-today') {
+			goTodayMonth();
+		} else if (action === 'back-month') {
+			backToMonth();
+		} else if (action === 'day-prev') {
+			shiftDay(-1);
+		} else if (action === 'day-next') {
+			shiftDay(1);
+		}
+	});
 
 	render();
 	loadEvents();

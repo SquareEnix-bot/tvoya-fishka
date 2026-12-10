@@ -519,10 +519,13 @@ final class Fishka_Events_Club_Admin
         $js = self::asset_url('app.js');
         $js_ver = self::asset_ver('app.js');
 
+        $now = new DateTimeImmutable('now', wp_timezone());
+
         $config = [
             'restUrl' => esc_url_raw(rest_url('fishka/v1/calendar')),
             'nonce' => wp_create_nonce('wp_rest'),
             'timezone' => wp_timezone_string() ?: 'Europe/Kyiv',
+            'today' => $now->format('Y-m-d'),
             'tags' => self::tag_list(),
             'templates' => Fishka_Events_Templates::all(),
             'userName' => $user->display_name ?: $user->user_login,
