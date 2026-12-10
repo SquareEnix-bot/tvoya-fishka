@@ -1,7 +1,7 @@
 (function () {
 	'use strict';
 
-	var cfg = window.fishkaCalendar;
+	var cfg = window.fishkaClubAdmin;
 	if (!cfg || !cfg.restUrl) {
 		return;
 	}
@@ -10,7 +10,7 @@
 	var HOUR_END = 24;
 	var HOUR_COUNT = HOUR_END - HOUR_START;
 
-	var root = document.getElementById('fishka-calendar-app');
+	var root = document.getElementById('fishka-club-admin-app');
 	if (!root) {
 		return;
 	}
@@ -19,8 +19,10 @@
 		view: 'week',
 		anchor: startOfLocalDay(new Date()),
 		events: [],
+		templates: Array.isArray(cfg.templates) ? cfg.templates.slice() : [],
 		loading: false,
 		error: '',
+		notice: '',
 		modal: null,
 	};
 
@@ -149,12 +151,24 @@
 			});
 	}
 
-	function openCreate(date, hour) {
+	function loadTemplates() {
+		return api('/templates')
+			.then(function (data) {
+				state.templates = (data && data.templates) || [];
+				render();
+			})
+			.catch(function () {
+				/* keep existing templates list */
+			});
+	}
+
+	function blankModal(date, hour) {
 		var start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour, 0, 0, 0);
 		var end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
-		state.modal = {
+		return {
 			mode: 'create',
 			id: null,
+			template_id: '',
 			title: '',
 			tag_id: cfg.tags && cfg.tags[0] ? cfg.tags[0].id : 0,
 			start_at: toLocalInput(ymd(start) + ' ' + formatTime(start) + ':00'),
@@ -168,14 +182,58 @@
 			link_url: '',
 			link_label: '',
 			status_note: '',
+			template_name: '',
 		};
+	}
+
+	function applyTemplateFields(modal, fields, keepTimes) {
+		if (!fields) {
+			return modal;
+		}
+		var next = Object.assign({}, modal);
+		if (fields.title) {
+			next.title = fields.title;
+		}
+		if (fields.tag_ids && fields.tag_ids.length) {
+			next.tag_id = fields.tag_ids[0];
+		} else if (typeof fields.tag_id !== 'undefined') {
+			next.tag_id = fields.tag_id;
+		}
+		if (fields.status) {
+			next.status = fields.status;
+		}
+		next.capacity = fields.capacity || 0;
+		next.seats_taken = fields.seats_taken || 0;
+		next.signup_required = !!fields.signup_required;
+		next.badge_newcomer = !!fields.badge_newcomer;
+		next.badge_no_signup = !!fields.badge_no_signup;
+		next.link_url = fields.link_url || '';
+		next.link_label = fields.link_label || '';
+		next.status_note = fields.status_note || '';
+
+		if (!keepTimes && next.start_at) {
+			var start = parseMysql(fromLocalInput(next.start_at));
+			if (start) {
+				var mins = fields.duration_minutes || 120;
+				var end = new Date(start.getTime() + mins * 60 * 1000);
+				next.end_at = toLocalInput(ymd(end) + ' ' + formatTime(end) + ':00');
+			}
+		}
+		return next;
+	}
+
+	function openCreate(date, hour) {
+		state.notice = '';
+		state.modal = blankModal(date, hour);
 		render();
 	}
 
 	function openEdit(ev) {
+		state.notice = '';
 		state.modal = {
 			mode: 'edit',
 			id: ev.id,
+			template_id: '',
 			title: ev.title || '',
 			tag_id: ev.tags && ev.tags[0] ? ev.tags[0].id : 0,
 			start_at: toLocalInput(ev.start_at),
@@ -189,6 +247,7 @@
 			link_url: ev.link_url || '',
 			link_label: ev.link_label || '',
 			status_note: ev.status_note || '',
+			template_name: '',
 		};
 		render();
 	}
@@ -196,6 +255,16 @@
 	function closeModal() {
 		state.modal = null;
 		render();
+	}
+
+	function durationMinutes(startLocal, endLocal) {
+		var start = parseMysql(fromLocalInput(startLocal));
+		var end = parseMysql(fromLocalInput(endLocal));
+		if (!start || !end) {
+			return 120;
+		}
+		var mins = Math.round((end.getTime() - start.getTime()) / 60000);
+		return mins >= 15 ? mins : 120;
 	}
 
 	function readForm(form) {
@@ -225,6 +294,7 @@
 		}
 		state.loading = true;
 		state.error = '';
+		state.notice = '';
 		render();
 
 		var req =
@@ -236,6 +306,84 @@
 			.then(function () {
 				state.modal = null;
 				return loadEvents();
+			})
+			.catch(function (err) {
+				state.loading = false;
+				state.error = err.message || t('error');
+				render();
+			});
+	}
+
+	function saveAsTemplate(form) {
+		if (!state.modal) {
+			return;
+		}
+		var name = (form.template_name.value || '').trim();
+		if (!name) {
+			name = window.prompt(t('templateName'), state.modal.title || '');
+			if (!name) {
+				return;
+			}
+		}
+		var body = readForm(form);
+		state.loading = true;
+		state.error = '';
+		state.notice = '';
+		render();
+
+		api('/templates', {
+			method: 'POST',
+			body: {
+				name: name,
+				fields: Object.assign({}, body, {
+					duration_minutes: durationMinutes(form.start_at.value, form.end_at.value),
+				}),
+			},
+		})
+			.then(function (saved) {
+				state.loading = false;
+				state.notice = t('templateSaved');
+				if (saved && saved.id) {
+					var exists = state.templates.some(function (tpl) {
+						return tpl.id === saved.id;
+					});
+					if (exists) {
+						state.templates = state.templates.map(function (tpl) {
+							return tpl.id === saved.id ? saved : tpl;
+						});
+					} else {
+						state.templates = state.templates.concat([saved]);
+					}
+					state.modal.template_id = saved.id;
+					state.modal.template_name = '';
+				}
+				render();
+			})
+			.catch(function (err) {
+				state.loading = false;
+				state.error = err.message || t('error');
+				render();
+			});
+	}
+
+	function deleteTemplate(id) {
+		if (!id) {
+			return;
+		}
+		if (!window.confirm(t('confirmDeleteTemplate'))) {
+			return;
+		}
+		state.loading = true;
+		api('/templates/' + encodeURIComponent(id), { method: 'DELETE' })
+			.then(function () {
+				state.templates = state.templates.filter(function (tpl) {
+					return tpl.id !== id;
+				});
+				if (state.modal && state.modal.template_id === id) {
+					state.modal.template_id = '';
+				}
+				state.loading = false;
+				render();
 			})
 			.catch(function (err) {
 				state.loading = false;
@@ -531,6 +679,16 @@
 			})
 		);
 
+		var templateOptions = [el('option', { value: '', text: t('noTemplate') })].concat(
+			state.templates.map(function (tpl) {
+				return el('option', {
+					value: String(tpl.id),
+					text: tpl.name,
+					selected: m.template_id === tpl.id,
+				});
+			})
+		);
+
 		var form = el('form', {
 			className: 'fishka-calendar__form',
 			onSubmit: function (e) {
@@ -538,6 +696,48 @@
 				saveModal(e.target);
 			},
 		});
+
+		if (m.mode === 'create') {
+			form.appendChild(
+				el('div', { className: 'fishka-calendar__template-bar' }, [
+					el('div', { className: 'fishka-calendar__row fishka-calendar__row--2' }, [
+						el('label', {}, [
+							el('span', { text: t('template') }),
+							el('select', {
+								name: 'template_pick',
+								onChange: function (e) {
+									var id = e.target.value;
+									state.modal.template_id = id;
+									if (!id) {
+										render();
+										return;
+									}
+									var tpl = state.templates.find(function (row) {
+										return row.id === id;
+									});
+									if (tpl) {
+										state.modal = applyTemplateFields(state.modal, tpl.fields, false);
+									}
+									render();
+								},
+							}, templateOptions),
+						]),
+						el('div', { className: 'fishka-calendar__actions', style: 'margin:0;justify-content:flex-start;' }, [
+							m.template_id
+								? el('button', {
+										type: 'button',
+										className: 'fishka-calendar__btn fishka-calendar__btn--danger',
+										text: t('deleteTemplate'),
+										onClick: function () {
+											deleteTemplate(m.template_id);
+										},
+								  })
+								: null,
+						]),
+					]),
+				])
+			);
+		}
 
 		form.appendChild(
 			el('div', { className: 'fishka-calendar__row' }, [
@@ -666,6 +866,36 @@
 			])
 		);
 
+		form.appendChild(
+			el('div', { className: 'fishka-calendar__template-bar' }, [
+				el('div', { className: 'fishka-calendar__row fishka-calendar__row--2' }, [
+					el('label', {}, [
+						el('span', { text: t('templateName') }),
+						el('input', {
+							type: 'text',
+							name: 'template_name',
+							value: m.template_name || '',
+							placeholder: t('saveAsTemplate'),
+						}),
+					]),
+					el('div', {
+						className: 'fishka-calendar__actions',
+						style: 'margin:0;align-items:end;',
+					}, [
+						el('button', {
+							type: 'button',
+							className: 'fishka-calendar__btn',
+							text: t('saveAsTemplate'),
+							onClick: function (e) {
+								e.preventDefault();
+								saveAsTemplate(form);
+							},
+						}),
+					]),
+				]),
+			])
+		);
+
 		var actions = el('div', { className: 'fishka-calendar__actions' });
 		if (m.mode === 'edit') {
 			actions.appendChild(
@@ -716,10 +946,14 @@
 	function render() {
 		root.innerHTML = '';
 		root.appendChild(renderToolbar());
+		var statusText = state.error || state.notice || (state.loading ? t('loading') : '');
 		root.appendChild(
 			el('div', {
-				className: 'fishka-calendar__status' + (state.error ? ' is-error' : ''),
-				text: state.error || (state.loading ? t('loading') : ''),
+				className:
+					'fishka-calendar__status' +
+					(state.error ? ' is-error' : '') +
+					(state.notice && !state.error ? ' is-ok' : ''),
+				text: statusText,
 			})
 		);
 		root.appendChild(state.view === 'month' ? renderMonth() : renderWeek());
@@ -731,4 +965,5 @@
 
 	render();
 	loadEvents();
+	loadTemplates();
 })();

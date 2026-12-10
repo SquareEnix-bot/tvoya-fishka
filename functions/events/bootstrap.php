@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('FISHKA_EVENTS_DIR', __DIR__);
-define('FISHKA_EVENTS_VERSION', '0.2.0');
+define('FISHKA_EVENTS_VERSION', '0.3.0');
 
 require_once FISHKA_EVENTS_DIR . '/class-roles.php';
 require_once FISHKA_EVENTS_DIR . '/class-cpt.php';
@@ -23,8 +23,9 @@ require_once FISHKA_EVENTS_DIR . '/class-standing-hours.php';
 require_once FISHKA_EVENTS_DIR . '/class-booking-hooks.php';
 require_once FISHKA_EVENTS_DIR . '/class-seed.php';
 require_once FISHKA_EVENTS_DIR . '/class-slugs.php';
-require_once FISHKA_EVENTS_DIR . '/calendar/class-admin-page.php';
 require_once FISHKA_EVENTS_DIR . '/calendar/class-rest.php';
+require_once FISHKA_EVENTS_DIR . '/club-admin/class-templates.php';
+require_once FISHKA_EVENTS_DIR . '/club-admin/class-app.php';
 require_once FISHKA_EVENTS_DIR . '/api.php';
 
 final class Fishka_Events
@@ -39,8 +40,8 @@ final class Fishka_Events
         Fishka_Events_Booking_Hooks::init();
         Fishka_Events_Seed::init();
         Fishka_Events_Slugs::init();
-        Fishka_Events_Calendar_Admin::init();
         Fishka_Events_Calendar_Rest::init();
+        Fishka_Events_Club_Admin::init();
     }
 }
 

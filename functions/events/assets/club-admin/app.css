@@ -1,6 +1,6 @@
-/* Fishka admin calendar — Paper / Ink tokens, rem units */
+/* Club Admin — independent shell + calendar (Paper / Ink) */
 
-.fishka-calendar-wrap {
+:root {
 	--fc-font-primary: "Golos Text", "Segoe UI", sans-serif;
 	--fc-font-display: "Unbounded", system-ui, sans-serif;
 	--fc-bg: #f7f5f2;
@@ -16,28 +16,220 @@
 	--fc-shadow: 0.18rem 0.18rem 0 0 var(--fc-ink);
 	--fc-hour-h: 3rem;
 	--fc-gutter: 3.25rem;
+}
 
-	max-width: 72rem;
-	margin-top: 0.5rem;
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body.fishka-club-admin {
+	margin: 0;
+	min-height: 100%;
 	font-family: var(--fc-font-primary);
 	color: var(--fc-text);
-}
-
-.fishka-calendar-wrap__title {
-	font-family: var(--fc-font-display);
-	font-weight: 600;
-	letter-spacing: -0.02em;
-}
-
-.fishka-calendar-wrap__hint {
-	color: var(--fc-muted);
-	margin: 0.25rem 0 1rem;
-}
-
-.fishka-calendar {
 	background:
-		radial-gradient(ellipse 70% 55% at 78% 12%, rgba(217, 41, 36, 0.06), transparent 70%),
+		radial-gradient(ellipse 70% 50% at 82% 0%, rgba(217, 41, 36, 0.08), transparent 65%),
+		radial-gradient(ellipse 50% 40% at 8% 100%, rgba(17, 17, 17, 0.04), transparent 60%),
 		var(--fc-bg);
+}
+
+.fishka-club-shell__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+	padding: 1rem 1.25rem;
+	border-bottom: 0.094rem solid var(--fc-ink);
+	background: rgba(255, 254, 251, 0.92);
+	backdrop-filter: blur(6px);
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+
+.fishka-club-shell__brand {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+
+.fishka-club-shell__mark {
+	font-family: var(--fc-font-display);
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.fishka-club-shell__product {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--fc-red);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.fishka-club-shell__meta {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.fishka-club-shell__user {
+	font-size: 0.875rem;
+	color: var(--fc-muted);
+}
+
+.fishka-club-shell__main {
+	max-width: 74rem;
+	margin: 0 auto;
+	padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.fishka-club-shell__hint {
+	margin: 0 0 0.85rem;
+	color: var(--fc-muted);
+	font-size: 0.9rem;
+}
+
+.fishka-club-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 0.094rem solid var(--fc-ink);
+	background: var(--fc-surface-raised);
+	color: var(--fc-text);
+	font-family: var(--fc-font-primary);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.2;
+	padding: 0.45rem 0.75rem;
+	border-radius: 0.35rem;
+	box-shadow: 0.12rem 0.12rem 0 0 var(--fc-ink);
+	cursor: pointer;
+	text-decoration: none;
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.fishka-club-btn:hover {
+	transform: translate(-0.05rem, -0.05rem);
+	box-shadow: 0.18rem 0.18rem 0 0 var(--fc-ink);
+}
+
+.fishka-club-btn:focus-visible {
+	outline: 0.125rem solid var(--fc-red);
+	outline-offset: 0.125rem;
+}
+
+.fishka-club-btn--primary {
+	background: var(--fc-red);
+	color: #fff;
+}
+
+.fishka-club-btn--ghost {
+	box-shadow: none;
+	background: transparent;
+}
+
+.fishka-club-btn--danger {
+	color: var(--fc-red);
+}
+
+/* Login */
+.fishka-club-admin--login {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 1.5rem;
+}
+
+.fishka-club-login__card {
+	width: min(24rem, 100%);
+	background: var(--fc-surface);
+	border: 0.094rem solid var(--fc-ink);
+	border-radius: var(--fc-radius);
+	box-shadow: var(--fc-shadow);
+	padding: 1.75rem 1.5rem;
+}
+
+.fishka-club-login__brand {
+	margin: 0;
+	font-family: var(--fc-font-display);
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+
+.fishka-club-login__title {
+	margin: 0.2rem 0 0;
+	font-size: 0.875rem;
+	font-weight: 700;
+	color: var(--fc-red);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.fishka-club-login__hint {
+	margin: 0.85rem 0 1rem;
+	color: var(--fc-muted);
+	font-size: 0.9rem;
+}
+
+.fishka-club-login__error {
+	margin: 0 0 0.85rem;
+	padding: 0.55rem 0.65rem;
+	border: 0.094rem solid var(--fc-red);
+	border-radius: 0.35rem;
+	background: rgba(217, 41, 36, 0.08);
+	color: var(--fc-red);
+	font-size: 0.875rem;
+}
+
+.fishka-club-login__form {
+	display: grid;
+	gap: 0.85rem;
+}
+
+.fishka-club-login__form label {
+	display: grid;
+	gap: 0.3rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.fishka-club-login__form input[type="text"],
+.fishka-club-login__form input[type="password"] {
+	width: 100%;
+	border: 0.094rem solid var(--fc-ink);
+	border-radius: 0.35rem;
+	padding: 0.55rem 0.65rem;
+	font-family: var(--fc-font-primary);
+	font-size: 0.9375rem;
+	background: var(--fc-surface-raised);
+}
+
+.fishka-club-login__remember {
+	display: flex !important;
+	align-items: center;
+	gap: 0.45rem;
+	font-weight: 500 !important;
+}
+
+.fishka-club-login__form .fishka-club-btn {
+	width: 100%;
+	padding: 0.65rem 0.75rem;
+	margin-top: 0.25rem;
+}
+
+/* Calendar app */
+.fishka-calendar {
+	background: var(--fc-surface);
 	border: 0.094rem solid var(--fc-ink);
 	border-radius: var(--fc-radius);
 	box-shadow: var(--fc-shadow);
@@ -92,15 +284,16 @@
 	outline-offset: 0.125rem;
 }
 
-.fishka-calendar__btn.is-active {
-	background: var(--fc-red);
-	color: #fff;
-	box-shadow: 0.12rem 0.12rem 0 0 var(--fc-ink);
-}
-
+.fishka-calendar__btn.is-active,
 .fishka-calendar__btn--primary {
 	background: var(--fc-red);
 	color: #fff;
+}
+
+.fishka-calendar__btn--danger {
+	margin-right: auto;
+	background: var(--fc-surface-raised);
+	color: var(--fc-red);
 }
 
 .fishka-calendar__status {
@@ -112,6 +305,10 @@
 
 .fishka-calendar__status.is-error {
 	color: var(--fc-red);
+}
+
+.fishka-calendar__status.is-ok {
+	color: #1a7a3a;
 }
 
 .fishka-calendar__week {
@@ -166,7 +363,6 @@
 	padding: 0.15rem 0.35rem 0 0;
 	font-size: 0.6875rem;
 	color: var(--fc-muted);
-	box-sizing: border-box;
 }
 
 .fishka-calendar__day-col {
@@ -298,22 +494,34 @@
 .fishka-calendar__modal-backdrop {
 	position: fixed;
 	inset: 0;
-	z-index: 100000;
+	z-index: 100;
 	background: rgba(17, 17, 17, 0.45);
 	display: flex;
 	align-items: flex-start;
 	justify-content: center;
-	padding: 4rem 1rem 2rem;
+	padding: 3rem 1rem 2rem;
 	overflow: auto;
 }
 
 .fishka-calendar__modal {
-	width: min(32rem, 100%);
+	width: min(34rem, 100%);
 	background: var(--fc-surface);
 	border: 0.094rem solid var(--fc-ink);
 	border-radius: var(--fc-radius);
 	box-shadow: 0.28rem 0.28rem 0 0 var(--fc-ink);
 	padding: 1.25rem;
+	animation: fishka-club-pop 180ms ease;
+}
+
+@keyframes fishka-club-pop {
+	from {
+		opacity: 0;
+		transform: translateY(0.4rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .fishka-calendar__modal h2 {
@@ -379,10 +587,17 @@
 	margin-top: 0.5rem;
 }
 
-.fishka-calendar__btn--danger {
-	margin-right: auto;
-	background: var(--fc-surface-raised);
-	color: var(--fc-red);
+.fishka-calendar__template-bar {
+	display: grid;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border: 0.094rem dashed var(--fc-line);
+	border-radius: 0.35rem;
+	background: var(--fc-surface-muted);
+}
+
+.fishka-calendar__template-bar .fishka-calendar__row--2 {
+	align-items: end;
 }
 
 @media (max-width: 56rem) {

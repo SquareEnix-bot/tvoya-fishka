@@ -64,6 +64,64 @@ final class Fishka_Events_Calendar_Rest
                 ],
             ],
         ]);
+
+        register_rest_route(self::NAMESPACE, '/calendar/templates', [
+            [
+                'methods' => WP_REST_Server::READABLE,
+                'callback' => [self::class, 'list_templates'],
+                'permission_callback' => [self::class, 'can_manage'],
+            ],
+            [
+                'methods' => WP_REST_Server::CREATABLE,
+                'callback' => [self::class, 'save_template'],
+                'permission_callback' => [self::class, 'can_manage'],
+            ],
+        ]);
+
+        register_rest_route(self::NAMESPACE, '/calendar/templates/(?P<id>[a-zA-Z0-9_-]+)', [
+            [
+                'methods' => WP_REST_Server::DELETABLE,
+                'callback' => [self::class, 'delete_template'],
+                'permission_callback' => [self::class, 'can_manage'],
+                'args' => [
+                    'id' => [
+                        'required' => true,
+                        'type' => 'string',
+                        'sanitize_callback' => 'sanitize_key',
+                    ],
+                ],
+            ],
+        ]);
+    }
+
+    public static function list_templates(): WP_REST_Response
+    {
+        return new WP_REST_Response(['templates' => Fishka_Events_Templates::all()], 200);
+    }
+
+    public static function save_template(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $params = $request->get_json_params();
+        if (!is_array($params)) {
+            $params = $request->get_params();
+        }
+
+        $saved = Fishka_Events_Templates::save(is_array($params) ? $params : []);
+        if (is_wp_error($saved)) {
+            return $saved;
+        }
+
+        return new WP_REST_Response($saved, 201);
+    }
+
+    public static function delete_template(WP_REST_Request $request): WP_REST_Response|WP_Error
+    {
+        $id = sanitize_key((string) $request['id']);
+        if ($id === '' || !Fishka_Events_Templates::delete($id)) {
+            return new WP_Error('fishka_template_missing', __('Template not found.', 'fishka'), ['status' => 404]);
+        }
+
+        return new WP_REST_Response(['deleted' => true, 'id' => $id], 200);
     }
 
     public static function can_manage(): bool
