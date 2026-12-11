@@ -254,6 +254,7 @@ final class Fishka_Events_Club_Admin
             'newEvent' => __('New event', 'fishka'),
             'editEvent' => __('Edit event', 'fishka'),
             'title' => __('Title', 'fishka'),
+            'description' => __('Description', 'fishka'),
             'tag' => __('Tag', 'fishka'),
             'start' => __('Start', 'fishka'),
             'end' => __('End', 'fishka'),
@@ -289,6 +290,14 @@ final class Fishka_Events_Club_Admin
             'schedule' => __('Schedule', 'fishka'),
             'brand' => __('Твоя фішка', 'fishka'),
             'clubAdmin' => __('Club Admin', 'fishka'),
+            'bold' => __('Bold', 'fishka'),
+            'italic' => __('Italic', 'fishka'),
+            'heading' => __('Heading', 'fishka'),
+            'bulletList' => __('Bullet list', 'fishka'),
+            'numberedList' => __('Numbered list', 'fishka'),
+            'link' => __('Link', 'fishka'),
+            'linkUrl' => __('Link URL', 'fishka'),
+            'clearFormat' => __('Clear formatting', 'fishka'),
         ];
     }
 

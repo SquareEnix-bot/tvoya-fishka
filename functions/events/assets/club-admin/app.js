@@ -192,6 +192,7 @@
 			return;
 		}
 		state.form.title = body.title || '';
+		state.form.content = typeof body.content === 'string' ? body.content : state.form.content || '';
 		state.form.tag_id = body.tag_ids && body.tag_ids.length ? body.tag_ids[0] : 0;
 		state.form.start_at = toLocalInput(body.start_at);
 		state.form.end_at = toLocalInput(body.end_at);
@@ -292,6 +293,7 @@
 			id: null,
 			template_id: '',
 			title: '',
+			content: '',
 			tag_id: state.tags && state.tags[0] ? state.tags[0].id : 0,
 			start_at: toLocalInput(ymd(start) + ' ' + formatTime(start) + ':00'),
 			end_at: toLocalInput(ymd(end) + ' ' + formatTime(end) + ':00'),
@@ -309,6 +311,9 @@
 		var next = Object.assign({}, form);
 		if (fields.title) {
 			next.title = fields.title;
+		}
+		if (typeof fields.content === 'string') {
+			next.content = fields.content;
 		}
 		if (fields.tag_ids && fields.tag_ids.length) {
 			next.tag_id = fields.tag_ids[0];
@@ -369,6 +374,7 @@
 			id: ev.id,
 			template_id: '',
 			title: ev.title || '',
+			content: ev.content || '',
 			tag_id: ev.tags && ev.tags[0] ? ev.tags[0].id : 0,
 			start_at: toLocalInput(ev.start_at),
 			end_at: toLocalInput(ev.end_at),
@@ -400,6 +406,7 @@
 		var tagId = parseInt(tagRaw, 10);
 		return {
 			title: fieldValue(formEl, 'title').trim(),
+			content: fieldValue(formEl, 'content'),
 			tag_ids: tagId ? [tagId] : [],
 			start_at: fromLocalInput(fieldValue(formEl, 'start_at')),
 			end_at: fromLocalInput(fieldValue(formEl, 'end_at')),
@@ -685,6 +692,8 @@
 					node.className = attrs[k];
 				} else if (k === 'text') {
 					node.textContent = attrs[k];
+				} else if (k === 'html') {
+					node.innerHTML = attrs[k];
 				} else if (k.indexOf('on') === 0 && typeof attrs[k] === 'function') {
 					node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
 				} else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) {
@@ -699,6 +708,102 @@
 			node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
 		});
 		return node;
+	}
+
+	function syncEditorToHidden(area, hidden) {
+		if (!area || !hidden) {
+			return;
+		}
+		hidden.value = area.innerHTML === '<br>' ? '' : area.innerHTML;
+	}
+
+	function runEditorCommand(command, value) {
+		try {
+			document.execCommand(command, false, value || null);
+		} catch (err) {
+			/* constrained editor — ignore unsupported commands */
+		}
+	}
+
+	function renderRichEditor(initialHtml) {
+		var wrap = el('div', { className: 'fishka-calendar__editor' });
+		var hidden = el('textarea', {
+			name: 'content',
+			className: 'fishka-calendar__editor-input',
+			tabIndex: '-1',
+			'aria-hidden': 'true',
+		});
+		hidden.value = initialHtml || '';
+
+		var area = el('div', {
+			className: 'fishka-calendar__editor-area',
+			contenteditable: 'true',
+			role: 'textbox',
+			'aria-multiline': 'true',
+			'aria-label': t('description'),
+			html: initialHtml || '',
+		});
+
+		function toolbarBtn(label, onClick) {
+			return el('button', {
+				type: 'button',
+				className: 'fishka-calendar__editor-btn',
+				text: label,
+				onClick: function (e) {
+					e.preventDefault();
+					area.focus();
+					onClick();
+					syncEditorToHidden(area, hidden);
+				},
+			});
+		}
+
+		var toolbar = el('div', { className: 'fishka-calendar__editor-toolbar', role: 'toolbar' }, [
+			toolbarBtn(t('bold'), function () {
+				runEditorCommand('bold');
+			}),
+			toolbarBtn(t('italic'), function () {
+				runEditorCommand('italic');
+			}),
+			toolbarBtn(t('heading'), function () {
+				runEditorCommand('formatBlock', 'h3');
+			}),
+			toolbarBtn(t('bulletList'), function () {
+				runEditorCommand('insertUnorderedList');
+			}),
+			toolbarBtn(t('numberedList'), function () {
+				runEditorCommand('insertOrderedList');
+			}),
+			toolbarBtn(t('link'), function () {
+				var url = window.prompt(t('linkUrl'), 'https://');
+				if (!url) {
+					return;
+				}
+				runEditorCommand('createLink', url);
+			}),
+			toolbarBtn(t('clearFormat'), function () {
+				runEditorCommand('removeFormat');
+				runEditorCommand('unlink');
+			}),
+		]);
+
+		area.addEventListener('input', function () {
+			syncEditorToHidden(area, hidden);
+		});
+		area.addEventListener('blur', function () {
+			syncEditorToHidden(area, hidden);
+		});
+		area.addEventListener('paste', function (e) {
+			e.preventDefault();
+			var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+			runEditorCommand('insertText', text);
+			syncEditorToHidden(area, hidden);
+		});
+
+		wrap.appendChild(toolbar);
+		wrap.appendChild(area);
+		wrap.appendChild(hidden);
+		return wrap;
 	}
 
 	function renderMonthToolbar() {
@@ -992,6 +1097,13 @@
 					el('span', { text: t('title') }),
 					el('input', { type: 'text', name: 'title', required: true, value: m.title }),
 				]),
+			])
+		);
+
+		form.appendChild(
+			el('div', { className: 'fishka-calendar__row' }, [
+				el('span', { text: t('description') }),
+				renderRichEditor(m.content || ''),
 			])
 		);
 

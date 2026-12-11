@@ -1,12 +1,14 @@
 (() => {
     const ROOT_SELECTOR = '[data-schedule-root]';
     const WEEK_LINK_SELECTOR = '.home-schedule__controls a.icon-button[data-schedule-week]';
+    const EVENT_OPEN_SELECTOR = '[data-event-open]';
     const prefersReducedMotion = () =>
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let loading = false;
     let requestId = 0;
     let bound = false;
+    let detailsDialog = null;
 
     const getRoot = () => document.querySelector(ROOT_SELECTOR);
 
@@ -113,6 +115,107 @@
         root.setAttribute('aria-busy', 'false');
         setLoaderVisible(root, false);
         syncNavDisabled(root);
+    };
+
+    const readEventPayload = (card) => {
+        const tpl = card.querySelector('template[data-event-payload]');
+        if (!tpl) {
+            return null;
+        }
+        const raw = (tpl.textContent || '').trim();
+        if (!raw) {
+            return null;
+        }
+        try {
+            return JSON.parse(raw);
+        } catch (err) {
+            return null;
+        }
+    };
+
+    const ensureDetailsDialog = () => {
+        if (detailsDialog && detailsDialog.isConnected) {
+            return detailsDialog;
+        }
+
+        const closeLabel = getRoot()?.getAttribute('data-event-close-label') || 'Close';
+        const dialog = document.createElement('dialog');
+        dialog.className = 'event-details';
+        dialog.setAttribute('aria-labelledby', 'event-details-title');
+        dialog.innerHTML = `
+            <div class="event-details__panel">
+                <header class="event-details__header">
+                    <div class="event-details__meta">
+                        <span class="event-details__time" data-event-details-time></span>
+                        <span class="tag" data-event-details-tag hidden></span>
+                    </div>
+                    <button type="button" class="event-details__close" data-event-details-close aria-label="">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </header>
+                <h2 id="event-details-title" class="event-details__title" data-event-details-title></h2>
+                <p class="event-details__accent tag tag--accent" data-event-details-accent hidden></p>
+                <div class="event-details__body" data-event-details-body></div>
+            </div>
+        `;
+        const closeBtn = dialog.querySelector('[data-event-details-close]');
+        if (closeBtn) {
+            closeBtn.setAttribute('aria-label', closeLabel);
+        }
+
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+
+        dialog.querySelector('[data-event-details-close]')?.addEventListener('click', () => {
+            dialog.close();
+        });
+
+        document.body.appendChild(dialog);
+        detailsDialog = dialog;
+        return dialog;
+    };
+
+    const openEventDetails = (card) => {
+        const payload = readEventPayload(card);
+        if (!payload) {
+            return;
+        }
+
+        const dialog = ensureDetailsDialog();
+        const titleEl = dialog.querySelector('[data-event-details-title]');
+        const timeEl = dialog.querySelector('[data-event-details-time]');
+        const tagEl = dialog.querySelector('[data-event-details-tag]');
+        const accentEl = dialog.querySelector('[data-event-details-accent]');
+        const bodyEl = dialog.querySelector('[data-event-details-body]');
+
+        if (titleEl) {
+            titleEl.textContent = payload.title || '';
+        }
+        if (timeEl) {
+            timeEl.textContent = payload.time || '';
+        }
+        if (tagEl) {
+            const tag = payload.tag || '';
+            tagEl.textContent = tag;
+            tagEl.hidden = !tag;
+        }
+        if (accentEl) {
+            const accent = payload.accent || '';
+            accentEl.textContent = accent;
+            accentEl.hidden = !accent;
+        }
+        if (bodyEl) {
+            bodyEl.innerHTML = payload.content || '';
+        }
+
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', '');
+        }
     };
 
     /**
@@ -242,6 +345,20 @@
         swapSchedule(link.href, { updateHistory: true });
     };
 
+    const onEventOpen = (event) => {
+        const card = event.target.closest(EVENT_OPEN_SELECTOR);
+        if (!card || !getRoot()?.contains(card)) {
+            return;
+        }
+
+        if (event.defaultPrevented || event.button !== 0) {
+            return;
+        }
+
+        event.preventDefault();
+        openEventDetails(card);
+    };
+
     const onPopState = () => {
         if (!getRoot()) {
             return;
@@ -300,6 +417,7 @@
 
         bound = true;
         document.addEventListener('click', onWeekClick);
+        document.addEventListener('click', onEventOpen);
         window.addEventListener('popstate', onPopState);
         window.addEventListener('pageshow', onPageShow);
         initRoot();

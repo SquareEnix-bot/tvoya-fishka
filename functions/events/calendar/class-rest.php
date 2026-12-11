@@ -246,7 +246,7 @@ final class Fishka_Events_Calendar_Rest
                 'post_type' => Fishka_Events_Cpt::POST_TYPE,
                 'post_title' => $payload['title'],
                 'post_status' => $status,
-                'post_content' => '',
+                'post_content' => $payload['content'],
             ],
             true
         );
@@ -289,6 +289,7 @@ final class Fishka_Events_Calendar_Rest
                 'ID' => $post_id,
                 'post_title' => $payload['title'],
                 'post_status' => $payload['status'],
+                'post_content' => $payload['content'],
             ],
             true
         );
@@ -355,6 +356,14 @@ final class Fishka_Events_Calendar_Rest
             $status = 'publish';
         }
 
+        $raw_content = '';
+        if (array_key_exists('content', $params)) {
+            $raw_content = (string) $params['content'];
+        } elseif (array_key_exists('description', $params)) {
+            $raw_content = (string) $params['description'];
+        }
+        $content = wp_kses_post($raw_content);
+
         $tag_ids = [];
         if (!empty($params['tag_ids']) && is_array($params['tag_ids'])) {
             foreach ($params['tag_ids'] as $id) {
@@ -376,6 +385,7 @@ final class Fishka_Events_Calendar_Rest
         return [
             'title' => $title,
             'status' => $status,
+            'content' => $content,
             'start_at' => $start_at,
             'end_at' => $end_at,
             'badge_newcomer' => !empty($params['badge_newcomer']),
@@ -451,6 +461,7 @@ final class Fishka_Events_Calendar_Rest
             'id' => (int) $post->ID,
             'title' => get_the_title($post),
             'status' => $post->post_status,
+            'content' => (string) $post->post_content,
             'edit_url' => get_edit_post_link($post->ID, 'raw'),
             'start_at' => $start,
             'end_at' => $end,

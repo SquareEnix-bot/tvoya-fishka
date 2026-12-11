@@ -826,6 +826,98 @@ html[data-theme="dark"] .fishka-calendar__month-chip {
 	outline-offset: 0.05rem;
 }
 
+.fishka-calendar__editor {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.fishka-calendar__editor-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+
+.fishka-calendar__editor-btn {
+	appearance: none;
+	border: 0.094rem solid var(--color-ink);
+	border-radius: 0.3rem;
+	padding: 0.25rem 0.45rem;
+	font-family: var(--font-primary);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--color-text);
+	background: var(--color-surface-muted);
+	cursor: pointer;
+	transition:
+		transform var(--ease-fast),
+		box-shadow var(--ease-fast);
+}
+
+.fishka-calendar__editor-btn:hover {
+	transform: translate(-0.04rem, -0.04rem);
+	box-shadow: 0.08rem 0.08rem 0 0 var(--color-ink);
+}
+
+.fishka-calendar__editor-btn:focus-visible {
+	outline: 0.125rem solid var(--color-red);
+	outline-offset: 0.05rem;
+}
+
+.fishka-calendar__editor-area {
+	min-height: 7.5rem;
+	max-height: 16rem;
+	overflow: auto;
+	border: 0.094rem solid var(--color-ink);
+	border-radius: 0.35rem;
+	padding: 0.55rem 0.65rem;
+	font-family: var(--font-primary);
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: var(--color-text);
+	background: var(--color-surface-raised);
+}
+
+.fishka-calendar__editor-area:focus-visible {
+	outline: 0.125rem solid var(--color-red);
+	outline-offset: 0.05rem;
+}
+
+.fishka-calendar__editor-area h3 {
+	margin: 0 0 0.45rem;
+	font-family: var(--font-display);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.fishka-calendar__editor-area p,
+.fishka-calendar__editor-area ul,
+.fishka-calendar__editor-area ol {
+	margin: 0 0 0.55rem;
+}
+
+.fishka-calendar__editor-area ul,
+.fishka-calendar__editor-area ol {
+	padding-left: 1.25rem;
+}
+
+.fishka-calendar__editor-area a {
+	color: var(--color-red);
+	text-decoration: underline;
+}
+
+.fishka-calendar__editor-input {
+	position: absolute;
+	width: 0.0625rem;
+	height: 0.0625rem;
+	padding: 0;
+	margin: -0.0625rem;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+
 .fishka-calendar__checks {
 	display: flex;
 	flex-wrap: wrap;

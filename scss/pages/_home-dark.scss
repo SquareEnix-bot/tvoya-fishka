@@ -17,10 +17,15 @@ html[data-theme="dark"] {
   // Re-assert hard panel recipe (ink is soft in dusk — keep offset readable).
   .schedule-day,
   .event-card,
+  .event-details,
   .step-card,
   .home-contacts__card,
   .home-hero__media {
     box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
+  }
+
+  .event-details::backdrop {
+    background: rgba(var(--color-bg-rgb, 28, 25, 22), 0.78);
   }
 
   .home-hero__next-event {

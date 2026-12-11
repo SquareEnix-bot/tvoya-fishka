@@ -60,6 +60,7 @@ $wrapper = fishka_block_wrapper_attributes(
         'data-schedule-root' => '1',
         'data-can-prev' => $can_prev ? '1' : '0',
         'data-can-next' => $can_next ? '1' : '0',
+        'data-event-close-label' => __('Close', 'fishka'),
     ]
 );
 ?>
@@ -122,19 +123,53 @@ $wrapper = fishka_block_wrapper_attributes(
                             </header>
                             <div class="schedule-day__events">
                                 <?php foreach ($day['events'] as $event) : ?>
-                                    <div class="event-card">
+                                    <?php
+                                    $event_content = isset($event['content']) ? (string) $event['content'] : '';
+                                    if ($event_content === '' && !empty($event['text'])) {
+                                        $event_content = '<p>' . esc_html((string) $event['text']) . '</p>';
+                                    } else {
+                                        $event_content = wp_kses_post($event_content);
+                                    }
+                                    ?>
+                                    <button
+                                        type="button"
+                                        class="event-card"
+                                        data-event-open
+                                        aria-haspopup="dialog"
+                                        aria-label="<?= esc_attr(sprintf(
+                                            /* translators: %s: event title */
+                                            __('Open details: %s', 'fishka'),
+                                            (string) ($event['title'] ?? '')
+                                        )); ?>"
+                                    >
                                         <div class="event-card__meta">
                                             <span class="event-card__time"><?= esc_html($event['time']); ?></span>
-                                            <span class="tag"><?= esc_html($event['tag']); ?></span>
+                                            <?php if (!empty($event['tag'])) : ?>
+                                                <span class="tag"><?= esc_html($event['tag']); ?></span>
+                                            <?php endif; ?>
                                         </div>
                                         <h3><?= esc_html($event['title']); ?></h3>
-                                        <p><?= esc_html($event['text']); ?></p>
+                                        <?php if (!empty($event['text'])) : ?>
+                                            <p><?= esc_html($event['text']); ?></p>
+                                        <?php endif; ?>
                                         <?php if (!empty($event['accent'])) : ?>
                                             <div class="event-card__footer">
                                                 <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>
                                             </div>
                                         <?php endif; ?>
-                                    </div>
+                                        <template data-event-payload>
+                                            <?= wp_json_encode(
+                                                [
+                                                    'title' => (string) ($event['title'] ?? ''),
+                                                    'time' => (string) ($event['time'] ?? ''),
+                                                    'tag' => (string) ($event['tag'] ?? ''),
+                                                    'accent' => (string) ($event['accent'] ?? ''),
+                                                    'content' => $event_content,
+                                                ],
+                                                JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                            ); ?>
+                                        </template>
+                                    </button>
                                 <?php endforeach; ?>
                             </div>
                         </article>

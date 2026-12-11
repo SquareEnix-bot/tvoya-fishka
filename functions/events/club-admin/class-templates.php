@@ -187,8 +187,16 @@ final class Fishka_Events_Templates
             $badge_no_signup = true;
         }
 
+        $raw_content = '';
+        if (array_key_exists('content', $fields)) {
+            $raw_content = (string) $fields['content'];
+        } elseif (array_key_exists('description', $fields)) {
+            $raw_content = (string) $fields['description'];
+        }
+
         return [
             'title' => isset($fields['title']) ? sanitize_text_field((string) $fields['title']) : '',
+            'content' => wp_kses_post($raw_content),
             'tag_ids' => $tag_ids,
             'status' => in_array(($fields['status'] ?? ''), ['publish', 'draft'], true)
                 ? (string) $fields['status']

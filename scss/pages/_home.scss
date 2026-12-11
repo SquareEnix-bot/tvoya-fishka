@@ -710,11 +710,18 @@
 }
 
 .event-card {
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: 0.95rem 0.95rem 1rem;
   border: toRem(1.5px) solid var(--color-ink);
   border-radius: 0.7rem;
   background: var(--color-bg);
   box-shadow: 0.12rem 0.12rem 0 0 var(--color-ink);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     transform var(--ease-fast),
     box-shadow var(--ease-fast);
@@ -722,6 +729,11 @@
   &:hover {
     transform: translate(-0.08rem, -0.08rem);
     box-shadow: 0.2rem 0.2rem 0 0 var(--color-red);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--color-red);
+    outline-offset: 0.125rem;
   }
 
   h3 {
@@ -772,6 +784,186 @@
     color: var(--color-muted);
     font-size: 0.75rem;
     font-weight: 700;
+  }
+}
+
+.event-details {
+  width: min(28rem, calc(100vw - 1.5rem));
+  max-width: 100%;
+  margin: auto;
+  padding: 0;
+  border: toRem(1.5px) solid var(--color-ink);
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: 0.22rem 0.22rem 0 0 var(--color-ink);
+
+  &::backdrop {
+    background: rgba(var(--color-bg-rgb, 247, 245, 242), 0.72);
+    backdrop-filter: blur(0.15rem);
+  }
+
+  &[open] {
+    animation: event-details-in 180ms ease;
+  }
+
+  &__panel {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.15rem 1.15rem 1.25rem;
+    background:
+      radial-gradient(ellipse 70% 50% at 90% 0%, rgba(var(--color-red-rgb, 217, 41, 36), 0.08), transparent 65%),
+      var(--color-surface-raised, var(--color-bg));
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+  }
+
+  &__time {
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  &__close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: -0.25rem -0.25rem 0 0;
+    padding: 0;
+    border: toRem(1.5px) solid var(--color-ink);
+    border-radius: 0.4rem;
+    background: var(--color-surface-muted, var(--color-bg));
+    color: var(--color-text);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      transform var(--ease-fast),
+      box-shadow var(--ease-fast);
+
+    &:hover {
+      transform: translate(-0.05rem, -0.05rem);
+      box-shadow: 0.1rem 0.1rem 0 0 var(--color-ink);
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid var(--color-red);
+      outline-offset: 0.1rem;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  &__accent {
+    margin: 0;
+    width: max-content;
+  }
+
+  &__body {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+
+    > *:first-child {
+      margin-top: 0;
+    }
+
+    > *:last-child {
+      margin-bottom: 0;
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin: 0 0 0.55rem;
+      color: var(--color-text);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 0.7rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.2rem;
+    }
+
+    a {
+      color: var(--color-red);
+      text-decoration: underline;
+      text-underline-offset: 0.12rem;
+    }
+  }
+}
+
+@keyframes event-details-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 36.25rem) {
+  .event-details {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 0.95rem 0.95rem 0 0;
+    box-shadow: 0 -0.18rem 0 0 var(--color-ink);
+
+    &[open] {
+      animation: event-details-drawer-in 220ms ease;
+    }
+  }
+}
+
+@keyframes event-details-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-details[open] {
+    animation: none;
   }
 }
 

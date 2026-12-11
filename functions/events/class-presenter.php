@@ -135,12 +135,15 @@ final class Fishka_Events_Presenter
         $badge_newcomer = (bool) get_post_meta($post->ID, 'fishka_badge_newcomer', true);
 
         $text = has_excerpt($post) ? get_the_excerpt($post) : wp_trim_words(wp_strip_all_tags($post->post_content), 24, '…');
+        $content = (string) $post->post_content;
 
         $card = [
+            'id' => (int) $post->ID,
             'time' => $start ? $start->format('H:i') : '',
             'tag' => self::primary_tag($post->ID),
             'title' => get_the_title($post),
             'text' => $text,
+            'content' => $content,
         ];
 
         // Calendar is event listing only — no booking / “see more” CTAs on main.

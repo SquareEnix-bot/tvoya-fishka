@@ -86,19 +86,23 @@ export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 					</header>
 					<div className="schedule-day__events">
 						{day.events.map((event) => (
-							<div className="event-card" key={`${day.date}-${event.time}-${event.title}`}>
+							<button
+								type="button"
+								className="event-card"
+								key={`${day.date}-${event.time}-${event.title}`}
+							>
 								<div className="event-card__meta">
 									<span className="event-card__time">{event.time}</span>
-									<span className="tag">{event.tag}</span>
+									{event.tag ? <span className="tag">{event.tag}</span> : null}
 								</div>
 								<h3>{event.title}</h3>
-								<p>{event.text}</p>
+								{event.text ? <p>{event.text}</p> : null}
 								{event.accent ? (
 									<div className="event-card__footer">
 										<span className="tag tag--accent">{event.accent}</span>
 									</div>
 								) : null}
-							</div>
+							</button>
 						))}
 					</div>
 				</article>
