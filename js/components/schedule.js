@@ -122,7 +122,13 @@
         if (!tpl) {
             return null;
         }
-        const raw = (tpl.textContent || '').trim();
+        // <template> keeps markup in .content; .textContent is empty in Chromium.
+        const raw = (
+            (tpl.content && tpl.content.textContent) ||
+            tpl.innerHTML ||
+            tpl.textContent ||
+            ''
+        ).trim();
         if (!raw) {
             return null;
         }
