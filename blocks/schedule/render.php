@@ -124,24 +124,12 @@ $wrapper = fishka_block_wrapper_attributes(
                             <div class="schedule-day__events">
                                 <?php foreach ($day['events'] as $event) : ?>
                                     <?php
-                                    $event_content = isset($event['content']) ? (string) $event['content'] : '';
-                                    if ($event_content === '' && !empty($event['text'])) {
-                                        $event_content = '<p>' . esc_html((string) $event['text']) . '</p>';
-                                    } else {
-                                        $event_content = wp_kses_post($event_content);
-                                    }
+                                    $event_content = wp_kses_post(
+                                        isset($event['content']) ? (string) $event['content'] : ''
+                                    );
+                                    $has_details = trim(wp_strip_all_tags($event_content)) !== '';
                                     ?>
-                                    <button
-                                        type="button"
-                                        class="event-card"
-                                        data-event-open
-                                        aria-haspopup="dialog"
-                                        aria-label="<?= esc_attr(sprintf(
-                                            /* translators: %s: event title */
-                                            __('Open details: %s', 'fishka'),
-                                            (string) ($event['title'] ?? '')
-                                        )); ?>"
-                                    >
+                                    <div class="event-card<?= $has_details ? ' event-card--has-details' : ''; ?>">
                                         <div class="event-card__meta">
                                             <span class="event-card__time"><?= esc_html($event['time']); ?></span>
                                             <?php if (!empty($event['tag'])) : ?>
@@ -149,24 +137,39 @@ $wrapper = fishka_block_wrapper_attributes(
                                             <?php endif; ?>
                                         </div>
                                         <h3><?= esc_html($event['title']); ?></h3>
-                                        <?php if (!empty($event['accent'])) : ?>
+                                        <?php if (!empty($event['accent']) || $has_details) : ?>
                                             <div class="event-card__footer">
-                                                <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>
+                                                <?php if (!empty($event['accent'])) : ?>
+                                                    <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>
+                                                <?php endif; ?>
+                                                <?php if ($has_details) : ?>
+                                                    <button
+                                                        type="button"
+                                                        class="button button--secondary event-card__details"
+                                                        data-event-open
+                                                        aria-haspopup="dialog"
+                                                        aria-label="<?= esc_attr(sprintf(
+                                                            /* translators: %s: event title */
+                                                            __('Open details: %s', 'fishka'),
+                                                            (string) ($event['title'] ?? '')
+                                                        )); ?>"
+                                                    ><?= esc_html__('Details', 'fishka'); ?></button>
+                                                    <template data-event-payload>
+                                                        <?= wp_json_encode(
+                                                            [
+                                                                'title' => (string) ($event['title'] ?? ''),
+                                                                'time' => (string) ($event['time'] ?? ''),
+                                                                'tag' => (string) ($event['tag'] ?? ''),
+                                                                'accent' => (string) ($event['accent'] ?? ''),
+                                                                'content' => $event_content,
+                                                            ],
+                                                            JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+                                                        ); ?>
+                                                    </template>
+                                                <?php endif; ?>
                                             </div>
                                         <?php endif; ?>
-                                        <template data-event-payload>
-                                            <?= wp_json_encode(
-                                                [
-                                                    'title' => (string) ($event['title'] ?? ''),
-                                                    'time' => (string) ($event['time'] ?? ''),
-                                                    'tag' => (string) ($event['tag'] ?? ''),
-                                                    'accent' => (string) ($event['accent'] ?? ''),
-                                                    'content' => $event_content,
-                                                ],
-                                                JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-                                            ); ?>
-                                        </template>
-                                    </button>
+                                    </div>
                                 <?php endforeach; ?>
                             </div>
                         </article>

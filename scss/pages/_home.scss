@@ -721,20 +721,6 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
-  transition:
-    transform var(--ease-fast),
-    box-shadow var(--ease-fast);
-
-  &:hover {
-    transform: translate(-0.08rem, -0.08rem);
-    box-shadow: 0.2rem 0.2rem 0 0 var(--color-red);
-  }
-
-  &:focus-visible {
-    outline: 0.125rem solid var(--color-red);
-    outline-offset: 0.125rem;
-  }
 
   h3 {
     margin-bottom: 0;
@@ -770,11 +756,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 0.75rem;
+  }
 
-    a {
-      margin-left: auto;
-      font-size: 0.75rem;
-    }
+  &__details {
+    margin-left: auto;
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    font-size: 0.8125rem;
   }
 
   &__places {

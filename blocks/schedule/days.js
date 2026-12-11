@@ -85,24 +85,38 @@ export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 						<span className="schedule-day__hours">{day.hours}</span>
 					</header>
 					<div className="schedule-day__events">
-						{day.events.map((event) => (
-							<button
-								type="button"
-								className="event-card"
-								key={`${day.date}-${event.time}-${event.title}`}
-							>
-								<div className="event-card__meta">
-									<span className="event-card__time">{event.time}</span>
-									{event.tag ? <span className="tag">{event.tag}</span> : null}
-								</div>
-								<h3>{event.title}</h3>
-								{event.accent ? (
-									<div className="event-card__footer">
-										<span className="tag tag--accent">{event.accent}</span>
+						{day.events.map((event) => {
+							const hasDetails = Boolean(
+								String(event.content || event.text || '')
+									.replace(/<[^>]*>/g, ' ')
+									.trim()
+							);
+
+							return (
+								<div
+									className={`event-card${hasDetails ? ' event-card--has-details' : ''}`}
+									key={`${day.date}-${event.time}-${event.title}`}
+								>
+									<div className="event-card__meta">
+										<span className="event-card__time">{event.time}</span>
+										{event.tag ? <span className="tag">{event.tag}</span> : null}
 									</div>
-								) : null}
-							</button>
-						))}
+									<h3>{event.title}</h3>
+									{event.accent || hasDetails ? (
+										<div className="event-card__footer">
+											{event.accent ? (
+												<span className="tag tag--accent">{event.accent}</span>
+											) : null}
+											{hasDetails ? (
+												<button type="button" className="button button--secondary event-card__details">
+													Деталі
+												</button>
+											) : null}
+										</div>
+									) : null}
+								</div>
+							);
+						})}
 					</div>
 				</article>
 			))}

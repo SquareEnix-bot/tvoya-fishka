@@ -178,9 +178,19 @@
         return dialog;
     };
 
-    const openEventDetails = (card) => {
+    const hasDetailsContent = (html) => {
+        const plain = String(html || '')
+            .replace(/<[^>]*>/g, ' ')
+            .replace(/&nbsp;/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return plain !== '';
+    };
+
+    const openEventDetails = (trigger) => {
+        const card = trigger.closest('.event-card') || trigger;
         const payload = readEventPayload(card);
-        if (!payload) {
+        if (!payload || !hasDetailsContent(payload.content)) {
             return;
         }
 

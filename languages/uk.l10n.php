@@ -91,6 +91,7 @@ return array (
     'Title' => 'Назва',
     'Description' => 'Опис',
     'Close' => 'Закрити',
+    'Details' => 'Деталі',
     'Open details: %s' => 'Відкрити деталі: %s',
     'Bold' => 'Жирний',
     'Italic' => 'Курсив',
