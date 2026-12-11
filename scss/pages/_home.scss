@@ -1899,6 +1899,7 @@
   }
 
   &__panel {
+    position: relative;
     padding-inline: clamp(1rem, 2.5vw, 1.5rem);
     border: toRem(1.5px) solid var(--color-ink);
     border-radius: 0.9rem;
@@ -2241,6 +2242,7 @@
     }
 
     &__navigation {
+      // Anchor to __panel so width keeps container side gutters.
       position: absolute;
       top: calc(100% + 0.5rem);
       right: 0;
