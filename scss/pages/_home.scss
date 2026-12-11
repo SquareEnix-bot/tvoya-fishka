@@ -780,10 +780,11 @@
 
 .event-details {
   // Centered modal with side gutters — never a bottom sheet.
+  --event-details-gutter: 1.25rem;
   position: fixed;
   inset: 0;
-  width: min(28rem, calc(100vw - 2rem));
-  max-width: calc(100vw - 2rem);
+  width: min(28rem, calc(100vw - (var(--event-details-gutter) * 2)));
+  max-width: calc(100vw - (var(--event-details-gutter) * 2));
   max-height: min(90vh, 40rem);
   height: fit-content;
   margin: auto;
@@ -945,8 +946,7 @@
 
 @media (max-width: 36.25rem) {
   .event-details {
-    width: min(28rem, calc(100vw - 1.5rem));
-    max-width: calc(100vw - 1.5rem);
+    --event-details-gutter: 1.125rem;
     max-height: min(85vh, 36rem);
     margin: auto;
     border-radius: 0.85rem;
@@ -1605,8 +1605,7 @@
   }
 
   .event-details {
-    width: min(28rem, calc(100vw - 2.5rem));
-    max-width: calc(100vw - 2.5rem);
+    --event-details-gutter: 1.25rem;
   }
 
   .home-about {
