@@ -132,15 +132,19 @@ $wrapper = fishka_block_wrapper_attributes(
                                     <div class="event-card<?= $has_details ? ' event-card--has-details' : ''; ?>">
                                         <div class="event-card__meta">
                                             <span class="event-card__time"><?= esc_html($event['time']); ?></span>
-                                            <?php if (!empty($event['tag'])) : ?>
-                                                <span class="tag"><?= esc_html($event['tag']); ?></span>
+                                            <?php
+                                            $event_tag = trim((string) ($event['tag'] ?? ''));
+                                            $event_accent = trim((string) ($event['accent'] ?? ''));
+                                            ?>
+                                            <?php if ($event_tag !== '') : ?>
+                                                <span class="tag"><?= esc_html($event_tag); ?></span>
                                             <?php endif; ?>
                                         </div>
                                         <h3><?= esc_html($event['title']); ?></h3>
-                                        <?php if (!empty($event['accent']) || $has_details) : ?>
+                                        <?php if ($event_accent !== '' || $has_details) : ?>
                                             <div class="event-card__footer">
-                                                <?php if (!empty($event['accent'])) : ?>
-                                                    <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>
+                                                <?php if ($event_accent !== '') : ?>
+                                                    <span class="tag tag--accent"><?= esc_html($event_accent); ?></span>
                                                 <?php endif; ?>
                                                 <?php if ($has_details) : ?>
                                                     <button
@@ -159,8 +163,8 @@ $wrapper = fishka_block_wrapper_attributes(
                                                             [
                                                                 'title' => (string) ($event['title'] ?? ''),
                                                                 'time' => (string) ($event['time'] ?? ''),
-                                                                'tag' => (string) ($event['tag'] ?? ''),
-                                                                'accent' => (string) ($event['accent'] ?? ''),
+                                                                'tag' => $event_tag,
+                                                                'accent' => $event_accent,
                                                                 'content' => $event_content,
                                                             ],
                                                             JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT

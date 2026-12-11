@@ -214,14 +214,14 @@
             timeEl.textContent = payload.time || '';
         }
         if (tagEl) {
-            const tag = payload.tag || '';
+            const tag = String(payload.tag || '').trim();
             tagEl.textContent = tag;
-            tagEl.hidden = !tag;
+            tagEl.hidden = tag === '';
         }
         if (accentEl) {
-            const accent = payload.accent || '';
+            const accent = String(payload.accent || '').trim();
             accentEl.textContent = accent;
-            accentEl.hidden = !accent;
+            accentEl.hidden = accent === '';
         }
         if (bodyEl) {
             bodyEl.innerHTML = payload.content || '';

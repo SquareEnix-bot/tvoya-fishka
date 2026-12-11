@@ -99,12 +99,14 @@ export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 								>
 									<div className="event-card__meta">
 										<span className="event-card__time">{event.time}</span>
-										{event.tag ? <span className="tag">{event.tag}</span> : null}
+										{String(event.tag || '').trim() ? (
+											<span className="tag">{event.tag}</span>
+										) : null}
 									</div>
 									<h3>{event.title}</h3>
-									{event.accent || hasDetails ? (
+									{String(event.accent || '').trim() || hasDetails ? (
 										<div className="event-card__footer">
-											{event.accent ? (
+											{String(event.accent || '').trim() ? (
 												<span className="tag tag--accent">{event.accent}</span>
 											) : null}
 											{hasDetails ? (
