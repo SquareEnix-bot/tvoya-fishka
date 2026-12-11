@@ -60,6 +60,12 @@ final class Fishka_Booking_Admin
 				<div class="notice notice-success is-dismissible"><p><?= esc_html($notice); ?></p></div>
 			<?php endif; ?>
 
+			<div class="notice notice-info">
+				<p>
+					<?= esc_html__('Local Telegram webhook: ddev start → set TELEGRAM_* in DDEV web_environment → ddev restart → ddev share → ddev wp fishka-booking-set-webhook https://<share-host> → smoke /start in Telegram. Full steps: functions/booking/README.md (Local testing).', 'fishka'); ?>
+				</p>
+			</div>
+
 			<?php if (!$configured) : ?>
 				<div class="notice notice-warning">
 					<p>

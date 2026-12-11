@@ -22,6 +22,7 @@ require_once FISHKA_BOOKING_DIR . '/class-seed.php';
 require_once FISHKA_BOOKING_DIR . '/class-bot.php';
 require_once FISHKA_BOOKING_DIR . '/class-rest.php';
 require_once FISHKA_BOOKING_DIR . '/class-admin.php';
+require_once FISHKA_BOOKING_DIR . '/class-cli.php';
 
 final class Fishka_Booking
 {
@@ -32,6 +33,7 @@ final class Fishka_Booking
         Fishka_Booking_Notify::init();
         Fishka_Booking_Rest::init();
         Fishka_Booking_Admin::init();
+        Fishka_Booking_Cli::init();
     }
 }
 
