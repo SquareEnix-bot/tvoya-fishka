@@ -149,9 +149,6 @@ $wrapper = fishka_block_wrapper_attributes(
                                             <?php endif; ?>
                                         </div>
                                         <h3><?= esc_html($event['title']); ?></h3>
-                                        <?php if (!empty($event['text'])) : ?>
-                                            <p><?= esc_html($event['text']); ?></p>
-                                        <?php endif; ?>
                                         <?php if (!empty($event['accent'])) : ?>
                                             <div class="event-card__footer">
                                                 <span class="tag tag--accent"><?= esc_html($event['accent']); ?></span>

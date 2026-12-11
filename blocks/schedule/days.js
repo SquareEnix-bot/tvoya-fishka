@@ -96,7 +96,6 @@ export function ScheduleDays({ days = PROTOTYPE_DAYS }) {
 									{event.tag ? <span className="tag">{event.tag}</span> : null}
 								</div>
 								<h3>{event.title}</h3>
-								{event.text ? <p>{event.text}</p> : null}
 								{event.accent ? (
 									<div className="event-card__footer">
 										<span className="tag tag--accent">{event.accent}</span>

@@ -4,6 +4,18 @@
  */
 
 /**
+ * Keep JSON inside <template data-event-payload> parseable after the_content.
+ * PHP 8.4 no longer hex-escapes quotes via JSON_HEX_QUOT, so wptexturize
+ * would otherwise turn payload quotes into curly quotes and break the popup.
+ */
+add_filter('no_texturize_tags', static function (array $tags): array {
+    if (!in_array('template', $tags, true)) {
+        $tags[] = 'template';
+    }
+    return $tags;
+});
+
+/**
  * Register a dedicated inserter category for Fishka blocks.
  */
 add_filter('block_categories_all', 'fishka_register_block_category', 10, 2);
