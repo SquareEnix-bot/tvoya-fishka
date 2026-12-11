@@ -20,3 +20,6 @@ require get_template_directory() . '/functions/assets.php';
 // Events CPT + schedule API (theme-packaged)
 require get_template_directory() . '/functions/events/bootstrap.php';
 
+// Table booking + Telegram bot (theme-packaged)
+require get_template_directory() . '/functions/booking/bootstrap.php';
+
